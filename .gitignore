@@ -1,0 +1,30 @@
+.venv/
+.tools/
+models/
+outputs/
+inputs/
+downloads/
+__pycache__/
+*.pyc
+requirements-resolved.txt
+/build/
+/dist/
+/LocalShorts.spec
+.env
+.env.local
+# The owner's own words (tools/voice_sample): private.
+youtuber/data/voice_sample.txt
+youtuber/data/voice_sample.previous.txt
+.cache/
+# Big files the app downloads or builds itself (README, "What is not in this repository").
+/assets/film_library/
+/assets/music_bank/
+/assets/generated/
+/assets/map/
+/assets/sfx/real/
+/assets/photo_library/
+/assets/host/work/
+*.log
+# The to-do list with private notes stays on this PC.
+/docs/BACKLOG.md
+*.lock

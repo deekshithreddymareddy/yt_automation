@@ -1,0 +1,132 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 25,
+  "params": {
+   "query": "title:titanic AND mediatype:texts AND year:[1900 TO 1929]",
+   "qin": "title:(titanic) AND mediatype:(texts) AND year:[1900 TO 1929]",
+   "fields": "identifier,title,licenseurl,date,year,creator,mediatype,publisher,subject,possible-copyright-status,collection,language,description,rights",
+   "wt": "json",
+   "rows": 6,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 52,
+  "start": 0,
+  "docs": [
+   {
+    "collection": [
+     "library_of_congress",
+     "americana",
+     "fav-chronos-x",
+     "fav-kate_capinski"
+    ],
+    "creator": "Stahl, Clarence Victor, 1885- [from old catalog]",
+    "date": "1915-01-01T00:00:00Z",
+    "description": "3 p.l., 63 p. 20 cm",
+    "identifier": "sinkingoftitanic00stah",
+    "language": "eng",
+    "mediatype": "texts",
+    "possible-copyright-status": "The Library of Congress is unaware of any copyright restrictions for this item.",
+    "publisher": "Boston, Sherman, French & company",
+    "title": "The sinking of the Titanic, and other poems",
+    "year": 1915
+   },
+   {
+    "collection": [
+     "opensource",
+     "fav-vulture_c"
+    ],
+    "date": "1912-04-10T00:00:00Z",
+    "description": "Titanic Passenger Manifest - April 10, 1912",
+    "identifier": "TitanicPassengerManifest",
+    "language": "eng",
+    "mediatype": "texts",
+    "subject": [
+     "Titanic",
+     "1912",
+     "White Star Line",
+     "Ship",
+     "Manifest",
+     "Passenger",
+     "List"
+    ],
+    "title": "Titanic Passenger Manifest - April 10, 1912",
+    "year": 1912
+   },
+   {
+    "collection": [
+     "internetarchivebooks",
+     "fav-kyvelik",
+     "fav-thomas_perez532"
+    ],
+    "creator": "clive cussler",
+    "date": "1912-01-01T00:00:00Z",
+    "identifier": "raisetitanic0000cliv_n5f0",
+    "mediatype": "texts",
+    "title": "raise the titanic!",
+    "year": 1912
+   },
+   {
+    "collection": [
+     "internetarchivebooks",
+     "fav-jahanzeb_shah",
+     "fav-pinal_d",
+     "fav-supermega12"
+    ],
+    "creator": "Henry Fredricks",
+    "date": "1912-01-01T00:00:00Z",
+    "identifier": "tragicstoryoftit0000henr",
+    "mediatype": "texts",
+    "title": "The Tragic Story of The Titanic",
+    "year": 1912
+   },
+   {
+    "collection": [
+     "ncgen",
+     "unclibraries",
+     "americana",
+     "fav-douglas_h630",
+     "fav-hvmp1912_aol_com",
+     "fav-librarianextraordinaire"
+    ],
+    "creator": "Moss, William Dygnum, 1866-1932",
+    "date": "1912-01-01T00:00:00Z",
+    "description": "\"April 21, 1912\"",
+    "identifier": "tragedyofspeedse00moss",
+    "language": "eng",
+    "mediatype": "texts",
+    "publisher": "Washington, D.C. : Washington Heights Presbyterian Church",
+    "subject": [
+     "Titanic (Steamship)",
+     "Sermons, American"
+    ],
+    "title": "A tragedy of speed : sermon on the wreck of the Titanic",
+    "year": 1912
+   },
+   {
+    "collection": [
+     "brigham_young_university",
+     "americana",
+     "fav-ellxna",
+     "fav-hvmp1912_aol_com",
+     "fav-jvmckee",
+     "fav-kate_capinski",
+     "fav-orieshyn",
+     "fav-primrose_blossoms"
+    ],
+    "creator": "Emerson, Harrington, 1853-1931",
+    "date": "1912-01-01T00:00:00Z",
+    "description": "1",
+    "identifier": "inmemoriamtothos00emer",
+    "language": "eng",
+    "mediatype": "texts",
+    "publisher": "New York : Emerson",
+    "subject": "Titanic (Steamship)",
+    "title": "In memoriam to those who perished in the disaster to the Titanic April 14th and 15th, 1912 : an address to the Club of Printing House Craftsmen of New York, delivered April 18th, at the hour of the landing of the survivors",
+    "year": 1912
+   }
+  ]
+ }
+}

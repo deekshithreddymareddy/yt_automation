@@ -1,0 +1,66 @@
+{
+ "result_count": 2,
+ "page_count": 1,
+ "page_size": 20,
+ "page": 1,
+ "results": [
+  {
+   "id": "b47d698e-9a90-420e-b932-9601be5dacb1",
+   "title": "Yugorsk, Monument to Railway Builders",
+   "indexed_on": "2020-10-23T19:36:18.122230Z",
+   "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=10941928",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Yugorsk%2C_Monument_to_Railway_Builders.jpg",
+   "creator": "const_st",
+   "creator_url": "https://commons.wikimedia.org/wiki/User:Const_st",
+   "license": "by-sa",
+   "license_version": "3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "provider": "wikimedia",
+   "source": "wikimedia",
+   "category": null,
+   "filesize": 1381092,
+   "filetype": "jpg",
+   "tags": [],
+   "attribution": "\"Yugorsk, Monument to Railway Builders\" by const_st is licensed under CC BY-SA 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/.",
+   "fields_matched": [
+    "description"
+   ],
+   "mature": false,
+   "height": 1773,
+   "width": 2454,
+   "thumbnail": "https://api.openverse.org/v1/images/b47d698e-9a90-420e-b932-9601be5dacb1/thumb/",
+   "detail_url": "https://api.openverse.org/v1/images/b47d698e-9a90-420e-b932-9601be5dacb1/",
+   "related_url": "https://api.openverse.org/v1/images/b47d698e-9a90-420e-b932-9601be5dacb1/related/",
+   "unstable__sensitivity": []
+  },
+  {
+   "id": "0f739b90-c4c2-42c5-a117-6854db4cc1ae",
+   "title": "IvdelLocatie",
+   "indexed_on": "2020-10-15T12:04:37.680327Z",
+   "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=1819247",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/IvdelLocatie.png",
+   "creator": "nl:gebruiker:Hardscarf",
+   "creator_url": "https://nl.wikipedia.org/wiki/gebruiker:Hardscarf",
+   "license": "by-sa",
+   "license_version": "3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "provider": "wikimedia",
+   "source": "wikimedia",
+   "category": null,
+   "filesize": 11330,
+   "filetype": "png",
+   "tags": [],
+   "attribution": "\"IvdelLocatie\" by nl:gebruiker:Hardscarf is licensed under CC BY-SA 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/.",
+   "fields_matched": [
+    "description"
+   ],
+   "mature": false,
+   "height": 183,
+   "width": 307,
+   "thumbnail": "https://api.openverse.org/v1/images/0f739b90-c4c2-42c5-a117-6854db4cc1ae/thumb/",
+   "detail_url": "https://api.openverse.org/v1/images/0f739b90-c4c2-42c5-a117-6854db4cc1ae/",
+   "related_url": "https://api.openverse.org/v1/images/0f739b90-c4c2-42c5-a117-6854db4cc1ae/related/",
+   "unstable__sensitivity": []
+  }
+ ]
+}

@@ -1,0 +1,2532 @@
+{
+ "version": 1,
+ "what": "Aggregated YouTube market study for the youtuber playbook: what top long-form and shorts in fear/true crime/mystery/ghost (plus history/science for contrast) look like, and what viewers say about NARRATION. Numbers only plus short anonymised paraphrases; no transcripts, no creator script lines.",
+ "meta": {
+  "source": "YouTube Data API v3 (search.list order=viewCount, published in the last 730 days, relevanceLanguage=en; videos.list; commentThreads.list). No transcripts, no scraping.",
+  "fetched_utc": "2026-12-21",
+  "quota_units_spent": 1096,
+  "queries": [
+   {
+    "bucket": "fear_long",
+    "genre": "true_crime",
+    "q": "true crime documentary",
+    "videoDuration": "long"
+   },
+   {
+    "bucket": "fear_long",
+    "genre": "true_crime",
+    "q": "murder case explained",
+    "videoDuration": "medium"
+   },
+   {
+    "bucket": "fear_long",
+    "genre": "mystery",
+    "q": "unsolved mystery",
+    "videoDuration": "medium"
+   },
+   {
+    "bucket": "fear_long",
+    "genre": "ghost",
+    "q": "scary ghost stories paranormal",
+    "videoDuration": "medium"
+   },
+   {
+    "bucket": "fear_long",
+    "genre": "horror",
+    "q": "disturbing horror stories",
+    "videoDuration": "long"
+   },
+   {
+    "bucket": "fear_short",
+    "genre": "true_crime",
+    "q": "true crime #shorts",
+    "videoDuration": "short"
+   },
+   {
+    "bucket": "fear_short",
+    "genre": "ghost",
+    "q": "scary paranormal #shorts",
+    "videoDuration": "short"
+   },
+   {
+    "bucket": "other_long",
+    "genre": "history",
+    "q": "history documentary",
+    "videoDuration": "medium"
+   },
+   {
+    "bucket": "other_long",
+    "genre": "science",
+    "q": "science explained",
+    "videoDuration": "medium"
+   },
+   {
+    "bucket": "other_short",
+    "genre": "history_science",
+    "q": "history facts #shorts",
+    "videoDuration": "short"
+   }
+  ],
+  "caveats": [
+   "search.list viewCount order favours older, already-big videos inside the 2-year window; views_per_day = views / age in days (lifetime average, not current velocity).",
+   "Title features are regex heuristics; proper_name = 2+ consecutive Capitalised words after the first word (Title Case titles inflate it).",
+   "Comment numbers are keyword counts over relevance-ordered top comments plus searchTerms=voice/narrator samples, so voice topics are over-sampled by design; read them as shares within narration comments.",
+   "Shorts results include off-niche noise (comedy, gaming, non-English); clean subsets below exclude non-Latin titles and comedy/gaming words."
+  ]
+ },
+ "buckets": {
+  "fear_long": {
+   "n_found": 153,
+   "n_clean": 146,
+   "noise_share": 0.05,
+   "core_definition": "8-30 min, Latin-script, no comedy/gaming",
+   "n_core": 81,
+   "all_clean_duration_minutes": {
+    "n": 146,
+    "p25": 17.69,
+    "median": 26.0,
+    "p75": 42.67,
+    "p90": 57.87
+   },
+   "duration_bands_clean": {
+    "<8m": {
+     "n": 7,
+     "median_views_per_day": 7066.0,
+     "median_views": 1385761.0
+    },
+    "8-15m": {
+     "n": 22,
+     "median_views_per_day": 3553.0,
+     "median_views": 1497732.0
+    },
+    "15-20m": {
+     "n": 25,
+     "median_views_per_day": 2901.0,
+     "median_views": 1127310.0
+    },
+    "20-30m": {
+     "n": 34,
+     "median_views_per_day": 7270.0,
+     "median_views": 3505919.5
+    },
+    "30-60m": {
+     "n": 44,
+     "median_views_per_day": 22583.5,
+     "median_views": 3997396.5
+    },
+    "60m+": {
+     "n": 14,
+     "median_views_per_day": 10349.5,
+     "median_views": 3343019.0
+    }
+   },
+   "core": {
+    "views": {
+     "n": 81,
+     "p25": 1116242.0,
+     "median": 1817013.0,
+     "p75": 3548677.0,
+     "p90": 5378829.0
+    },
+    "views_per_day": {
+     "n": 81,
+     "p25": 2717.0,
+     "median": 4539.0,
+     "p75": 11711.0,
+     "p90": 40967.0
+    },
+    "duration_minutes": {
+     "n": 81,
+     "p25": 14.8,
+     "median": 19.3,
+     "p75": 25.3,
+     "p90": 28.0
+    },
+    "age_days": {
+     "n": 81,
+     "p25": 187.0,
+     "median": 442.7,
+     "p75": 580.7,
+     "p90": 636.8
+    },
+    "likes_per_1k_views": {
+     "n": 81,
+     "p25": 12.1,
+     "median": 17.8,
+     "p75": 24.3,
+     "p90": 32.4
+    },
+    "comments_per_1k_views": {
+     "n": 81,
+     "p25": 0.74,
+     "median": 1.1,
+     "p75": 1.58,
+     "p90": 2.01
+    },
+    "distinct_channels": 44,
+    "top_channel_share_of_core": [
+     [
+      "Mr. Nightmare",
+      15
+     ],
+     [
+      "Chilling Scares",
+      9
+     ],
+     [
+      "The Paint Explainer",
+      4
+     ],
+     [
+      "EWU Crime Storytime",
+      3
+     ],
+     [
+      "Tyler Vitelli",
+      3
+     ]
+    ]
+   },
+   "titles": {
+    "chars": {
+     "n": 146,
+     "p25": 40.0,
+     "median": 49.0,
+     "p75": 59.0,
+     "p90": 71.5
+    },
+    "words": {
+     "n": 146,
+     "p25": 6.0,
+     "median": 8.0,
+     "p75": 9.0,
+     "p90": 12.0
+    },
+    "feature_share": {
+     "has_number": 0.38,
+     "has_year": 0.01,
+     "question": 0.03,
+     "has_colon_or_pipe": 0.23,
+     "has_dash": 0.03,
+     "has_parens": 0.06,
+     "has_hashtag": 0.0,
+     "second_person": 0.01,
+     "first_person": 0.04,
+     "ellipsis": 0.02,
+     "exclaim": 0.02,
+     "emoji": 0.01,
+     "superlative_or_shock": 0.4,
+     "mystery_word": 0.25,
+     "case_word": 0.28,
+     "proper_name": 0.9,
+     "allcaps_word_1plus": 0.29,
+     "title_case": 0.94
+    },
+    "views_per_day_lift_when_feature_present": {
+     "has_number": {
+      "n_yes": 56,
+      "median_vpd_yes": 5608.5,
+      "median_vpd_no": 8333.5,
+      "lift": 0.67
+     },
+     "has_colon_or_pipe": {
+      "n_yes": 34,
+      "median_vpd_yes": 8203.5,
+      "median_vpd_no": 7177.0,
+      "lift": 1.14
+     },
+     "has_parens": {
+      "n_yes": 9,
+      "median_vpd_yes": 4501.0,
+      "median_vpd_no": 7624.0,
+      "lift": 0.59
+     },
+     "first_person": {
+      "n_yes": 6,
+      "median_vpd_yes": 4289.0,
+      "median_vpd_no": 7635.5,
+      "lift": 0.56
+     },
+     "superlative_or_shock": {
+      "n_yes": 58,
+      "median_vpd_yes": 6709.5,
+      "median_vpd_no": 8195.0,
+      "lift": 0.82
+     },
+     "mystery_word": {
+      "n_yes": 37,
+      "median_vpd_yes": 4017.0,
+      "median_vpd_no": 8333.0,
+      "lift": 0.48
+     },
+     "case_word": {
+      "n_yes": 41,
+      "median_vpd_yes": 7761.0,
+      "median_vpd_no": 7161.0,
+      "lift": 1.08
+     },
+     "proper_name": {
+      "n_yes": 131,
+      "median_vpd_yes": 7347.0,
+      "median_vpd_no": 7647.0,
+      "lift": 0.96
+     }
+    },
+    "templates": {
+     "dramatic_irony (X Realizes / Has No Idea / Doesn't Realize)": {
+      "share": 0.1,
+      "n": 14,
+      "median_vpd": 130447.0
+     },
+     "authority_discovers (Cops/Police/Detectives find/discover)": {
+      "share": 0.05,
+      "n": 7,
+      "median_vpd": 85685.0
+     },
+     "caught_on_camera/CCTV/911/bodycam": {
+      "share": 0.05,
+      "n": 8,
+      "median_vpd": 47872.0
+     },
+     "unsolved/never solved/mystery": {
+      "share": 0.16,
+      "n": 23,
+      "median_vpd": 1904.0
+     },
+     "list_or_number (Top N / N Most / Every X)": {
+      "share": 0.29,
+      "n": 42,
+      "median_vpd": 5160.5
+     },
+     "finally_solved/truth_revealed": {
+      "share": 0.18,
+      "n": 27,
+      "median_vpd": 2637.0
+     },
+     "explained": {
+      "share": 0.05,
+      "n": 7,
+      "median_vpd": 3613.0
+     },
+     "specific_place_or_object_hook (Room 1046, motel, barn, trunk)": {
+      "share": 0.05,
+      "n": 7,
+      "median_vpd": 66617.0
+     }
+    },
+    "top_words": [
+     [
+      "disturbing",
+      37
+     ],
+     [
+      "true",
+      26
+     ],
+     [
+      "stories",
+      26
+     ],
+     [
+      "unsolved",
+      20
+     ],
+     [
+      "most",
+      19
+     ],
+     [
+      "mysteries",
+      17
+     ],
+     [
+      "horror",
+      17
+     ],
+     [
+      "murder",
+      14
+     ],
+     [
+      "case",
+      12
+     ],
+     [
+      "reddit",
+      11
+     ],
+     [
+      "killer",
+      10
+     ],
+     [
+      "crime",
+      10
+     ],
+     [
+      "cops",
+      9
+     ],
+     [
+      "scary",
+      9
+     ],
+     [
+      "full",
+      8
+     ],
+     [
+      "mystery",
+      8
+     ],
+     [
+      "internet",
+      8
+     ],
+     [
+      "realizes",
+      7
+     ],
+     [
+      "secret",
+      7
+     ],
+     [
+      "solved",
+      7
+     ],
+     [
+      "every",
+      6
+     ],
+     [
+      "cases",
+      6
+     ],
+     [
+      "explained",
+      6
+     ],
+     [
+      "story",
+      6
+     ],
+     [
+      "episode",
+      5
+     ],
+     [
+      "ever",
+      5
+     ],
+     [
+      "real",
+      5
+     ],
+     [
+      "caught",
+      4
+     ],
+     [
+      "realize",
+      4
+     ],
+     [
+      "son",
+      4
+     ]
+    ],
+    "top_quartile_by_vpd": {
+     "n": 36,
+     "chars_median": 54.5,
+     "words_median": 9.0,
+     "question_share": 0.0,
+     "number_share": 0.25,
+     "allcaps_share": 0.11
+    }
+   },
+   "chapters": {
+    "share_with_valid_chapters": 0.22,
+    "n_with": 18,
+    "n_base": 81,
+    "count": {
+     "n": 18,
+     "p25": 6.0,
+     "median": 9.0,
+     "p75": 10.0,
+     "p90": 12.6
+    },
+    "mean_spacing_seconds": {
+     "n": 18,
+     "p25": 78.75,
+     "median": 93.5,
+     "p75": 140.0,
+     "p90": 164.7
+    },
+    "chapters_per_10_min": {
+     "n": 18,
+     "p25": 4.3,
+     "median": 6.43,
+     "p75": 7.61,
+     "p90": 10.62
+    },
+    "first_real_chapter_starts_seconds": {
+     "n": 18,
+     "p25": 57.75,
+     "median": 89.5,
+     "p75": 112.0,
+     "p90": 129.3
+    },
+    "first_label_is_intro_share": 0.33,
+    "last_label_is_outro_or_conclusion_share": 0.17,
+    "label_words": {
+     "n": 162,
+     "p25": 2.0,
+     "median": 2.0,
+     "p75": 3.75,
+     "p90": 4.9
+    },
+    "median_vpd_with_chapters": 3125.0,
+    "median_vpd_without_chapters": 5143.0
+   },
+   "description": {
+    "sponsor_or_promo_code_share": 0.11,
+    "desc_chars": {
+     "n": 81,
+     "p25": 464.0,
+     "median": 822.0,
+     "p75": 1275.0,
+     "p90": 2027.0
+    },
+    "captions_uploaded_share": 0.06,
+    "has_tags_share": 0.59
+   },
+   "publish_weekday_utc_counts_mon0": {
+    "4": 11,
+    "3": 9,
+    "5": 15,
+    "6": 10,
+    "2": 14,
+    "0": 11,
+    "1": 11
+   },
+   "top_examples_by_views_per_day": [
+    {
+     "id": "I45hd-2e-ls",
+     "channel": "Unclassified",
+     "views": 5465575,
+     "views_per_day": 370556,
+     "duration_min": 18.1,
+     "chapters": 12,
+     "title_chars": 32,
+     "title": "Every Degree of Murder Explained"
+    },
+    {
+     "id": "docNEaeLRaw",
+     "channel": "EWU Bodycam",
+     "views": 5963969,
+     "views_per_day": 327566,
+     "duration_min": 21.4,
+     "chapters": 0,
+     "title_chars": 44,
+     "title": "9-Year-Old Rescues Brother From Torture Room"
+    },
+    {
+     "id": "SP78F3l8OHs",
+     "channel": "EWU Bodycam",
+     "views": 15703271,
+     "views_per_day": 213870,
+     "duration_min": 24.6,
+     "chapters": 0,
+     "title_chars": 49,
+     "title": "Wife Realizes Her Detective Husband Is a Predator"
+    },
+    {
+     "id": "ms_5fJa9wKs",
+     "channel": "STAYAWAKE - Crime & Psychology",
+     "views": 3953292,
+     "views_per_day": 209449,
+     "duration_min": 29.2,
+     "chapters": 0,
+     "title_chars": 63,
+     "title": "Cops Realize Farmer's Propane Tank Is Filled With Human Remains"
+    },
+    {
+     "id": "OBKblA3HpBU",
+     "channel": "STAYAWAKE - Crime & Psychology",
+     "views": 5482128,
+     "views_per_day": 189859,
+     "duration_min": 22.7,
+     "chapters": 0,
+     "title_chars": 53,
+     "title": "\"Friendly\" Ex-Wife Has No Idea She Was Caught On CCTV"
+    },
+    {
+     "id": "2n7cMW55_IE",
+     "channel": "EWU Crime Storytime",
+     "views": 10977288,
+     "views_per_day": 134842,
+     "duration_min": 28.3,
+     "chapters": 0,
+     "title_chars": 53,
+     "title": "Teen Killer Realizes Dad Found His Dismembered Victim"
+    },
+    {
+     "id": "SrifqEshqBM",
+     "channel": "StickBait",
+     "views": 3888843,
+     "views_per_day": 130213,
+     "duration_min": 8.0,
+     "chapters": 12,
+     "title_chars": 82,
+     "title": "She Sang at a Wedding for the Jinn Until Dawn | True Kuwaiti Horror Story Animated"
+    },
+    {
+     "id": "SEgcNB6UoQk",
+     "channel": "Chilling Scares",
+     "views": 4720883,
+     "views_per_day": 43003,
+     "duration_min": 28.8,
+     "chapters": 0,
+     "title_chars": 32,
+     "title": "5 Most Disturbing Reddit Threads"
+    },
+    {
+     "id": "XX_uLXWF0q8",
+     "channel": "EWU Crime Storytime",
+     "views": 5013604,
+     "views_per_day": 40967,
+     "duration_min": 25.3,
+     "chapters": 0,
+     "title_chars": 51,
+     "title": "Cops Realize They Interrupted a Killing in Progress"
+    },
+    {
+     "id": "7Yxl2r9Ek3M",
+     "channel": "EWU Crime Storytime",
+     "views": 3474479,
+     "views_per_day": 33944,
+     "duration_min": 20.9,
+     "chapters": 0,
+     "title_chars": 50,
+     "title": "Mom Hides Horrifying Secret From Family For Months"
+    }
+   ]
+  },
+  "fear_short": {
+   "n_found": 76,
+   "n_clean": 65,
+   "noise_share": 0.14,
+   "core_definition": "<=3 min, Latin-script, no comedy/gaming",
+   "n_core": 65,
+   "all_clean_duration_minutes": {
+    "n": 65,
+    "p25": 0.85,
+    "median": 1.07,
+    "p75": 1.63,
+    "p90": 2.93
+   },
+   "duration_bands_clean": {
+    "<30s": {
+     "n": 8,
+     "median_views_per_day": 34815.5
+    },
+    "30-60s": {
+     "n": 16,
+     "median_views_per_day": 15399.5
+    },
+    "60-120s": {
+     "n": 28,
+     "median_views_per_day": 12502.0
+    },
+    "2-3m": {
+     "n": 13,
+     "median_views_per_day": 23338.0
+    }
+   },
+   "core": {
+    "views": {
+     "n": 65,
+     "p25": 1654015.0,
+     "median": 5702310.0,
+     "p75": 13654319.0,
+     "p90": 23677948.2
+    },
+    "views_per_day": {
+     "n": 65,
+     "p25": 6242.0,
+     "median": 17608.0,
+     "p75": 40151.0,
+     "p90": 69303.8
+    },
+    "duration_minutes": {
+     "n": 65,
+     "p25": 0.8,
+     "median": 1.1,
+     "p75": 1.6,
+     "p90": 2.9
+    },
+    "age_days": {
+     "n": 65,
+     "p25": 265.6,
+     "median": 468.7,
+     "p75": 595.6,
+     "p90": 681.76
+    },
+    "likes_per_1k_views": {
+     "n": 61,
+     "p25": 13.0,
+     "median": 21.2,
+     "p75": 37.6,
+     "p90": 52.0
+    },
+    "comments_per_1k_views": {
+     "n": 65,
+     "p25": 0.08,
+     "median": 0.22,
+     "p75": 0.75,
+     "p90": 1.26
+    },
+    "distinct_channels": 47,
+    "top_channel_share_of_core": [
+     [
+      "MrBallen Shorts",
+      5
+     ],
+     [
+      "Amar Raghu",
+      5
+     ],
+     [
+      "Unmasking Crimes",
+      3
+     ],
+     [
+      "WhatTheWeb",
+      3
+     ],
+     [
+      "Spencer Lackey",
+      3
+     ]
+    ]
+   },
+   "titles": {
+    "chars": {
+     "n": 65,
+     "p25": 44.0,
+     "median": 62.0,
+     "p75": 89.0,
+     "p90": 97.0
+    },
+    "words": {
+     "n": 65,
+     "p25": 7.0,
+     "median": 10.0,
+     "p75": 12.0,
+     "p90": 13.0
+    },
+    "feature_share": {
+     "has_number": 0.28,
+     "has_year": 0.0,
+     "question": 0.09,
+     "has_colon_or_pipe": 0.34,
+     "has_dash": 0.02,
+     "has_parens": 0.02,
+     "has_hashtag": 0.75,
+     "second_person": 0.0,
+     "first_person": 0.05,
+     "ellipsis": 0.12,
+     "exclaim": 0.08,
+     "emoji": 0.46,
+     "superlative_or_shock": 0.11,
+     "mystery_word": 0.12,
+     "case_word": 0.35,
+     "proper_name": 0.66,
+     "allcaps_word_1plus": 0.29,
+     "title_case": 0.43
+    },
+    "views_per_day_lift_when_feature_present": {
+     "has_number": {
+      "n_yes": 18,
+      "median_vpd_yes": 12543.5,
+      "median_vpd_no": 22113.0,
+      "lift": 0.57
+     },
+     "question": {
+      "n_yes": 6,
+      "median_vpd_yes": 17976.0,
+      "median_vpd_no": 17608.0,
+      "lift": 1.02
+     },
+     "has_colon_or_pipe": {
+      "n_yes": 22,
+      "median_vpd_yes": 12543.5,
+      "median_vpd_no": 22788.0,
+      "lift": 0.55
+     },
+     "has_hashtag": {
+      "n_yes": 49,
+      "median_vpd_yes": 23338.0,
+      "median_vpd_no": 5348.5,
+      "lift": 4.36
+     },
+     "ellipsis": {
+      "n_yes": 8,
+      "median_vpd_yes": 14272.0,
+      "median_vpd_no": 17608.0,
+      "lift": 0.81
+     },
+     "emoji": {
+      "n_yes": 30,
+      "median_vpd_yes": 19860.5,
+      "median_vpd_no": 15552.0,
+      "lift": 1.28
+     },
+     "superlative_or_shock": {
+      "n_yes": 7,
+      "median_vpd_yes": 8831.0,
+      "median_vpd_no": 18222.0,
+      "lift": 0.48
+     },
+     "mystery_word": {
+      "n_yes": 8,
+      "median_vpd_yes": 17538.0,
+      "median_vpd_no": 17608.0,
+      "lift": 1.0
+     },
+     "case_word": {
+      "n_yes": 23,
+      "median_vpd_yes": 8831.0,
+      "median_vpd_no": 28483.5,
+      "lift": 0.31
+     },
+     "proper_name": {
+      "n_yes": 43,
+      "median_vpd_yes": 12765.0,
+      "median_vpd_no": 29651.5,
+      "lift": 0.43
+     }
+    },
+    "templates": {
+     "dramatic_irony (X Realizes / Has No Idea / Doesn't Realize)": {
+      "share": 0.02,
+      "n": 1,
+      "median_vpd": 68933.0
+     },
+     "authority_discovers (Cops/Police/Detectives find/discover)": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     },
+     "caught_on_camera/CCTV/911/bodycam": {
+      "share": 0.05,
+      "n": 3,
+      "median_vpd": 12848.0
+     },
+     "unsolved/never solved/mystery": {
+      "share": 0.03,
+      "n": 2,
+      "median_vpd": 10185.0
+     },
+     "list_or_number (Top N / N Most / Every X)": {
+      "share": 0.03,
+      "n": 2,
+      "median_vpd": 12604.0
+     },
+     "finally_solved/truth_revealed": {
+      "share": 0.05,
+      "n": 3,
+      "median_vpd": 22311.0
+     },
+     "explained": {
+      "share": 0.02,
+      "n": 1,
+      "median_vpd": 6242.0
+     },
+     "specific_place_or_object_hook (Room 1046, motel, barn, trunk)": {
+      "share": 0.06,
+      "n": 4,
+      "median_vpd": 26278.0
+     }
+    },
+    "top_words": [
+     [
+      "ghost",
+      21
+     ],
+     [
+      "crime",
+      18
+     ],
+     [
+      "horror",
+      10
+     ],
+     [
+      "spooky",
+      7
+     ],
+     [
+      "truecrime",
+      6
+     ],
+     [
+      "story",
+      6
+     ],
+     [
+      "scary",
+      6
+     ],
+     [
+      "case",
+      5
+     ],
+     [
+      "bhoot",
+      5
+     ],
+     [
+      "part",
+      5
+     ],
+     [
+      "teluguhorrorstories",
+      5
+     ],
+     [
+      "amarraghu",
+      5
+     ],
+     [
+      "shortfeed",
+      5
+     ],
+     [
+      "ytshorts",
+      4
+     ],
+     [
+      "real",
+      4
+     ],
+     [
+      "days",
+      4
+     ],
+     [
+      "creepy",
+      4
+     ],
+     [
+      "father",
+      3
+     ],
+     [
+      "son",
+      3
+     ],
+     [
+      "viral",
+      3
+     ],
+     [
+      "police",
+      3
+     ],
+     [
+      "years",
+      3
+     ],
+     [
+      "solved",
+      3
+     ],
+     [
+      "shocked",
+      3
+     ],
+     [
+      "true",
+      3
+     ],
+     [
+      "after",
+      3
+     ],
+     [
+      "did",
+      3
+     ],
+     [
+      "horrorstories",
+      3
+     ],
+     [
+      "jumpscare",
+      3
+     ],
+     [
+      "fear",
+      3
+     ]
+    ],
+    "top_quartile_by_vpd": {
+     "n": 16,
+     "chars_median": 70.5,
+     "words_median": 11.0,
+     "question_share": 0.0,
+     "number_share": 0.19,
+     "allcaps_share": 0.19
+    }
+   },
+   "chapters": {
+    "share_with_valid_chapters": 0.0,
+    "n_with": 0,
+    "n_base": 65
+   },
+   "description": {
+    "sponsor_or_promo_code_share": 0.0,
+    "desc_chars": {
+     "n": 65,
+     "p25": 0.0,
+     "median": 355.0,
+     "p75": 555.0,
+     "p90": 1212.2
+    },
+    "captions_uploaded_share": 0.0,
+    "has_tags_share": 0.49
+   },
+   "publish_weekday_utc_counts_mon0": {
+    "2": 9,
+    "0": 9,
+    "6": 10,
+    "4": 14,
+    "1": 12,
+    "5": 6,
+    "3": 5
+   },
+   "top_examples_by_views_per_day": [
+    {
+     "id": "FjE67mPJX4w",
+     "channel": "Gautam Uncovers",
+     "views": 7034423,
+     "views_per_day": 346839,
+     "duration_min": 2.9,
+     "chapters": 0,
+     "title_chars": 73,
+     "title": null
+    },
+    {
+     "id": "C2FH9U-Fupg",
+     "channel": "Rapid Rambels",
+     "views": 16482930,
+     "views_per_day": 142813,
+     "duration_min": 1.9,
+     "chapters": 0,
+     "title_chars": 97,
+     "title": null
+    },
+    {
+     "id": "sTRWj6t1sDM",
+     "channel": "Kala Parda Live ",
+     "views": 26528403,
+     "views_per_day": 141879,
+     "duration_min": 0.7,
+     "chapters": 0,
+     "title_chars": 61,
+     "title": null
+    },
+    {
+     "id": "L6_NQNl2Ty8",
+     "channel": "up wala aryan",
+     "views": 42561412,
+     "views_per_day": 110288,
+     "duration_min": 1.9,
+     "chapters": 0,
+     "title_chars": 68,
+     "title": null
+    },
+    {
+     "id": "HibPKdc-JoI",
+     "channel": "Kala Parda Live ",
+     "views": 20911787,
+     "views_per_day": 107273,
+     "duration_min": 0.6,
+     "chapters": 0,
+     "title_chars": 43,
+     "title": null
+    },
+    {
+     "id": "R7cEIG_gqLU",
+     "channel": "LIGHTS ARE OFF",
+     "views": 58009545,
+     "views_per_day": 99402,
+     "duration_min": 0.2,
+     "chapters": 0,
+     "title_chars": 73,
+     "title": null
+    },
+    {
+     "id": "EwKAE9pqOGU",
+     "channel": "Spencer Lackey",
+     "views": 39488190,
+     "views_per_day": 69551,
+     "duration_min": 0.2,
+     "chapters": 0,
+     "title_chars": 95,
+     "title": null
+    },
+    {
+     "id": "Pxs6B9wM2_c",
+     "channel": "Catching Killers",
+     "views": 40392067,
+     "views_per_day": 68933,
+     "duration_min": 1.0,
+     "chapters": 0,
+     "title_chars": 97,
+     "title": null
+    },
+    {
+     "id": "xJXU97AxlWM",
+     "channel": "Spencer Lackey",
+     "views": 47831230,
+     "views_per_day": 66561,
+     "duration_min": 0.2,
+     "chapters": 0,
+     "title_chars": 95,
+     "title": null
+    },
+    {
+     "id": "9OKDLw97S14",
+     "channel": "Diodinho",
+     "views": 23340661,
+     "views_per_day": 55388,
+     "duration_min": 1.0,
+     "chapters": 0,
+     "title_chars": 54,
+     "title": null
+    }
+   ]
+  },
+  "other_long": {
+   "n_found": 79,
+   "n_clean": 78,
+   "noise_share": 0.01,
+   "core_definition": "8-30 min, Latin-script, no comedy/gaming",
+   "n_core": 72,
+   "all_clean_duration_minutes": {
+    "n": 78,
+    "p25": 10.81,
+    "median": 14.04,
+    "p75": 16.94,
+    "p90": 18.86
+   },
+   "duration_bands_clean": {
+    "<8m": {
+     "n": 6,
+     "median_views_per_day": 3177.0,
+     "median_views": 1674986.5
+    },
+    "8-15m": {
+     "n": 39,
+     "median_views_per_day": 6645.0,
+     "median_views": 2221101.0
+    },
+    "15-20m": {
+     "n": 33,
+     "median_views_per_day": 9030.0,
+     "median_views": 3200506.0
+    },
+    "20-30m": {
+     "n": 0,
+     "median_views_per_day": null,
+     "median_views": null
+    },
+    "30-60m": {
+     "n": 0,
+     "median_views_per_day": null,
+     "median_views": null
+    },
+    "60m+": {
+     "n": 0,
+     "median_views_per_day": null,
+     "median_views": null
+    }
+   },
+   "core": {
+    "views": {
+     "n": 72,
+     "p25": 1498082.75,
+     "median": 2498596.0,
+     "p75": 5134570.0,
+     "p90": 9023955.8
+    },
+    "views_per_day": {
+     "n": 72,
+     "p25": 3460.5,
+     "median": 7695.5,
+     "p75": 15014.25,
+     "p90": 41010.5
+    },
+    "duration_minutes": {
+     "n": 72,
+     "p25": 11.4,
+     "median": 14.25,
+     "p75": 17.27,
+     "p90": 18.9
+    },
+    "age_days": {
+     "n": 72,
+     "p25": 235.68,
+     "median": 371.15,
+     "p75": 557.2,
+     "p90": 664.58
+    },
+    "likes_per_1k_views": {
+     "n": 72,
+     "p25": 7.9,
+     "median": 13.15,
+     "p75": 20.82,
+     "p90": 31.62
+    },
+    "comments_per_1k_views": {
+     "n": 72,
+     "p25": 0.42,
+     "median": 0.67,
+     "p75": 1.19,
+     "p90": 1.94
+    },
+    "distinct_channels": 60,
+    "top_channel_share_of_core": [
+     [
+      "fern",
+      3
+     ],
+     [
+      "EverythingProfessor",
+      3
+     ],
+     [
+      "Bluntly Explained",
+      3
+     ],
+     [
+      "Science Time",
+      2
+     ],
+     [
+      "Fun History",
+      2
+     ]
+    ]
+   },
+   "titles": {
+    "chars": {
+     "n": 78,
+     "p25": 42.0,
+     "median": 53.5,
+     "p75": 67.5,
+     "p90": 80.3
+    },
+    "words": {
+     "n": 78,
+     "p25": 7.0,
+     "median": 9.0,
+     "p75": 11.0,
+     "p90": 13.0
+    },
+    "feature_share": {
+     "has_number": 0.35,
+     "has_year": 0.0,
+     "question": 0.14,
+     "has_colon_or_pipe": 0.18,
+     "has_dash": 0.08,
+     "has_parens": 0.24,
+     "has_hashtag": 0.0,
+     "second_person": 0.1,
+     "first_person": 0.0,
+     "ellipsis": 0.01,
+     "exclaim": 0.03,
+     "emoji": 0.01,
+     "superlative_or_shock": 0.1,
+     "mystery_word": 0.06,
+     "case_word": 0.0,
+     "proper_name": 0.87,
+     "allcaps_word_1plus": 0.27,
+     "title_case": 0.89
+    },
+    "views_per_day_lift_when_feature_present": {
+     "has_number": {
+      "n_yes": 27,
+      "median_vpd_yes": 7085.0,
+      "median_vpd_no": 7391.0,
+      "lift": 0.96
+     },
+     "question": {
+      "n_yes": 11,
+      "median_vpd_yes": 3473.0,
+      "median_vpd_no": 7853.0,
+      "lift": 0.44
+     },
+     "has_colon_or_pipe": {
+      "n_yes": 14,
+      "median_vpd_yes": 7622.0,
+      "median_vpd_no": 7206.0,
+      "lift": 1.06
+     },
+     "has_dash": {
+      "n_yes": 6,
+      "median_vpd_yes": 3602.0,
+      "median_vpd_no": 7464.5,
+      "lift": 0.48
+     },
+     "has_parens": {
+      "n_yes": 19,
+      "median_vpd_yes": 3473.0,
+      "median_vpd_no": 8687.0,
+      "lift": 0.4
+     },
+     "second_person": {
+      "n_yes": 8,
+      "median_vpd_yes": 8072.0,
+      "median_vpd_no": 7206.0,
+      "lift": 1.12
+     },
+     "superlative_or_shock": {
+      "n_yes": 8,
+      "median_vpd_yes": 6906.0,
+      "median_vpd_no": 7695.5,
+      "lift": 0.9
+     },
+     "proper_name": {
+      "n_yes": 68,
+      "median_vpd_yes": 7359.0,
+      "median_vpd_no": 7138.5,
+      "lift": 1.03
+     }
+    },
+    "templates": {
+     "dramatic_irony (X Realizes / Has No Idea / Doesn't Realize)": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     },
+     "authority_discovers (Cops/Police/Detectives find/discover)": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     },
+     "caught_on_camera/CCTV/911/bodycam": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     },
+     "unsolved/never solved/mystery": {
+      "share": 0.01,
+      "n": 1,
+      "median_vpd": 11694.0
+     },
+     "list_or_number (Top N / N Most / Every X)": {
+      "share": 0.15,
+      "n": 12,
+      "median_vpd": 7138.5
+     },
+     "finally_solved/truth_revealed": {
+      "share": 0.04,
+      "n": 3,
+      "median_vpd": 5913.0
+     },
+     "explained": {
+      "share": 0.4,
+      "n": 31,
+      "median_vpd": 3379.0
+     },
+     "specific_place_or_object_hook (Room 1046, motel, barn, trunk)": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     }
+    },
+    "top_words": [
+     [
+      "explained",
+      28
+     ],
+     [
+      "science",
+      22
+     ],
+     [
+      "history",
+      10
+     ],
+     [
+      "minutes",
+      10
+     ],
+     [
+      "documentary",
+      6
+     ],
+     [
+      "every",
+      6
+     ],
+     [
+      "years",
+      5
+     ],
+     [
+      "most",
+      5
+     ],
+     [
+      "can",
+      4
+     ],
+     [
+      "way",
+      3
+     ],
+     [
+      "world",
+      3
+     ],
+     [
+      "finally",
+      3
+     ],
+     [
+      "ancient",
+      3
+     ],
+     [
+      "inside",
+      3
+     ],
+     [
+      "disturbing",
+      3
+     ],
+     [
+      "explanation",
+      3
+     ],
+     [
+      "since",
+      2
+     ],
+     [
+      "person",
+      2
+     ],
+     [
+      "america",
+      2
+     ],
+     [
+      "works",
+      2
+     ],
+     [
+      "bbc",
+      2
+     ],
+     [
+      "more",
+      2
+     ],
+     [
+      "civilization",
+      2
+     ],
+     [
+      "full",
+      2
+     ],
+     [
+      "actually",
+      2
+     ],
+     [
+      "hidden",
+      2
+     ],
+     [
+      "people",
+      2
+     ],
+     [
+      "real",
+      2
+     ],
+     [
+      "lost",
+      2
+     ],
+     [
+      "deadliest",
+      2
+     ]
+    ],
+    "top_quartile_by_vpd": {
+     "n": 19,
+     "chars_median": 48.0,
+     "words_median": 9.0,
+     "question_share": 0.05,
+     "number_share": 0.32,
+     "allcaps_share": 0.21
+    }
+   },
+   "chapters": {
+    "share_with_valid_chapters": 0.44,
+    "n_with": 32,
+    "n_base": 72,
+    "count": {
+     "n": 32,
+     "p25": 8.0,
+     "median": 10.0,
+     "p75": 13.0,
+     "p90": 16.9
+    },
+    "mean_spacing_seconds": {
+     "n": 32,
+     "p25": 67.5,
+     "median": 81.5,
+     "p75": 102.75,
+     "p90": 126.8
+    },
+    "chapters_per_10_min": {
+     "n": 32,
+     "p25": 5.85,
+     "median": 7.39,
+     "p75": 8.88,
+     "p90": 13.07
+    },
+    "first_real_chapter_starts_seconds": {
+     "n": 32,
+     "p25": 36.0,
+     "median": 57.0,
+     "p75": 72.0,
+     "p90": 100.3
+    },
+    "first_label_is_intro_share": 0.41,
+    "last_label_is_outro_or_conclusion_share": 0.28,
+    "label_words": {
+     "n": 351,
+     "p25": 2.0,
+     "median": 3.0,
+     "p75": 5.0,
+     "p90": 6.0
+    },
+    "median_vpd_with_chapters": 8112.5,
+    "median_vpd_without_chapters": 7622.0
+   },
+   "description": {
+    "sponsor_or_promo_code_share": 0.1,
+    "desc_chars": {
+     "n": 72,
+     "p25": 887.75,
+     "median": 1293.0,
+     "p75": 2063.5,
+     "p90": 3104.1
+    },
+    "captions_uploaded_share": 0.26,
+    "has_tags_share": 0.58
+   },
+   "publish_weekday_utc_counts_mon0": {
+    "5": 7,
+    "3": 13,
+    "6": 10,
+    "2": 14,
+    "4": 9,
+    "1": 10,
+    "0": 9
+   },
+   "top_examples_by_views_per_day": [
+    {
+     "id": "kb3fTSKF96Q",
+     "channel": "Big Think",
+     "views": 4600482,
+     "views_per_day": 271952,
+     "duration_min": 18.9,
+     "chapters": 5,
+     "title_chars": 99,
+     "title": "We’re on the edge of the greatest discovery in history | Michelle Thaller, Brian Cox, David Kipping"
+    },
+    {
+     "id": "_y9JuojAIg0",
+     "channel": "Kurzgesagt – In a Nutshell",
+     "views": 13415055,
+     "views_per_day": 181501,
+     "duration_min": 17.5,
+     "chapters": 0,
+     "title_chars": 56,
+     "title": "We Finally Know More About Humanity’s First Civilization"
+    },
+    {
+     "id": "xuApAxqWRi0",
+     "channel": "BBC Timestamp",
+     "views": 11925671,
+     "views_per_day": 163834,
+     "duration_min": 10.1,
+     "chapters": 0,
+     "title_chars": 87,
+     "title": "Breathtaking WW1 battlefield uncovers a soldier untouched since the war | BBC Timestamp"
+    },
+    {
+     "id": "GW5bAVgULEA",
+     "channel": "Architectural Digest",
+     "views": 6462610,
+     "views_per_day": 72750,
+     "duration_min": 11.4,
+     "chapters": 0,
+     "title_chars": 97,
+     "title": "Inside a Gilded Age Mansion Designed to Hide Its Servants | Inside History | Architectural Digest"
+    },
+    {
+     "id": "60PK9NYZ1JE",
+     "channel": "Yarnhub",
+     "views": 9141902,
+     "views_per_day": 60942,
+     "duration_min": 16.4,
+     "chapters": 10,
+     "title_chars": 26,
+     "title": "When Harriers Ate Skyhawks"
+    },
+    {
+     "id": "e4icPIRX9nc",
+     "channel": "CrunchLabs",
+     "views": 18095155,
+     "views_per_day": 57132,
+     "duration_min": 9.0,
+     "chapters": 0,
+     "title_chars": 48,
+     "title": "Revealing 5 Secret Magic Tricks With Science 2.0"
+    },
+    {
+     "id": "VKXQnBlzqzs",
+     "channel": "fern",
+     "views": 13187958,
+     "views_per_day": 42697,
+     "duration_min": 18.9,
+     "chapters": 0,
+     "title_chars": 27,
+     "title": "The Only Nazi Hitler Feared"
+    },
+    {
+     "id": "XQURgDXevf0",
+     "channel": "Deep Science with Mark Watts",
+     "views": 5021437,
+     "views_per_day": 41690,
+     "duration_min": 19.1,
+     "chapters": 10,
+     "title_chars": 39,
+     "title": "The Moment the Atlantic Filled a Desert"
+    },
+    {
+     "id": "RFhLRzWSFLA",
+     "channel": "Disasters Explained",
+     "views": 2221101,
+     "views_per_day": 34895,
+     "duration_min": 9.9,
+     "chapters": 11,
+     "title_chars": 29,
+     "title": "Every Tornado Shape Explained"
+    },
+    {
+     "id": "YiHrDjFKM5s",
+     "channel": "Science Time",
+     "views": 13767748,
+     "views_per_day": 27607,
+     "duration_min": 17.7,
+     "chapters": 0,
+     "title_chars": 57,
+     "title": "80 Years Since The Atomic Bombing Of Hiroshima & Nagasaki"
+    }
+   ]
+  },
+  "other_short": {
+   "n_found": 35,
+   "n_clean": 33,
+   "noise_share": 0.06,
+   "core_definition": "<=3 min, Latin-script, no comedy/gaming",
+   "n_core": 33,
+   "all_clean_duration_minutes": {
+    "n": 33,
+    "p25": 0.27,
+    "median": 0.8,
+    "p75": 1.13,
+    "p90": 2.24
+   },
+   "duration_bands_clean": {
+    "<30s": {
+     "n": 11,
+     "median_views_per_day": 92929.0
+    },
+    "30-60s": {
+     "n": 9,
+     "median_views_per_day": 27427.0
+    },
+    "60-120s": {
+     "n": 9,
+     "median_views_per_day": 65622.0
+    },
+    "2-3m": {
+     "n": 4,
+     "median_views_per_day": 119263.5
+    }
+   },
+   "core": {
+    "views": {
+     "n": 33,
+     "p25": 7497810.0,
+     "median": 11043589.0,
+     "p75": 22886250.0,
+     "p90": 45014308.8
+    },
+    "views_per_day": {
+     "n": 33,
+     "p25": 38038.0,
+     "median": 86568.0,
+     "p75": 131264.0,
+     "p90": 216310.8
+    },
+    "duration_minutes": {
+     "n": 33,
+     "p25": 0.3,
+     "median": 0.8,
+     "p75": 1.1,
+     "p90": 2.28
+    },
+    "age_days": {
+     "n": 33,
+     "p25": 108.9,
+     "median": 228.8,
+     "p75": 450.7,
+     "p90": 536.48
+    },
+    "likes_per_1k_views": {
+     "n": 32,
+     "p25": 9.5,
+     "median": 22.9,
+     "p75": 32.17,
+     "p90": 36.69
+    },
+    "comments_per_1k_views": {
+     "n": 33,
+     "p25": 0.07,
+     "median": 0.13,
+     "p75": 0.32,
+     "p90": 0.73
+    },
+    "distinct_channels": 24,
+    "top_channel_share_of_core": [
+     [
+      "MORGAR | Human History",
+      4
+     ],
+     [
+      "Hoodie Guy",
+      4
+     ],
+     [
+      "Facts' Mine",
+      2
+     ],
+     [
+      "Stay4ever",
+      2
+     ],
+     [
+      "global factz",
+      2
+     ]
+    ]
+   },
+   "titles": {
+    "chars": {
+     "n": 33,
+     "p25": 41.0,
+     "median": 46.0,
+     "p75": 65.0,
+     "p90": 87.6
+    },
+    "words": {
+     "n": 33,
+     "p25": 7.0,
+     "median": 8.0,
+     "p75": 10.0,
+     "p90": 12.6
+    },
+    "feature_share": {
+     "has_number": 0.27,
+     "has_year": 0.0,
+     "question": 0.09,
+     "has_colon_or_pipe": 0.09,
+     "has_dash": 0.0,
+     "has_parens": 0.03,
+     "has_hashtag": 0.64,
+     "second_person": 0.18,
+     "first_person": 0.0,
+     "ellipsis": 0.18,
+     "exclaim": 0.0,
+     "emoji": 0.15,
+     "superlative_or_shock": 0.06,
+     "mystery_word": 0.03,
+     "case_word": 0.0,
+     "proper_name": 0.76,
+     "allcaps_word_1plus": 0.15,
+     "title_case": 0.4
+    },
+    "views_per_day_lift_when_feature_present": {
+     "has_number": {
+      "n_yes": 9,
+      "median_vpd_yes": 86568.0,
+      "median_vpd_no": 77970.0,
+      "lift": 1.11
+     },
+     "has_hashtag": {
+      "n_yes": 21,
+      "median_vpd_yes": 87535.0,
+      "median_vpd_no": 57700.5,
+      "lift": 1.52
+     },
+     "second_person": {
+      "n_yes": 6,
+      "median_vpd_yes": 91174.0,
+      "median_vpd_no": 66521.0,
+      "lift": 1.37
+     },
+     "ellipsis": {
+      "n_yes": 6,
+      "median_vpd_yes": 77702.5,
+      "median_vpd_no": 86568.0,
+      "lift": 0.9
+     },
+     "proper_name": {
+      "n_yes": 25,
+      "median_vpd_yes": 86568.0,
+      "median_vpd_no": 74332.0,
+      "lift": 1.16
+     }
+    },
+    "templates": {
+     "dramatic_irony (X Realizes / Has No Idea / Doesn't Realize)": {
+      "share": 0.03,
+      "n": 1,
+      "median_vpd": 222972.0
+     },
+     "authority_discovers (Cops/Police/Detectives find/discover)": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     },
+     "caught_on_camera/CCTV/911/bodycam": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     },
+     "unsolved/never solved/mystery": {
+      "share": 0.03,
+      "n": 1,
+      "median_vpd": 12752.0
+     },
+     "list_or_number (Top N / N Most / Every X)": {
+      "share": 0.09,
+      "n": 3,
+      "median_vpd": 49779.0
+     },
+     "finally_solved/truth_revealed": {
+      "share": 0.03,
+      "n": 1,
+      "median_vpd": 12752.0
+     },
+     "explained": {
+      "share": 0.03,
+      "n": 1,
+      "median_vpd": 12752.0
+     },
+     "specific_place_or_object_hook (Room 1046, motel, barn, trunk)": {
+      "share": 0.0,
+      "n": 0,
+      "median_vpd": null
+     }
+    },
+    "top_words": [
+     [
+      "history",
+      26
+     ],
+     [
+      "facts",
+      14
+     ],
+     [
+      "weird",
+      3
+     ],
+     [
+      "world",
+      3
+     ],
+     [
+      "never",
+      2
+     ],
+     [
+      "biggest",
+      2
+     ],
+     [
+      "indian",
+      2
+     ],
+     [
+      "ancient",
+      2
+     ],
+     [
+      "rajasthan",
+      2
+     ],
+     [
+      "jaipur",
+      2
+     ],
+     [
+      "weirdest",
+      2
+     ],
+     [
+      "top",
+      2
+     ],
+     [
+      "one",
+      2
+     ],
+     [
+      "timeline",
+      2
+     ],
+     [
+      "india",
+      2
+     ],
+     [
+      "people",
+      2
+     ],
+     [
+      "myth",
+      2
+     ],
+     [
+      "prehistoric",
+      2
+     ],
+     [
+      "most",
+      2
+     ],
+     [
+      "years",
+      2
+     ],
+     [
+      "rare",
+      1
+     ],
+     [
+      "mars",
+      1
+     ],
+     [
+      "sunset",
+      1
+     ],
+     [
+      "seen",
+      1
+     ],
+     [
+      "misconception",
+      1
+     ],
+     [
+      "chile",
+      1
+     ],
+     [
+      "long",
+      1
+     ],
+     [
+      "thin",
+      1
+     ],
+     [
+      "longest",
+      1
+     ],
+     [
+      "narrowest",
+      1
+     ]
+    ],
+    "top_quartile_by_vpd": {
+     "n": 8,
+     "chars_median": 45.0,
+     "words_median": 8.0,
+     "question_share": 0.0,
+     "number_share": 0.12,
+     "allcaps_share": 0.25
+    }
+   },
+   "chapters": {
+    "share_with_valid_chapters": 0.0,
+    "n_with": 0,
+    "n_base": 33
+   },
+   "description": {
+    "sponsor_or_promo_code_share": 0.0,
+    "desc_chars": {
+     "n": 33,
+     "p25": 0.0,
+     "median": 93.0,
+     "p75": 946.0,
+     "p90": 1278.8
+    },
+    "captions_uploaded_share": 0.0,
+    "has_tags_share": 0.45
+   },
+   "publish_weekday_utc_counts_mon0": {
+    "3": 8,
+    "0": 3,
+    "6": 5,
+    "5": 2,
+    "1": 4,
+    "4": 4,
+    "2": 7
+   },
+   "top_examples_by_views_per_day": [
+    {
+     "id": "mvHlh1QTUvA",
+     "channel": "Manvendra Chauhan",
+     "views": 9286875,
+     "views_per_day": 844700,
+     "duration_min": 2.7,
+     "chapters": 0,
+     "title_chars": 65,
+     "title": null
+    },
+    {
+     "id": "GWO4hhueGBE",
+     "channel": "Hoodie Guy",
+     "views": 19247860,
+     "views_per_day": 523789,
+     "duration_min": 1.1,
+     "chapters": 0,
+     "title_chars": 42,
+     "title": null
+    },
+    {
+     "id": "jW3H1gXRRO4",
+     "channel": "MORGAR | Human History",
+     "views": 47569115,
+     "views_per_day": 307706,
+     "duration_min": 0.3,
+     "chapters": 0,
+     "title_chars": 49,
+     "title": null
+    },
+    {
+     "id": "u9_FM8T9RBk",
+     "channel": "MORGAR | Human History",
+     "views": 53393366,
+     "views_per_day": 222972,
+     "duration_min": 0.1,
+     "chapters": 0,
+     "title_chars": 46,
+     "title": null
+    },
+    {
+     "id": "lzGZQ50k-tU",
+     "channel": "History Unvelied92",
+     "views": 11202141,
+     "views_per_day": 189666,
+     "duration_min": 0.1,
+     "chapters": 0,
+     "title_chars": 44,
+     "title": null
+    },
+    {
+     "id": "n1pGcz7XC5w",
+     "channel": "Facts' Mine",
+     "views": 80717676,
+     "views_per_day": 184173,
+     "duration_min": 0.6,
+     "chapters": 0,
+     "title_chars": 44,
+     "title": null
+    },
+    {
+     "id": "X2LYgspI--Y",
+     "channel": "MORGAR | Human History",
+     "views": 40848068,
+     "views_per_day": 180312,
+     "duration_min": 0.1,
+     "chapters": 0,
+     "title_chars": 46,
+     "title": null
+    },
+    {
+     "id": "VzSRUWRGFlk",
+     "channel": "AnimatedHistoryLore",
+     "views": 4534279,
+     "views_per_day": 135265,
+     "duration_min": 2.7,
+     "chapters": 0,
+     "title_chars": 43,
+     "title": null
+    },
+    {
+     "id": "mB1U5W8nwTg",
+     "channel": "GeoGlobeTales",
+     "views": 36343441,
+     "views_per_day": 131264,
+     "duration_min": 1.4,
+     "chapters": 0,
+     "title_chars": 81,
+     "title": null
+    },
+    {
+     "id": "_mGdZYW2I_U",
+     "channel": "Zyver",
+     "views": 4002185,
+     "views_per_day": 122385,
+     "duration_min": 1.1,
+     "chapters": 0,
+     "title_chars": 41,
+     "title": null
+    }
+   ]
+  }
+ },
+ "fear_long_by_genre_clean": {
+  "true_crime": {
+   "n": 61,
+   "median_vpd": 23414.0,
+   "median_duration_min": 41.27,
+   "chapter_share": 0.08
+  },
+  "mystery": {
+   "n": 26,
+   "median_vpd": 2483.0,
+   "median_duration_min": 13.87,
+   "chapter_share": 0.5
+  },
+  "ghost": {
+   "n": 18,
+   "median_vpd": 3388.5,
+   "median_duration_min": 14.98,
+   "chapter_share": 0.17
+  },
+  "horror": {
+   "n": 44,
+   "median_vpd": 7177.0,
+   "median_duration_min": 28.73,
+   "chapter_share": 0.2
+  }
+ },
+ "quota": {
+  "units_spent": 1096,
+  "calls": 106,
+  "by_endpoint": {
+   "search": 1000,
+   "commentThreads": 86,
+   "videos": 10
+  }
+ },
+ "comments": {
+  "videos_sampled": {
+   "fear_long": 17,
+   "fear_short": 3,
+   "other_long": 5
+  },
+  "method": "Per video: top 100 comments by relevance + up to 100 matching searchTerms \"voice\" and (fear long) \"narrator\". Deduplicated. Keyword classes, sentiment by praise/complaint word lists.",
+  "unique_comments": {
+   "fear_long": 2373,
+   "fear_short": 300,
+   "other_long": 610
+  },
+  "mention_voice_or_narration": {
+   "fear_long": 648,
+   "fear_short": 2,
+   "other_long": 108
+  },
+  "topic_counts_by_sentiment": {
+   "fear_long": {
+    "binge_sleep": {
+     "neutral": 45,
+     "likes": 13752,
+     "mixed": 2,
+     "complaint": 4,
+     "praise": 9
+    },
+    "tangent_filler": {
+     "neutral": 7,
+     "likes": 928,
+     "praise": 1,
+     "complaint": 2
+    },
+    "respect_victims": {
+     "neutral": 87,
+     "likes": 82485,
+     "praise": 20,
+     "complaint": 10
+    },
+    "research_accuracy": {
+     "neutral": 95,
+     "likes": 99269,
+     "mixed": 5,
+     "praise": 15,
+     "complaint": 29
+    },
+    "ending": {
+     "neutral": 36,
+     "likes": 34258,
+     "praise": 7,
+     "complaint": 2,
+     "mixed": 1
+    },
+    "visuals_footage": {
+     "praise": 19,
+     "likes": 81297,
+     "neutral": 41,
+     "complaint": 6,
+     "mixed": 8
+    },
+    "pacing": {
+     "neutral": 13,
+     "likes": 5945,
+     "praise": 6,
+     "complaint": 3
+    },
+    "voice": {
+     "neutral": 412,
+     "likes": 5041,
+     "praise": 69,
+     "mixed": 24,
+     "complaint": 146
+    },
+    "storytelling": {
+     "neutral": 7,
+     "likes": 8811,
+     "praise": 20,
+     "mixed": 3
+    },
+    "length": {
+     "praise": 3,
+     "likes": 1150,
+     "complaint": 2,
+     "neutral": 3
+    },
+    "ads_sponsor": {
+     "neutral": 11,
+     "likes": 2322,
+     "complaint": 3,
+     "praise": 2,
+     "mixed": 1
+    },
+    "music_sound": {
+     "neutral": 11,
+     "likes": 1186,
+     "praise": 7,
+     "complaint": 2,
+     "mixed": 2
+    }
+   },
+   "fear_short": {
+    "visuals_footage": {
+     "neutral": 4,
+     "likes": 848,
+     "praise": 1
+    },
+    "research_accuracy": {
+     "praise": 2,
+     "likes": 125,
+     "neutral": 3
+    },
+    "respect_victims": {
+     "complaint": 1,
+     "likes": 34,
+     "praise": 1,
+     "neutral": 1
+    },
+    "pacing": {
+     "neutral": 1,
+     "likes": 4,
+     "mixed": 1
+    },
+    "ads_sponsor": {
+     "neutral": 1,
+     "likes": 3
+    },
+    "ending": {
+     "neutral": 1,
+     "likes": 4,
+     "praise": 1
+    },
+    "voice": {
+     "neutral": 1,
+     "likes": 5,
+     "complaint": 1
+    }
+   },
+   "other_long": {
+    "research_accuracy": {
+     "neutral": 22,
+     "likes": 45507,
+     "praise": 12
+    },
+    "respect_victims": {
+     "praise": 6,
+     "likes": 5072,
+     "neutral": 6,
+     "mixed": 3
+    },
+    "storytelling": {
+     "neutral": 1,
+     "likes": 6314,
+     "praise": 6
+    },
+    "ending": {
+     "neutral": 6,
+     "likes": 4608,
+     "complaint": 1,
+     "praise": 2
+    },
+    "music_sound": {
+     "praise": 14,
+     "likes": 2284,
+     "mixed": 1,
+     "neutral": 3
+    },
+    "ads_sponsor": {
+     "neutral": 5,
+     "likes": 303,
+     "praise": 1
+    },
+    "visuals_footage": {
+     "neutral": 19,
+     "likes": 3194,
+     "praise": 15,
+     "complaint": 3
+    },
+    "voice": {
+     "praise": 34,
+     "likes": 475,
+     "complaint": 12,
+     "neutral": 59,
+     "mixed": 5
+    },
+    "binge_sleep": {
+     "neutral": 6,
+     "likes": 1257,
+     "complaint": 1,
+     "praise": 1
+    },
+    "tangent_filler": {
+     "complaint": 1,
+     "likes": 31,
+     "neutral": 1
+    },
+    "length": {
+     "praise": 1,
+     "likes": 7,
+     "neutral": 1,
+     "mixed": 1
+    },
+    "pacing": {
+     "praise": 2,
+     "likes": 81,
+     "neutral": 1
+    }
+   }
+  },
+  "narration_signals": {
+   "fear_long": {
+    "self_censoring_complaint": 6,
+    "drawn_out_endings": 30,
+    "straight_to_point_no_intro": 12,
+    "too_much_fluff_or_talk": 4,
+    "dramatic_delivery_negative": 16,
+    "date_or_fact_error": 21,
+    "ai_voice_negative": 124,
+    "mispronounce": 40,
+    "timeline_or_onscreen_aid": 9,
+    "praise_voice_specific": 26,
+    "real_footage_praise": 4,
+    "want_human_real_voice": 22,
+    "long_video_binge_praise": 1,
+    "ads_midroll_complaint": 1
+   },
+   "fear_short": {
+    "date_or_fact_error": 2,
+    "self_censoring_complaint": 1,
+    "timeline_or_onscreen_aid": 1,
+    "ai_voice_negative": 1
+   },
+   "other_long": {
+    "drawn_out_endings": 5,
+    "timeline_or_onscreen_aid": 3,
+    "date_or_fact_error": 5,
+    "dramatic_delivery_negative": 1,
+    "ai_voice_negative": 9,
+    "praise_voice_specific": 12,
+    "mispronounce": 3,
+    "want_human_real_voice": 7,
+    "too_much_fluff_or_talk": 1,
+    "self_censoring_complaint": 1
+   }
+  },
+  "narration_signals_refined": {
+   "fear_long": {
+    "calm_soothing_praise": 9,
+    "fact_inconsistency_by_narrator": 22,
+    "narrator_editorialising": 11,
+    "ai_disclosure_question": 7,
+    "drawn_out_word_endings": 2
+   },
+   "other_long": {
+    "calm_soothing_praise": 5,
+    "fact_inconsistency_by_narrator": 2
+   }
+  },
+  "narration_signal_likes": {
+   "fear_long": {
+    "self_censoring_complaint": 796,
+    "drawn_out_endings": 1549,
+    "straight_to_point_no_intro": 3102,
+    "too_much_fluff_or_talk": 2662,
+    "dramatic_delivery_negative": 20,
+    "date_or_fact_error": 17795,
+    "ai_voice_negative": 16288,
+    "mispronounce": 202,
+    "timeline_or_onscreen_aid": 1786,
+    "praise_voice_specific": 33,
+    "real_footage_praise": 1557,
+    "want_human_real_voice": 26830,
+    "long_video_binge_praise": 256,
+    "ads_midroll_complaint": 1
+   },
+   "fear_short": {
+    "date_or_fact_error": 22,
+    "self_censoring_complaint": 13,
+    "timeline_or_onscreen_aid": 3,
+    "ai_voice_negative": 0
+   },
+   "other_long": {
+    "drawn_out_endings": 2221,
+    "timeline_or_onscreen_aid": 7,
+    "date_or_fact_error": 73,
+    "dramatic_delivery_negative": 20,
+    "ai_voice_negative": 1,
+    "praise_voice_specific": 93,
+    "mispronounce": 14191,
+    "want_human_real_voice": 7,
+    "too_much_fluff_or_talk": 525,
+    "self_censoring_complaint": 91
+   }
+  },
+  "videos_with_signal": {
+   "self_censoring_complaint": 7,
+   "drawn_out_endings": 17,
+   "straight_to_point_no_intro": 4,
+   "too_much_fluff_or_talk": 5,
+   "dramatic_delivery_negative": 8,
+   "date_or_fact_error": 11,
+   "ai_voice_negative": 18,
+   "mispronounce": 7,
+   "timeline_or_onscreen_aid": 8,
+   "praise_voice_specific": 13,
+   "real_footage_praise": 3,
+   "want_human_real_voice": 10,
+   "long_video_binge_praise": 1,
+   "ads_midroll_complaint": 1
+  },
+  "ai_voice_complaints_per_video": {
+   "docNEaeLRaw": 2,
+   "ms_5fJa9wKs": 2,
+   "2n7cMW55_IE": 12,
+   "rJYy0pHZDxA": 50,
+   "Ps0ZPYYTi0s": 2,
+   "-v95wdJ_10Y": 1,
+   "zy6ZN1qM3sY": 9,
+   "SEgcNB6UoQk": 16,
+   "xZ8x37iSHlY": 1,
+   "_SLEBJHJEtI": 1,
+   "DEa5hfcZyWo": 2,
+   "cqTaTm5BxBY": 6,
+   "LLupJTrDyq4": 20,
+   "FjE67mPJX4w": 1,
+   "_y9JuojAIg0": 4,
+   "VKXQnBlzqzs": 2,
+   "60PK9NYZ1JE": 2,
+   "cnZT9QMiJx4": 1
+  },
+  "paraphrases": {
+   "complaints": [
+    "The synthetic/AI-sounding narrator is the reason I stopped watching; please use a real voice. (most common complaint, 18 of 25 sampled videos had some)",
+    "The narrator mispronounced a well-known US place name and a surname; viewers took it as proof nobody checked the script or the voice.",
+    "The narration gave two different years for the same event a few sentences apart, then two different \"years ago\" figures; viewer stopped trusting the video.",
+    "On-screen text showed one sentence length and the narrator said another; viewers notice number mismatches.",
+    "The narrator drags out the ends of words and sentences for drama; it is distracting, not scary.",
+    "Drop the theatrical slow cadence and over-enunciation; a normal talking voice would be better.",
+    "The narrator acts like an expert and judges the detectives; viewers find the editorialising annoying.",
+    "Too much fluff and repetition; cut it shorter.",
+    "An ad dropped right in the middle of the case broke the tension.",
+    "A theory was dismissed too quickly without showing why."
+   ],
+   "praise": [
+    "Calm voice plus steady pacing is called soothing; people binge it and play it in the background.",
+    "Straight to the point, no long intro, no padding for time.",
+    "A small on-screen timeline in the corner made the case easy to follow.",
+    "Real evidence (photos, bodycam, 911 audio, family interviews) makes a channel stand out from AI slop channels.",
+    "A good storyteller keeps viewers to the end even when they already know the story.",
+    "Long, hour-scale videos are welcomed as background listening; some channels stopped making them.",
+    "Concrete human details (a victim trying to call for help, a mother finding her child) are what viewers quote back.",
+    "Respect for victims and families is noticed; calling vulnerable victims \"high-risk lifestyle\" is criticised.",
+    "Channels that speak plainly instead of self-censoring words (\"unalived\") are praised."
+   ],
+   "shorts": "Shorts comments discuss the people and the moral of the story; only 2 of 300 mention voice or narration. The narration is invisible when it works; the takeaway line is what gets quoted.",
+   "other_genres": "History/science viewers praise a recognisable host voice (some defend it when the host jokes it is annoying) and the music; AI-voice complaints are rarer (9 of 610)."
+  }
+ },
+ "own_first_video_vs_market": {
+  "run": "34a0f2721d3d4928a7022377190e6946",
+  "length_min": 10.07,
+  "narration_words": 1422,
+  "words_per_min": 141,
+  "you_or_your_count": 0,
+  "contraction_count": 9,
+  "question_count": 4,
+  "title_chars": 45,
+  "title_has_case_name": false,
+  "title_case": false,
+  "chapters": 7,
+  "chapters_per_10_min": 6.95,
+  "mean_chapter_spacing_s": 86,
+  "first_real_chapter_s": 111,
+  "notes": [
+   "Chapter density and spacing match the market median (6.4-7.4 per 10 min, 81-94 s apart).",
+   "First real chapter at 111 s vs market median 57-90 s: the intro runs long.",
+   "Title omits the searchable case name (Dyatlov Pass); 90% of fear long-form titles carry a proper name and the top performers name the person/place.",
+   "Narration says \"you\" 0 times in 1422 words: documentary register, which viewers of top channels do not reward."
+  ]
+ }
+}

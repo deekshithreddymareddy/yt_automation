@@ -1,0 +1,11 @@
+{"results": [
+ {"id": "https://www.loc.gov/item/2017000001/", "url": "https://www.loc.gov/item/2017000001/",
+  "title": "Search party on a snow-covered slope (handmade fixture: loc.gov answered scripted requests with a Cloudflare challenge, so this follows the documented JSON shape)",
+  "date": "1959", "contributor": ["Unknown photographer"], "subject": ["snow", "search and rescue"],
+  "location": ["united states"], "description": ["Photograph of a search party."],
+  "image_url": ["https://tile.loc.gov/storage-services/service/pnp/x/00000/00001_150px.jpg#h=113&w=150",
+                "https://tile.loc.gov/storage-services/service/pnp/x/00000/00001v.jpg#h=768&w=1024"],
+  "rights_advisory": "No known restrictions on publication.", "access_restricted": false},
+ {"id": "https://www.loc.gov/item/2017000002/", "title": "Restricted item", "image_url": ["https://tile.loc.gov/x.jpg"],
+  "access_restricted": true}
+]}

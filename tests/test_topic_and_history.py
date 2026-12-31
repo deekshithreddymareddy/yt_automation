@@ -1,0 +1,132 @@
+"""What the creator types (a topic or a small prompt) and the History page. Fakes only: no network, no credits."""
+import json
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import test_topicbank_fear as fear
+from main import JOB_FILE
+from scriptwriter import wish_block, write_shorts
+from test_autopilot import ScriptEngine, WebAutopilotTests as WebCase, short_item
+from topicbank import TopicError
+
+PAGE = (Path(__file__).resolve().parent.parent / 'static' / 'index.html').read_text(encoding='utf-8')
+
+
+class TypedTopicTests(fear.FearBankCase):
+    def typed(self, text, genre='fear', **found):
+        with patch.dict(fear.SEARCH, {query.replace('_', ' '): title for query, title in found.items()}):
+            return self.bank.typed(fear.NICHE, text, genre, self.wiki)
+
+    def test_a_true_story_gets_its_article_and_passes_the_gate(self):
+        idea = self.typed('Tell the story of the Mary Celeste', mary_celeste='Mary Celeste', the_mary_celeste='Mary Celeste')['idea']
+        self.assertEqual((idea['topic'], idea['wiki_title']), ('The Mary Celeste', 'Mary Celeste') if idea['topic'].startswith('The') else ('Tell the story of the Mary Celeste', 'Mary Celeste'))
+        self.assertTrue(self.bank.reserve(fear.NICHE, idea['id'], 'a' * 32))
+
+    def test_a_long_prompt_is_a_topic_and_how_to_tell_it(self):
+        text = ('The keepers who vanished from the Flannan Isles Lighthouse, through the captain of the relief ship who found the '
+                'door closed and had to tell their families what he saw')
+        idea = self.typed(text, flannan_isles_lighthouse='Flannan Isles Lighthouse')['idea']
+        self.assertEqual(idea['topic'], 'The keepers who vanished from the Flannan Isles Lighthouse')
+        self.assertTrue(idea['angle'].startswith('through the captain of the relief ship'))
+
+    def test_the_same_story_typed_twice_is_the_same_idea(self):
+        first = self.typed('The Mary Celeste', the_mary_celeste='Mary Celeste')['idea']
+        again = self.typed('The Mary Celeste', the_mary_celeste='Mary Celeste')['idea']
+        self.assertEqual(first['id'], again['id'])
+
+    def test_no_article_and_an_unsafe_story_are_refused_in_words(self):
+        with self.assertRaisesRegex(TopicError, 'No Wikipedia article'):
+            self.typed('a doll nobody ever heard of')
+        with self.assertRaisesRegex(TopicError, 'cannot be made'):
+            self.typed('Example Hall', example_hall='Example Hall')  # A child victim.
+        self.assertEqual(self.saved()['ideas'], [])
+
+    def test_an_explainer_needs_no_article(self):
+        idea = self.bank.typed('personal finance', '5 money habits that keep people poor', 'explainer', self.wiki)['idea']
+        self.assertEqual(idea['topic'], '5 money habits that keep people poor')
+        self.assertEqual(self.wiki.calls, [])
+
+
+class WishTests(unittest.TestCase):
+    def test_the_wish_reaches_the_writer_and_nothing_changes_without_one(self):
+        plain, wished = ScriptEngine({'shorts': [short_item(1)]}), ScriptEngine({'shorts': [short_item(1)]})
+        write_shorts(plain, 'space facts', 1, [])
+        write_shorts(wished, 'space facts', 1, [], wish='why Venus spins <b>backwards</b>')
+        self.assertNotIn('creator_request', plain.prompts[0][1])
+        self.assertTrue(wished.prompts[0][1].startswith(plain.prompts[0][1]))
+        self.assertIn('<creator_request>\nwhy Venus spins b backwards /b\n</creator_request>', wished.prompts[0][1])
+        self.assertEqual(wish_block('  '), '')
+
+
+class HistoryTests(WebCase):
+    # Only the tests below: the parent's own run in test_autopilot.
+    test_start_follow_download_and_mark_posted = test_bad_requests_are_explained = None
+
+    def finished(self, client, **body):
+        response = client.post('/api/autopilot', json={'niche': 'space facts', 'count': 1, 'voice': 'af_heart', **body})
+        self.assertEqual(response.status_code, 202, response.text)
+        deadline = time.monotonic() + 10
+        while (run := client.get(f'/api/autopilot/{response.json()["id"]}').json())['status'] not in ('ready', 'error'):
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.02)
+        return run
+
+    def test_a_typed_short_is_about_the_topic_and_is_listed(self):
+        client = self.client()
+        run = self.finished(client, topic='  why Venus   spins backwards ')
+        self.assertEqual((run['status'], run['wish'], run['genre']), ('ready', 'why Venus spins backwards', 'explainer'))
+        data = client.get('/api/history').json()
+        self.assertEqual((len(data['runs']), data['clips'], data['jobs']), (1, [], []))
+        row = data['runs'][0]
+        self.assertEqual((row['id'], row['kind'], row['status'], row['ready'], row['posted']), (run['id'], 'shorts', 'ready', 1, False))
+        self.assertEqual(row['title'], run['shorts'][0]['seo']['title'])
+        self.assertNotIn('shorts', row)  # Light rows: the whole run is asked for when it is opened.
+
+    def test_a_typed_long_video_becomes_its_idea(self):
+        client, asked = self.client(), {}
+        with patch.object(self.service, 'typed_idea', return_value='0123456789ab') as typed, \
+                patch.object(self.service, 'submit', side_effect=lambda *args, **options: asked.update(options) or {'id': 'x'}):
+            response = client.post('/api/autopilot', json={'niche': 'stories', 'kind': 'long', 'topic': 'The Mary Celeste'})
+        self.assertEqual(response.status_code, 202, response.text)
+        typed.assert_called_once_with('stories', 'The Mary Celeste', 'fear')  # The topic's own words set the style.
+        self.assertEqual((asked['topic_id'], asked['wish'], asked['genre']), ('0123456789ab', 'The Mary Celeste', 'fear'))
+
+    def test_a_short_topic_is_refused(self):
+        self.assertEqual(self.client().post('/api/autopilot', json={'niche': 'space', 'topic': 'x'}).status_code, 422)
+
+    def test_clips_from_before_a_restart_are_listed(self):
+        client = self.client()
+        root = client.app.state.jobs.media_root
+        old, new = root / ('a' * 32), root / ('b' * 32)
+        for folder in (old, new, root / 'not-a-job', root / ('c' * 32)):
+            folder.mkdir(parents=True)
+        (old / 'clip1.mp4').write_bytes(b'one'); (old / 'clip1_title.txt').write_text('A title', encoding='utf-8')
+        (new / 'clip1.mp4').write_bytes(b'two')
+        (new / JOB_FILE).write_text(json.dumps({'source_name': 'My podcast', 'created_at': '2099-01-01T00:00:00+00:00', 'clips': [{'title': 'Kept', 'url': 'u'}]}), encoding='utf-8')
+        clips = client.get('/api/history').json()['clips']
+        self.assertEqual([(row['title'], row['clips'][0]['title']) for row in clips], [('My podcast', 'Kept'), ('A title', 'A title')])
+        self.assertEqual(client.get(clips[1]['clips'][0]['url']).content, b'one')
+        self.assertEqual(client.get(f'/outputs/{"b" * 32}/{JOB_FILE}').status_code, 404)  # Never served.
+
+    def test_a_shared_link_sees_no_history(self):
+        response = self.client(public_origin='https://test-8000.inc1.devtunnels.ms').get('/api/history')
+        self.assertEqual(response.status_code, 403, response.text)
+
+
+class PageTests(unittest.TestCase):
+    def test_long_videos_shorts_history_and_settings_are_separate_pages(self):
+        for link in ('href="#long"', 'href="#shorts"', 'href="#history"', 'href="#settings"', 'href="/seo"'):
+            self.assertIn(link, PAGE)
+        self.assertIn("request('/api/history'", PAGE)
+        self.assertIn('(data.runs || []).filter(isWorking)', PAGE)  # Finished videos stay off the making pages.
+        self.assertNotIn('innerHTML', PAGE)
+
+    def test_the_topic_travels_with_both_kinds(self):
+        self.assertIn('wish ? {topic:wish} : {}', PAGE)
+        self.assertEqual(PAGE.count('...about}'), 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

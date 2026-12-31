@@ -1,0 +1,12 @@
+# The training environment (.tools/train-venv). NOT for the app's own .venv. Versions looked up on 23 Dec 2026, not yet installed.
+# torch comes first and from another place (README.md, step 1): the torch on PyPI for Windows cannot use the graphics card.
+# torch==2.9.1+cu128 (step 1a)
+transformers==5.27.1
+peft==0.22.0
+bitsandbytes==0.51.0
+accelerate==1.16.0
+sentencepiece==0.2.3
+numpy==2.4.6
+huggingface-hub==2.8.0
+tokenizers==0.23.3
+safetensors==0.8.0

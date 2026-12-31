@@ -1,0 +1,981 @@
+{
+  "version": "2026-12-22.2",
+  "about": "Machine-readable edit and sound rules for yt_shorts (long videos and Shorts). The readable version, with the reason and source of every rule, is youtuber/EDIT_STYLE.md; the code changes that make the edit read this file are in youtuber/EDIT_HOOKS.md. Nothing reads this file yet.",
+  "how_to_read": {
+    "resolve": "style = deep_merge(defaults, parents[genres[key].parent], genres[key]). Dicts merge key by key; lists and numbers replace. Keys that start with '_' are notes for people and are skipped by code.",
+    "genre_key": "The same keys as youtuber/genres.json (resolved the same way: ARCHITECTURE.md section 5).",
+    "ranges": "A two-number list is [low, high]. Seconds unless the key says otherwise (_frames, _pct, _db, _lu, _px, _hz, _ms).",
+    "_rule": "The rule ids in EDIT_STYLE.md that a block implements.",
+    "evidence": "O official platform page; R peer-reviewed research or standard; E named working editor; P practitioner or vendor guidance (a heuristic); M measured on our own first video; H house value derived from the above, a starting value to tune on rendered frames and by ear."
+  },
+  "baseline_first_video": {
+    "_note": "Dyatlov Pass, run 34a0f2721d3d4928a7022377190e6946, long1.mp4, measured 2026-12-22. What the targets below are set against.",
+    "shots": 125,
+    "shot_median_s": 4.3,
+    "shot_mean_s": 4.84,
+    "share_under_2s": 0.016,
+    "longest_shot_s": 18.83,
+    "runtime_in_holds_of_8s_or_more": 0.26,
+    "first_shot_s": 7.0,
+    "cuts_at_sentence_start": 0.93,
+    "cuts_inside_a_sentence_on_purpose": 0,
+    "lag1_autocorrelation": 0.01,
+    "cuts_per_min_by_chapter": [12.9, 14.3, 10.9, 12.3, 12.4, 11.7, 12.2],
+    "ai_share_of_picture_time": 0.859,
+    "real_archive_pictures": 2,
+    "archive_share_of_screen_time": 0.015,
+    "longest_ai_run_shots": 10,
+    "longest_stretch_without_real_material_s": 110.1,
+    "same_picture_pairs": 17,
+    "host_box_share": 0.80,
+    "host_full_frame_share": 0.124,
+    "labels": 15,
+    "labels_before_their_sentence": 9,
+    "labels_gone_before_said": 5,
+    "caption_cues": 268,
+    "caption_cues_under_0_6s": 22,
+    "one_word_cues": 21,
+    "voice_minus_bed_db_while_speaking": 18.6,
+    "bed_energy_under_300hz": 0.88,
+    "dip_level_dbfs": -45.5,
+    "audible_effects": 7,
+    "pause_values_share_top3": 0.91,
+    "lufs": -14.6,
+    "true_peak_dbtp": -1.4,
+    "lra_lu": 4.1,
+    "short_term_loudness_spread_lu": 1.7
+  },
+
+  "defaults": {
+    "long": {
+      "pace": {
+        "_rule": "SL1-SL8",
+        "sections": {
+          "_note": "Cuts per minute by script tension. hook = chapter 1 up to its turn or 30 s; setup = 'calm' segments in chapters 1-2 and in the first 15% of a later chapter; evidence = other 'calm' segments; dread = beat 'tension'; a beat 'reveal' or a chill beat gets the reveal treatment (see reveal).",
+          "hook": {"cuts_per_min": [16, 22], "min_shot_s": 0.8},
+          "setup": {"cuts_per_min": [12, 16], "min_shot_s": 1.2},
+          "evidence": {"cuts_per_min": [9, 13], "min_shot_s": 1.2},
+          "dread": {"cuts_per_min": [7, 10], "min_shot_s": 1.5}
+        },
+        "opening": {"first_shot_max_s": 4.0, "first_30s_median_max_s": 3.5, "first_30s_longest_s": 5.0},
+        "wave": {
+          "period_s": [30, 45],
+          "depth": 0.20,
+          "jitter": 0.08,
+          "lag1_autocorrelation_min": 0.15,
+          "equal_neighbours_tolerance": 0.10,
+          "equal_neighbours_in_a_row_max": 2
+        },
+        "targets": {
+          "shot_median_s": [3.5, 5.0],
+          "shot_p25_s": [2.3, 3.6],
+          "shot_p75_s": [5.0, 6.5],
+          "share_under_2s": [0.10, 0.20],
+          "share_12s_or_more_max": 0.01,
+          "runtime_in_holds_of_8s_or_more_max": 0.10,
+          "fastest_over_slowest_minute_min": 1.5
+        },
+        "burst": {"every_s": [120, 180], "shots": [4, 8], "shot_s": [0.6, 1.5], "real_picture_min_s": 0.8, "never": ["real_person", "page"], "where": ["list", "reveal", "recap"]}
+      },
+      "cut": {
+        "_rule": "CT1-CT10",
+        "boundary_cost": {"sentence": 0.0, "chapter": 0.0, "clause": 0.10, "word_gap": 0.30},
+        "share_at_sentence_start": [0.45, 0.65],
+        "sentence_start_window_s": [-0.6, 0.25],
+        "on_line_lead_frames": [2, 4],
+        "picture_leads": {"lead_s": [0.3, 0.6], "needs_pause_s": 0.75, "share_of_sentence_cuts_max": 0.25},
+        "min_word_gap_ms": 40,
+        "inner_cut_quiet_within_s": 0.25,
+        "split_sentence_over_words": 12,
+        "split_sentence_over_s": 4.5,
+        "split_not_in": ["dread", "reveal", "planned_hold"],
+        "merge_sentence_under_words": 5,
+        "merge_sentence_under_s": 1.8,
+        "named_thing_early_max_s": 0.5,
+        "named_thing_late_max_s": 0.3,
+        "no_cut_inside_ellipsis_pause": true,
+        "hold_after_question_s": 0.4,
+        "j_cut_frames": [6, 12],
+        "l_cut_frames": [6, 15],
+        "chapter_open_shots": ["wide", "medium", "detail"],
+        "size_change_between_framings_min": 1.3
+      },
+      "holds": {
+        "_rule": "HD1-HD8",
+        "cap_without_reason_s": {"ai_still": 6.0, "stock": 8.0, "real_photo": 8.0, "host_full": 8.0},
+        "cap_with_reason_s": {
+          "reveal": 10.0,
+          "evidence": 10.0,
+          "document": 10.0,
+          "quote": 10.0,
+          "map": 12.0,
+          "timeline": 12.0,
+          "grief": 8.0,
+          "dread": 10.0,
+          "dread_ai_still": 8.0,
+          "end_bed": 20.0
+        },
+        "absolute_cap_s": 12.0,
+        "inner_change_every_s": [4.0, 5.0],
+        "inner_changes": ["second_stage_of_move", "tighter_framing", "label", "highlight", "map_step"],
+        "after_payoff_line_s": [0.8, 1.5],
+        "real_min_s": {"person": 2.5, "page": 3.5},
+        "static_real_photo_share_max": 0.125,
+        "dead_air_max_s": 1.0,
+        "planned_silence_max_s": 1.5
+      },
+      "motion": {
+        "_rule": "MV1-MV9",
+        "speed_pct_per_s": {
+          "ordinary": [1.0, 2.0],
+          "dread": [0.5, 1.0],
+          "short_shot_under_3s": [2.0, 3.0],
+          "real_person": [0.4, 0.8],
+          "max": 4.0
+        },
+        "total_pct": {"shot_3_5s": [4, 8], "shot_6_10s": [8, 15], "max": 30},
+        "pan_pct_width_per_s": [2, 5],
+        "pan_total_pct_width_max": 20,
+        "moves": ["push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "static"],
+        "mix": {"push_in": 0.50, "pull_out": 0.22, "pan": 0.17, "tilt": 0.11},
+        "static": "by choice only (holds.static_real_photo_share_max), never drawn from the mix",
+        "same_move_in_a_row_max": 1,
+        "speed_jitter": 0.25,
+        "easing": {
+          "under_s": 5.0,
+          "short": "constant_already_moving",
+          "long": "ease_out",
+          "settle_last_s": 1.0,
+          "never_ease_in_from_stop": true
+        },
+        "long_hold_second_stage_at_s": 4.5,
+        "anchor": {"order": ["face_avoid", "named_thing", "thirds"], "never_push_into_face": true, "grid": [3, 3]},
+        "motive": {
+          "push_in": ["found", "inside", "detail", "name", "face", "mark", "cut", "note", "wound", "closer", "look"],
+          "pull_out": ["alone", "empty", "vast", "miles", "kilometres", "nothing", "whole", "entire", "surrounded", "isolated"],
+          "pan": ["walked", "followed", "trail", "road", "river", "along", "toward", "from", "route", "railway", "line"],
+          "tilt_up": ["above", "tower", "mountain", "peak", "sky", "height", "ceiling"],
+          "tilt_down": ["below", "ravine", "floor", "buried", "under", "grave", "depth", "down"]
+        },
+        "stock_clip": {
+          "add_push_if_locked_off_pct_per_s": [1.0, 1.5],
+          "locked_off_mean_frame_difference_max": 0.9,
+          "trim_head_s": 0.5,
+          "min_usable_s": 1.5
+        },
+        "parallax": {"enabled": false, "share_max": 0.125, "layer_shift_pct_width": [3, 6], "seconds": [5, 10]}
+      },
+      "zoom_punch": {
+        "_rule": "MV10",
+        "scale": [1.08, 1.15],
+        "ease_frames": [0, 4],
+        "min_gap_s": 30,
+        "max_in_a_row": 2,
+        "where": ["host_full", "key_number", "document_detail"]
+      },
+      "broll": {
+        "_rule": "BR1-BR11",
+        "jobs": ["shows_noun", "evidence", "place", "time", "feeling", "host"],
+        "source_order": ["real_archive", "real_stock", "map_or_graphic", "ai_fill"],
+        "ai_share_of_picture_time_max": 0.333,
+        "ai_share_of_picture_time_hard_max": 0.45,
+        "real_share_of_screen_time_min": 0.40,
+        "ai_run_shots_max": 4,
+        "ai_run_seconds_max": 20,
+        "stretch_without_real_material_max_s": 45,
+        "stretch_without_real_material_hard_max_s": 60,
+        "generic_clip_rule": "reject a clip that would fit 10 other lines of the script",
+        "stock_fit": {
+          "frame_floor_logit": -4.6,
+          "margin_logit": 1.0,
+          "period_gap_logit": 1.0,
+          "_note": "Scores alone did not separate right from wrong clips in the first video (the wrong ones scored -0.68 to -2.59, the right ones -2.02 to +3.99). The tag veto and the state check below do the work."
+        },
+        "tag_veto": {
+          "historical_or_remote": [
+            "ski resort", "ski slope", "ski lift", "skiing", "winter sport", "road", "winding-road", "highway", "car",
+            "vehicle", "headlight", "driving", "traffic", "street lamp", "streetlight", "power line", "pylon",
+            "apartment", "skyscraper", "city", "tourist", "tourism", "travel", "resort", "hotel", "neon", "smartphone",
+            "laptop"
+          ],
+          "wrong_place_when_tag_names_a_region_not_in_story": "warn"
+        },
+        "state_check": ["object_state", "count", "era", "terrain", "people_present"],
+        "no_model_drawn_text": true,
+        "no_ai_face_under_real_name": true,
+        "progress_one_picture_instead_of_a_weak_new_one": ["crop", "push_to_new_detail", "map_step"]
+      },
+      "dedupe": {
+        "_rule": "DD1-DD5",
+        "same_picture": {"dhash8_max": 2, "dhash16_max": 20, "thumb_correlation_min": 0.975, "max_uses": 1},
+        "look_alike": {
+          "thumb_px": [28, 14],
+          "thumb_correlation_min": 0.86,
+          "min_gap_s": 60,
+          "max_pairs_per_video": 2,
+          "never_in_same_chapter": true
+        },
+        "stock_clip": {"max_uses": 1, "second_use_needs_new_in_point_and_gap_s": 60},
+        "exempt": ["callback", "framings_of_one_real_photo"],
+        "framings_of_one_real_photo_max": 3,
+        "host_gesture_repeat_min_gap_s": 60
+      },
+      "host": {
+        "_rule": "HO1-HO9",
+        "full_frame_when": [
+          "first_viewer_address_in_first_30s", "chapter_first_sentence_if_question_or_address", "signpost", "rhetorical_question",
+          "verdict_or_opinion", "question_before_reveal", "mid_ask", "sign_off"
+        ],
+        "full_frame_turn_s": [3.0, 4.9],
+        "full_frame_turn_max_s": 8.0,
+        "full_frame_turn_over_one_clip_needs": "a cut to a second clip and size at a sentence boundary",
+        "full_frame_share": [0.05, 0.10],
+        "full_frame_turns_per_10min": [6, 10],
+        "chapters_opened_by_host_share_max": 0.5,
+        "chapters_opened_by_host_in_a_row_max": 1,
+        "first_full_frame_window_s": [6.0, 30.0],
+        "cold_open_pictures_only_s": 6.0,
+        "never_as_fallback_for_missing_picture": true,
+        "box_off_when": [
+          "real_document", "map", "timeline", "quote_card", "real_photo_of_person", "reveal_hold", "dread_hold", "end_bed"
+        ],
+        "box_visible_share": [0.20, 0.45],
+        "box_share_cap": "(distinct clips * clip length * clip.max_uses_per_video - full-frame seconds) / runtime",
+        "box_appearances_per_10min": [4, 9],
+        "box_appearance_s": [8, 25],
+        "box_continuous_max_s": 25,
+        "box_width_share": [0.15, 0.22],
+        "box_enters_on_cut": true,
+        "glide_s": 0.4,
+        "framings": [1.0, 1.12],
+        "punch_between_consecutive_host_shots": [1.08, 1.15],
+        "clip": {
+          "same_clip_min_gap_s": 60,
+          "max_uses_per_video": 4,
+          "deal": "one_shuffled_deck_per_video",
+          "crossfade_frames": 8,
+          "speed": [0.92, 1.0],
+          "cut_before_loop": true
+        },
+        "never_over": ["most_important_real_image_of_chapter", "victim_photo", "label_zone"]
+      },
+      "text": {
+        "_rule": "TX1-TX12",
+        "one_extra_element_at_a_time": true,
+        "max_words": 8,
+        "max_lines": 2,
+        "full_card_over_words": 12,
+        "hold_s": {"formula": "max(1.5, 0.6 * words) + 0.5", "per_word": 0.6, "floor": 1.5, "plus": 0.5, "cap": 7.0},
+        "in_time_tolerance_s": [-0.1, 0.3],
+        "never_before_previous_sentence_ends": true,
+        "anim_in_out_s": [0.2, 0.4],
+        "typewriter_max_s": 1.0,
+        "typewriter_step_ms_max": 45,
+        "same_wording_as_voice": true,
+        "one_format_per_video": true,
+        "no_repeat_of_same_text": true,
+        "style": "clean_sans",
+        "stamp": {
+          "format": "{place} · {date}",
+          "case": "upper",
+          "hold_s": [2.0, 4.0],
+          "zone": "left_lower_third_above_captions"
+        },
+        "name_card": {"lines": ["name", "role, year"], "hold_s": [4.0, 6.0], "reshow_after_s": 180, "never_on_ai_face": true},
+        "number_callout": {"hold_s": [2.0, 4.0], "min_gap_s": 20, "with_unit": true, "on_spoken_word": true},
+        "quote_card": {
+          "words": [8, 30],
+          "plate_dim": [0.4, 0.6],
+          "reveal": "by_phrase_with_voice",
+          "source_line": "name, year",
+          "verbatim_only": true,
+          "hide_caption_while_shown": true
+        },
+        "provenance_tag": {
+          "ai_of_real_event": "ILLUSTRATION",
+          "reenactment": "RECONSTRUCTION",
+          "real": "ARCHIVE · {year}",
+          "hold_s": [3.0, 4.0],
+          "first_use_only_for_real": true,
+          "size_px": 26,
+          "zone": "top_left"
+        },
+        "contrast_min": 4.5,
+        "chapter_card": {
+          "seconds": 2.4,
+          "range_s": [1.5, 3.0],
+          "number_matches_youtube_chapters": true,
+          "vary_background": ["host_full", "chapter_first_picture_dimmed"]
+        },
+        "chapter_tag": {"show_s": 6.0, "_was": "the whole chapter (477 of 604 s)"}
+      },
+      "maps": {
+        "_rule": "MP1-MP6",
+        "first_within_s": 90,
+        "again_when_places_in_one_passage": 2,
+        "on_screen_s": [5, 12],
+        "zoom_s": [1.5, 3.0],
+        "hold_after_zoom_min_s": 3.0,
+        "route_draw_s": [2.0, 4.0],
+        "labels_max": 3,
+        "label_on_spoken_name": true,
+        "real_map_data_only": true,
+        "timeline": {"when_dates_in_60s": 3, "step_s": [4, 8], "one_design_per_video": true, "dim_past_dates": true}
+      },
+      "documents": {
+        "_rule": "DC1-DC6",
+        "whole_page_min_s": 1.0,
+        "total_s": [5, 10],
+        "settle_on": "heading_then_quoted_line",
+        "highlight": {
+          "enabled": false,
+          "s_per_word": 0.3,
+          "_note": "Needs OCR to find the line on the page; none is installed. Until then the quoted line is set by the editor beside the page (pull_quote)."
+        },
+        "pull_quote": {"enabled": true, "side": "right", "max_words": 18},
+        "tilt_deg": [1, 2],
+        "shadow": true,
+        "page_must_support_line": true,
+        "credit": {"hold_s": [3, 4], "first_use_only": true},
+        "grade": "plain_grain_only"
+      },
+      "reveal": {
+        "_rule": "RV1-RV9",
+        "_note": "build, burst_before, hold, music_dip, voice and pause together are the full device. Beats over full_devices_per_10min_max get light_treatments.",
+        "full_devices_per_10min_max": 2,
+        "light_treatments": {"elements": ["pause", "hold", "thin_music", "document_cut", "plain"], "per_beat": [1, 2], "same_mix_per_video_max": 1},
+        "strong_facts_left_untreated_min": 1,
+        "build": {"from_s_before_P": 12.0, "to_s_before_P": 2.0, "swell_db": 5.0, "dark_lowpass_hz": 3500},
+        "burst_before": {"window_s": 4.6, "shots": [3, 6], "shot_s": [0.8, 1.5], "per_video_max": 1, "skip_if_victim_or_grief": true},
+        "hold": {
+          "from": "payoff_line_first_word",
+          "to_s_after_P": [2.5, 4.0],
+          "max_s": 10.0,
+          "push_pct_per_s": [0.5, 1.0],
+          "push_toward": "named_thing",
+          "box": "off",
+          "captions": "on",
+          "no_label": true
+        },
+        "music_dip": {
+          "lead_s": 1.5,
+          "depth_db": [-9.0, -6.0],
+          "depth_start_db": -8.0,
+          "dark_lowpass_hz": null,
+          "release_s": 6.0,
+          "return_s": 2.5,
+          "floor": "sound.music.phone.pause_floor_dbfs"
+        },
+        "voice": {"presence_hz": 3000, "presence_db": 1.5, "level_db": -1.5},
+        "pause_after_s": {"plain": [1.1, 1.8], "strongest": [1.7, 2.6], "micro": [0.4, 0.8]},
+        "hit": {"kind": "boom", "delay_s": [0.1, 0.6], "per_video_max": 2, "first_choice": "strongest", "attack_ms_min": 40},
+        "full_device_min_gap_s": 90,
+        "none_in_last_s": 20,
+        "ellipsis": {"picture_holds_through_pause": true, "reveal_words_max": 6}
+      },
+      "interrupts": {
+        "_rule": "PI1-PI6",
+        "format_change_every_s": [45, 90],
+        "first_at_s": [25, 35],
+        "types_min_per_10min": 4,
+        "count_min_per_10min": 7,
+        "never_same_type_twice_running": true,
+        "snap_to_script_turn_within_s": 10,
+        "types": [
+          "map", "document", "quote_card", "timeline", "host_full", "real_photo_run", "burst", "number_callout",
+          "black_beat", "theory_card"
+        ],
+        "prefer": ["host_full", "number_callout", "document", "map", "burst"],
+        "black_beat": {"black_s": [0.3, 1.0], "per_video_max": 2}
+      },
+      "transitions": {
+        "_rule": "TR1-TR6",
+        "straight_cut_share_min": 0.95,
+        "dissolve": {
+          "when": ["time_jump", "place_change", "memory"],
+          "frames": [12, 20],
+          "long_frames": [24, 48],
+          "per_10min_max": 8
+        },
+        "fade_to_black": {
+          "when": ["end_of_video_after_end_bed", "major_time_jump"],
+          "fade_s": [0.5, 1.0],
+          "black_s": [0.3, 1.0],
+          "per_video_max": 2
+        },
+        "first_frame": "strongest_true_picture_no_fade",
+        "banned": ["wipe", "page_curl", "spin", "zoom_blur", "glitch_on_ordinary_cut", "whoosh_on_every_cut"],
+        "glitch_or_flash_accents_max": 0
+      },
+      "grade": {
+        "_rule": "GR1-GR7",
+        "one_look_per_video": true,
+        "look": "neutral_punch",
+        "order": ["match_exposure", "neutralise_source_look", "shared_look", "one_grain_layer"],
+        "mean_luma": [35, 170],
+        "night_shot_mean_luma_min": 28,
+        "night_shot_p95_luma_min": 110,
+        "never_below_mean_luma": 22,
+        "neighbour_mean_luma_jump_max": 40,
+        "stock_saturation_tolerance": 0.15,
+        "real_photos_and_documents": "grain_only",
+        "export": {"matrix": "bt709", "range": "tv", "codec": "h264", "pix_fmt": "yuv420p"}
+      },
+      "captions": {
+        "_rule": "CP1-CP8",
+        "mode": "burned",
+        "modes_allowed": ["burned", "cc_only", "emphasis_only"],
+        "upload_srt_when_burned": false,
+        "chars_per_line": 42,
+        "lines": 1,
+        "cps_max": 20,
+        "min_cue_s": 0.83,
+        "max_cue_s": 7.0,
+        "tail_after_speech_s": 0.5,
+        "gap_frames": 2,
+        "snap_to_cut_within_s": 0.5,
+        "no_one_word_cue": true,
+        "break_by_sense": true,
+        "never_end_a_cue_on": ["a", "an", "the", "of", "in", "on", "at", "to", "and", "but", "or", "his", "her", "their"],
+        "emphasis": {
+          "enabled": true,
+          "what": ["number", "name_first_mention"],
+          "per_cue_max": 1,
+          "share_of_cues_max": 0.25,
+          "colour": "accent"
+        },
+        "hide_under": ["quote_card"]
+      },
+      "end_screen": {
+        "_rule": "EN1-EN5",
+        "tail_after_last_word_s": 19.0,
+        "bed_s": 15.0,
+        "bed_range_s": [12, 20],
+        "final_story_picture_s": [3, 6],
+        "voice_over_bed_s": [5, 8],
+        "pointer_line_words_max": 12,
+        "elements": 2,
+        "free_zone": "right_two_thirds",
+        "background": "slow_moving_not_a_repeat",
+        "host": "left_third_or_none",
+        "no_fade_to_black_before_end": true,
+        "music_fade_s": 4.0
+      }
+    },
+
+    "shorts": {
+      "_rule": "SH1-SH10",
+      "pace": {
+        "shot_median_s": [1.8, 3.0],
+        "shot_max_s": 5.0,
+        "min_shot_s": 0.8,
+        "first_cut_within_s": 2.0,
+        "split_line_over_s": 3.5,
+        "movement_in_every_shot": true
+      },
+      "hook": {
+        "text_words": [3, 6],
+        "text_within_s": 0.3,
+        "text_hold_s": [1.6, 2.8],
+        "first_frame": "strongest_picture_never_black"
+      },
+      "length_s": {"quick_fact": [15, 30], "story": [30, 45], "max_unless_exceptional": 60},
+      "motion": {"speed_pct_per_s": [2.0, 3.0], "person_pct_per_s": [0.7, 1.0], "total_pct_max": 12},
+      "zoom_punch": {"every_s": [3, 6], "scale": [1.08, 1.15], "hardest_on": "reveal"},
+      "captions": {
+        "words_per_group": [1, 3],
+        "highlight": "active_word",
+        "colours": "palette",
+        "lead_s": [0.0, 0.1],
+        "hook_animation": "pop"
+      },
+      "safe_area_px": {"top": 288, "bottom": 560, "right": 150, "left": 60},
+      "end": {"loop_back_to_first_frame": true, "no_outro": true, "no_fade": true},
+      "music": {"gain": 0.35, "edge_gain": 0.32, "dip_db": -9.0, "dip_ramp_s": 1.0},
+      "sfx": {"max_events": 12, "min_gap_s": 3.0, "never_on_word": true, "allowed": ["pop", "whoosh", "impact", "ding"]}
+    },
+
+    "sound": {
+      "voice": {
+        "_rule": "VO1-VO9",
+        "chain": ["highpass", "mud_cut_if_boomy", "compressor", "deesser", "presence", "room"],
+        "highpass_hz": 70,
+        "mud_cut": {"hz": 300, "db": -2.0, "only_if_boomy": true},
+        "compressor": {
+          "ratio": 2.5,
+          "threshold_db": -20,
+          "attack_ms": 15,
+          "release_ms": 120,
+          "knee_db": 6,
+          "gain_reduction_db": [2, 4]
+        },
+        "deesser": {"band_hz": [4000, 8000], "intensity": 0.4},
+        "presence": {"hz": 3500, "db": 1.5, "skip_on_payoff_lines": true},
+        "room": {"early_reflections_ms": [11, 19, 29], "gains": [0.10, 0.07, 0.04], "no_tail": true},
+        "ffmpeg_then": "atrim=end_sample=<samples of the input>, then measure the loudness",
+        "ffmpeg": "highpass=f=70:poles=2,equalizer=f=300:t=q:w=1.2:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=15:release=120:knee=6,deesser=i=0.4:m=0.5:f=0.5,equalizer=f=3500:t=q:w=1:g=1.5,aecho=1.0:1.0:11|19|29:0.10|0.07|0.04",
+        "_ffmpeg_note": "Run on our voice: 29 ms longer and 3-6 LU quieter, hence ffmpeg_then. Not tuned by ear: audition it before use.",
+        "room_tone": {"dbfs_rms": -58, "band_hz": [120, 6000], "under_whole_video": true},
+        "breath": {"share_of_sentences": 0.25, "after_pause_min_s": 0.8, "level_db": -30, "length_s": [0.25, 0.35]},
+        "line_to_line_short_term_spread_lu_max": 3.0,
+        "lufs": -14.5
+      },
+      "pauses": {
+        "_rule": "VO10",
+        "within_thought_s": [0.25, 0.45],
+        "sentence_end_s": [0.45, 0.75],
+        "segment_end_s": [0.70, 1.00],
+        "fast_follow_s": [0.18, 0.30],
+        "fast_follow_when": "the next sentence has 5 words or fewer, or starts with And, But or So",
+        "no_fast_follow_before": ["payoff_line", "last_line_of_reveal", "any_line_in_tension"],
+        "tension_s": [0.55, 0.85],
+        "before_reveal_ellipsis_s": [0.7, 1.2],
+        "after_payoff_s": {"plain": [1.1, 1.8], "strongest": [1.7, 2.6], "micro": [0.4, 0.8]},
+        "jitter": 0.15,
+        "top3_values_share_max": 0.6,
+        "speed": [0.88, 0.90]
+      },
+      "music": {
+        "_rule": "MU1-MU10",
+        "continuous_start_to_end": true,
+        "mood_follows_sections": true,
+        "dips_not_cuts": true,
+        "bed_gap_lu_before_duck": 7.8,
+        "_bed_gap": "29 December 2026: with 9.0 seven finished videos had the music 13.1-16.1 LU under the voice (13 was meant): the cut in the speech band takes the rest.",
+        "heard_below_design_lu": 1.2,
+        "duck_depth_db": 4.0,
+        "duck_join_s": 1.5,
+        "duck_down_s": 0.3,
+        "duck_up_s": 1.0,
+        "as_heard_gap_lu_while_speaking": [12, 14],
+        "as_heard_gap_lu_min": 10,
+        "bed_in_pauses_dbfs": [-31, -26],
+        "speech_band_cut": {"hz": 2500, "db": -2.5},
+        "phone": {
+          "highpass_hz": 200,
+          "bed_loss_through_highpass_db_max": 8.0,
+          "energy_share_200_1500hz_min": 0.35,
+          "pause_floor_dbfs": -46.0
+        },
+        "cue_fade_s": 4.0,
+        "cue_fade_range_s": [3.0, 6.0],
+        "cue_change_at": "sentence_break",
+        "fade_in_s": 0.3,
+        "fade_out_s": 4.0,
+        "fade_out_curve": "qsin",
+        "ambience_gap_lu_min": 15,
+        "new_bed_seed_per_video": true,
+        "same_bed_set_on_consecutive_uploads": false,
+        "short_term_spread_lu": [2.0, 5.0],
+        "families": ["chill", "inspiring", "upbeat", "dramatic", "mysterious"]
+      },
+      "sfx": {
+        "_rule": "FX1-FX10",
+        "never_on_a_word": true,
+        "gap_to_words_s": 0.08,
+        "max_shift_s": 1.5,
+        "min_length_s": 0.25,
+        "accents_per_min_max": 4.0,
+        "min_gap_s": 3.0,
+        "same_sample_min_gap_s": 60,
+        "pitch_vary_pct": 3,
+        "attack_ms_min": 5,
+        "jump_over_previous_3s_lu_max": 8.0,
+        "momentary_over_integrated_lu_max": 6.0,
+        "allowed": [
+          "roomtone", "ambience", "riser", "impact", "card_whoosh", "whoosh_on_format_change", "pop_on_callout",
+          "ding_on_list_item"
+        ],
+        "banned": ["whoosh_on_every_cut", "meme"],
+        "ambience": {
+          "kinds": ["wind", "rain", "fire", "forest_night", "room", "train", "horses", "traffic", "sea", "crowd", "paper", "clock"],
+          "level_under_voice_lu": [15, 20],
+          "fade_s": [0.3, 0.6],
+          "leads_picture_frames": [6, 12],
+          "tails_frames": [6, 15]
+        },
+        "label_tick": {"enabled": false},
+        "document_paper": {"enabled": true, "per_video_max": 6},
+        "quiet_near_victim_photo_s": 1.0
+      },
+      "mastering": {
+        "_rule": "MA1-MA7",
+        "lufs": -14.0,
+        "tolerance_lu": 1.0,
+        "correct_once_over_lu": 0.5,
+        "true_peak_dbtp_max": -1.0,
+        "limiter_ceiling_dbfs": -1.5,
+        "oversample": 4,
+        "limiting_db_max": 2.0,
+        "lra_lu": [4, 7],
+        "aac_kbps": 384,
+        "sample_rate": 48000,
+        "channels": 2,
+        "bass_mono_below_hz": 100,
+        "check_on": ["phone_speaker", "earbuds", "mono"],
+        "no_digital_silence_over_s": 0.5,
+        "player_content_loudness_db": [-1.0, 0.0]
+      }
+    },
+
+    "honesty": {
+      "_rule": "HN1-HN6",
+      "youtube_altered_content_disclosure": true,
+      "ai_pictures_of_real_events_tagged": true,
+      "no_real_name_on_ai_face": true,
+      "no_voice_or_animation_for_victims": true,
+      "no_body_or_crime_scene_photos": true,
+      "no_copy_of_any_creator": "techniques only: no creator's footage, script, voice, name or look",
+      "credit_real_sources": true
+    }
+  },
+
+  "parents": {
+    "fear": {
+      "long": {
+        "budget": {
+          "_rule": "PI7",
+          "_note": "Per 10 minutes. It comes before the caps of the single devices. A chapter card and its corner tag are one text event.",
+          "heavy": ["burst", "full_reveal", "zoom_punch", "dissolve", "black_beat", "full_card", "number_callout"],
+          "heavy_per_10min_max": 14,
+          "heavy_in_any_30s_max": 2,
+          "text_events_per_10min_max": 18,
+          "text_events_min_gap_s": 8,
+          "text_events_exclude": ["captions", "provenance_tag_ai"],
+          "sound_accents_per_10min_max": 12,
+          "plain_stretches_per_10min_min": 3,
+          "plain_stretch_s": [40, 60],
+          "first_30s": {"of": ["stamp", "name_card", "host_turn", "number_callout", "burst"], "max": 3},
+          "drop_order": ["zoom_punch", "number_callout", "burst", "dissolve"]
+        },
+        "pace": {
+          "targets": {"shot_median_s": [3.8, 5.0], "share_under_2s": [0.06, 0.16], "runtime_in_holds_of_8s_or_more_max": 0.18},
+          "burst": {"every_s": [180, 300], "per_10min_max": 3}
+        },
+        "holds": {"planned_silence_max_s": 2.6, "planned_dread_holds": {"per_10min_min": 2, "s": [8.0, 10.0], "on": ["real_photo", "stock"]}},
+        "broll": {
+          "archive_share_of_screen_time_min": 0.25,
+          "stock_share_of_screen_time_max": 0.40,
+          "supply": {
+            "_rule": "BR11",
+            "_note": "Distinct story-specific real assets found before the script is final: photos of the people or place, scans, newspaper pages, real-data maps. Stock and AI do not count.",
+            "per_10min_min": 12,
+            "shorter_video_from": 6,
+            "shorter_video_min": [6, 8],
+            "below": "choose_another_topic"
+          }
+        },
+        "host": {"box_visible_share": [0.12, 0.35], "box_over_25pct_needs_distinct_clips": 18},
+        "transitions": {"dissolve": {"per_10min_max": 4}},
+        "motion": {"speed_pct_per_s": {"ordinary": [1.0, 1.8]}},
+        "zoom_punch": {"min_gap_s": 60, "where": ["host_full"]},
+        "grade": {
+          "look": "fear_cool_desaturated",
+          "mean_luma": [35, 160],
+          "saturation": 0.72,
+          "vignette": "PI/5",
+          "grain": 5
+        },
+        "text": {"style": "typewriter", "stamp": {"case": "upper"}},
+        "interrupts": {"prefer": ["map", "document", "quote_card", "timeline", "host_full", "real_photo_run"]},
+        "captions": {"emphasis": {"share_of_cues_max": 0.15}}
+      },
+      "shorts": {
+        "pace": {"shot_median_s": [2.0, 3.0]},
+        "zoom_punch": {"every_s": [6, 12], "hardest_on": "reveal"},
+        "captions": {"colours": "white_plus_one_accent", "hook_animation": "fade"},
+        "sfx": {"allowed": ["swell", "boom", "cluster"], "max_events": 3}
+      },
+      "sound": {
+        "music": {"families": ["dread", "eerie", "cold", "case_file", "suspense", "folk_ritual"]},
+        "sfx": {
+          "accents_per_min_max": 1.2,
+          "min_gap_s": 4.0,
+          "attack_ms_min": 40,
+          "jump_over_previous_3s_lu_max": 6.0,
+          "momentary_over_integrated_lu_max": 5.0,
+          "allowed": ["roomtone", "ambience", "swell", "boom", "cluster", "heartbeat", "static", "document_paper"],
+          "banned": ["whoosh", "pop", "ding", "riser_into_a_word", "impact_stinger", "jump_scare", "meme"],
+          "swell_or_riser_per_chapter_max": 1,
+          "heartbeat_per_video_max": 1,
+          "no_hit_under_victim_name_or_photo": true
+        }
+      }
+    },
+    "explainer": {
+      "long": {
+        "pace": {
+          "sections": {
+            "hook": {"cuts_per_min": [18, 24]},
+            "setup": {"cuts_per_min": [13, 18]},
+            "evidence": {"cuts_per_min": [11, 15]},
+            "dread": {"cuts_per_min": [8, 11]}
+          },
+          "targets": {"shot_median_s": [3.2, 4.5], "share_under_2s": [0.10, 0.20]}
+        },
+        "zoom_punch": {"min_gap_s": 20},
+        "grade": {"look": "neutral_punch", "saturation": 1.1, "contrast": 1.04},
+        "text": {"style": "clean_sans", "stamp": {"case": "title"}},
+        "reveal": {
+          "burst_before": {"shots": [0, 0]},
+          "hit": {"kind": "none", "per_video_max": 0},
+          "music_dip": {"depth_db": [-6.0, -4.0]},
+          "pause_after_s": {"plain": [0.6, 1.0], "strongest": [1.0, 1.5], "micro": [0.3, 0.5]}
+        }
+      },
+      "sound": {"music": {"duck_depth_db": 5.0}}
+    }
+  },
+
+  "genres": {
+    "true_crime": {
+      "parent": "fear",
+      "_switch": "Evidence-led. Timeline, documents, map; victims shown plainly; no hit under a victim's name.",
+      "long": {
+        "interrupts": {"prefer": ["timeline", "document", "map", "quote_card", "real_photo_run"]},
+        "maps": {"timeline": {"when_dates_in_60s": 2}},
+        "text": {"provenance_tag": {"first_use_only_for_real": false}},
+        "reveal": {"full_devices_per_10min_max": 1}
+      },
+      "sound": {"music": {"families": ["case_file", "cold", "dread", "suspense"]}}
+    },
+    "unsolved_mystery": {
+      "parent": "fear",
+      "_switch": "The default. Map in the first 90 s; one theory card per theory; the unexplained detail returns at the end.",
+      "long": {
+        "interrupts": {"prefer": ["map", "document", "theory_card", "quote_card", "timeline"]},
+        "text": {
+          "theory_card": {"format": "THEORY {n} · {name}", "hold_s": [2.5, 4.0], "rows": ["best evidence", "biggest problem"]}
+        },
+        "end_screen": {"final_story_picture": "hook_detail_callback"}
+      },
+      "sound": {"music": {"families": ["cold", "case_file", "dread", "eerie"]}}
+    },
+    "ghost_legend": {
+      "parent": "fear",
+      "_switch": "Slower and quieter. More dread holds, ambience carries the place, reports are tagged as reported, nothing is shown as proof.",
+      "long": {
+        "pace": {
+          "sections": {"evidence": {"cuts_per_min": [8, 12]}, "dread": {"cuts_per_min": [6, 9]}},
+          "targets": {"shot_median_s": [4.2, 5.5], "share_under_2s": [0.04, 0.12], "runtime_in_holds_of_8s_or_more_max": 0.25}
+        },
+        "motion": {"speed_pct_per_s": {"ordinary": [0.8, 1.5], "dread": [0.4, 0.8]}},
+        "text": {"provenance_tag": {"ai_of_real_event": "RECONSTRUCTION", "reported_claim": "AS REPORTED"}},
+        "interrupts": {"prefer": ["real_photo_run", "document", "map", "black_beat", "quote_card"]},
+        "reveal": {"burst_before": {"shots": [0, 3]}, "hit": {"kind": "cluster"}}
+      },
+      "sound": {
+        "music": {"families": ["eerie", "dread", "folk_ritual", "cold"]},
+        "sfx": {
+          "accents_per_min_max": 1.0,
+          "ambience": {"kinds": ["room", "wind", "forest_night", "rain", "clock", "sea"]}
+        }
+      }
+    },
+    "creepy_history": {
+      "parent": "fear",
+      "_switch": "Archive first: photographs as scenes, maps and dates. The hook's object comes back at the end.",
+      "long": {
+        "broll": {"real_share_of_screen_time_min": 0.5},
+        "interrupts": {"prefer": ["map", "timeline", "document", "real_photo_run", "quote_card"]},
+        "maps": {"timeline": {"when_dates_in_60s": 2}}
+      }
+    },
+    "history": {
+      "parent": "explainer",
+      "_switch": "Documentary pace (4-6 s, action 2-4 s). Maps and timelines carry it. No AI picture shown as archival.",
+      "long": {
+        "pace": {
+          "sections": {"setup": {"cuts_per_min": [11, 15]}, "evidence": {"cuts_per_min": [10, 14]}},
+          "targets": {"shot_median_s": [3.8, 5.0]}
+        },
+        "broll": {"real_share_of_screen_time_min": 0.5, "archive_share_of_screen_time_min": 0.25, "stock_share_of_screen_time_max": 0.40},
+        "interrupts": {"prefer": ["map", "timeline", "document", "real_photo_run", "number_callout"]},
+        "maps": {"first_within_s": 60, "timeline": {"when_dates_in_60s": 2}},
+        "grade": {"look": "warm_archive", "saturation": 0.95}
+      }
+    },
+    "listicle": {
+      "parent": "explainer",
+      "_switch": "A number card opens each item; quicker cuts; the item count stays visible; a whoosh is allowed on item cards.",
+      "long": {
+        "pace": {
+          "sections": {"setup": {"cuts_per_min": [15, 20]}, "evidence": {"cuts_per_min": [13, 18]}},
+          "targets": {"shot_median_s": [3.0, 4.0], "share_under_2s": [0.12, 0.22]}
+        },
+        "text": {"item_card": {"format": "{n}", "hold_s": [1.5, 2.5], "counter_tag": true}},
+        "interrupts": {"format_change_every_s": [30, 60], "prefer": ["number_callout", "host_full", "burst", "map"]}
+      },
+      "sound": {"sfx": {"accents_per_min_max": 5.0}}
+    },
+    "science": {
+      "parent": "explainer",
+      "_switch": "Diagrams must be readable: long holds that keep changing. Labels on the spoken term. The wrong answer is shown, then crossed out.",
+      "long": {
+        "holds": {"cap_with_reason_s": {"diagram": 12.0}},
+        "text": {"term_card": {"hold_s": [2.5, 4.0]}, "number_callout": {"min_gap_s": 12}},
+        "interrupts": {"prefer": ["number_callout", "host_full", "document", "burst"]},
+        "pace": {"targets": {"shot_median_s": [3.5, 5.0]}}
+      }
+    },
+    "space": {
+      "parent": "explainer",
+      "_switch": "Calm awe: slow real footage (public-domain agency footage first), scale comparisons, wide music. Long holds allowed while something moves.",
+      "long": {
+        "pace": {
+          "sections": {
+            "setup": {"cuts_per_min": [10, 14]},
+            "evidence": {"cuts_per_min": [8, 12]},
+            "dread": {"cuts_per_min": [5, 8]}
+          },
+          "targets": {"shot_median_s": [4.2, 6.0], "share_under_2s": [0.04, 0.12]}
+        },
+        "holds": {"cap_without_reason_s": {"stock": 10.0}, "cap_with_reason_s": {"scale": 12.0}},
+        "motion": {"speed_pct_per_s": {"ordinary": [0.6, 1.2]}},
+        "text": {"number_callout": {"min_gap_s": 12, "with_everyday_comparison": true}},
+        "interrupts": {"prefer": ["number_callout", "real_photo_run", "host_full", "map"]}
+      },
+      "sound": {"sfx": {"accents_per_min_max": 2.0}, "music": {"duck_depth_db": 4.0}}
+    },
+    "biography": {
+      "parent": "explainer",
+      "_switch": "Photographs as scenes (wide, medium, close of one photo), a life timeline, dissolves for jumps in time, no invented faces.",
+      "long": {
+        "pace": {"targets": {"shot_median_s": [3.8, 5.0]}},
+        "transitions": {"dissolve": {"per_10min_max": 10}},
+        "interrupts": {"prefer": ["timeline", "quote_card", "real_photo_run", "document", "map"]},
+        "broll": {"real_share_of_screen_time_min": 0.5, "archive_share_of_screen_time_min": 0.25, "stock_share_of_screen_time_max": 0.40}
+      }
+    },
+    "finance": {
+      "parent": "explainer",
+      "_switch": "The number is the picture: callouts and charts that keep changing; 'alleged' on screen until a conviction; clean neutral grade.",
+      "long": {
+        "holds": {"cap_with_reason_s": {"chart": 12.0}},
+        "text": {"number_callout": {"min_gap_s": 12}, "legal_tag": {"text": "ALLEGED", "until": "conviction"}},
+        "interrupts": {"prefer": ["number_callout", "document", "timeline", "host_full", "quote_card"]},
+        "grade": {"look": "neutral_clean", "saturation": 1.0}
+      }
+    },
+    "tech": {
+      "parent": "explainer",
+      "_switch": "Quicker. One term card per new term; screen and diagram shots held long enough to read; no ad look.",
+      "long": {
+        "pace": {
+          "sections": {"setup": {"cuts_per_min": [14, 19]}, "evidence": {"cuts_per_min": [12, 16]}},
+          "targets": {"shot_median_s": [3.0, 4.2]}
+        },
+        "holds": {"cap_with_reason_s": {"screenshot": 10.0, "diagram": 12.0}},
+        "text": {"term_card": {"hold_s": [2.5, 4.0], "once_per_term": true}},
+        "interrupts": {"prefer": ["number_callout", "host_full", "burst", "document"]}
+      }
+    },
+    "places": {
+      "parent": "explainer",
+      "_switch": "Map in the first 60 s, an establishing wide before any detail, then-and-now pairs, the place's own ambience.",
+      "long": {
+        "maps": {"first_within_s": 60},
+        "cut": {"chapter_open_shots": ["map_or_wide", "medium", "detail"]},
+        "interrupts": {"prefer": ["map", "real_photo_run", "document", "timeline", "host_full"]},
+        "pace": {"targets": {"shot_median_s": [3.8, 5.2]}},
+        "grade": {"look": "natural", "saturation": 1.0}
+      },
+      "sound": {"sfx": {"accents_per_min_max": 2.5}}
+    },
+    "explainer": {
+      "parent": "explainer",
+      "_switch": "The explainer defaults as they are."
+    }
+  },
+
+  "script_links": {
+    "_rule": "SC1-SC12",
+    "_note": "How the edit answers the writer's devices (BIBLE.md, ARCHITECTURE.md), so script and edit agree. device -> treatment.",
+    "hook_line_1": {"picture": "strongest_true_image", "shot_max_s": 4.0, "host": "absent", "text": "none_until_said"},
+    "promise_words": {"picture_of_word_on_screen_by_s": 30, "must_match_thumbnail_object": true},
+    "date_place_by_sentence_2": {"text": "stamp_on_spoken_words"},
+    "viewer_address_first_30s": {"host": "full_frame", "turn_s": [3, 6]},
+    "time_jump": {"transition": "dissolve", "text": "stamp", "interrupt": "map_or_timeline", "music": "cue_change_allowed"},
+    "rehook": {
+      "question": {"host": "full_frame_unless_he_opened_the_last_chapter", "hold_after_question_s": 0.4},
+      "callback": {"picture": "planted_picture_again", "dedupe": "exempt_once"},
+      "stakes": {"picture": "real_photo_of_person_plain_grade", "sfx": "none"},
+      "evidence": {"picture": "document_or_real_photo", "interrupt": "document"},
+      "time_jump": {"transition": "dissolve", "text": "stamp"}
+    },
+    "signpost": {"host": "full_frame_or_box_punch", "turn_s": [3, 5], "zoom_punch": "allowed_on_host"},
+    "remember_that_detail": {"picture": "hold_on_the_detail", "push": "toward_detail", "tag_for_callback": true},
+    "rhetorical_question": {"cut": "no_cut_for_0.4s_after", "host": "full_frame_if_addressing_viewer"},
+    "ellipsis": {"picture": "holds_through_pause", "music": "small_dip", "then": "reveal_in_6_words_or_fewer"},
+    "chill_beat": {"treatment": "full_device_or_light_treatment"},
+    "theory": {"interrupt": "theory_card", "picture": "evidence_for_then_problem"},
+    "certainty_tag": {
+      "record": "archive tag or the document on screen",
+      "reported": "AS REPORTED",
+      "theory": "theory_card",
+      "unknown": "no picture that claims an answer"
+    },
+    "mid_ask": {"host": "full_frame", "sfx": "none", "graphics": "none", "max_words": 15},
+    "ending": {
+      "last_image": "retention.ending.last_image from the plan (the hook's detail)",
+      "then": "end_bed",
+      "solved": "no hit under the victim's name"
+    },
+    "turn_budget": {"visual_interrupt_snaps_to_turn_within_s": 10}
+  },
+
+  "_checks_note": "value_from is a path in the resolved style. When the genre has no such value (the budget exists only in fear), the check is skipped.",
+  "checks": [
+    {"id": "K01", "rule": "SL3", "metric": "first_shot_s", "op": "<=", "value": 4.0, "gate": "hard"},
+    {"id": "K02", "rule": "SL3", "metric": "first_30s_median_s", "op": "<=", "value": 3.5, "gate": "warn"},
+    {"id": "K03", "rule": "CT1", "metric": "cuts_at_sentence_start", "op": "between", "value": [0.45, 0.65], "gate": "warn"},
+    {"id": "K04", "rule": "CT3", "metric": "cuts_inside_a_word", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K05", "rule": "HD2", "metric": "holds_over_cap_without_reason", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K06", "rule": "HD3", "metric": "longest_framing_s", "op": "<=", "value": 12.0, "gate": "hard"},
+    {"id": "K07", "rule": "SL5", "metric": "lag1_autocorrelation", "op": ">=", "value": 0.15, "gate": "warn"},
+    {"id": "K08", "rule": "SL4", "metric": "fastest_over_slowest_minute", "op": ">=", "value": 1.5, "gate": "warn"},
+    {"id": "K09", "rule": "MV4", "metric": "same_move_twice_in_a_row", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K10", "rule": "MV1", "metric": "share_of_shots_with_no_motion", "op": "<=", "value": 0.125, "gate": "warn"},
+    {"id": "K11", "rule": "DD1", "metric": "same_picture_reused_without_callback", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K12", "rule": "DD2", "metric": "look_alike_pairs_closer_than_60s", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K13", "rule": "BR3", "metric": "stock_clips_with_vetoed_tags", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K14", "rule": "GR3", "metric": "shots_with_mean_luma_under_22", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K15", "rule": "BR8", "metric": "ai_share_of_picture_time", "op": "<=", "value": 0.333, "gate": "warn"},
+    {"id": "K16", "rule": "TX3", "metric": "labels_outside_in_time_tolerance", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K17", "rule": "TX3", "metric": "labels_gone_before_said", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K18", "rule": "TX8", "metric": "names_on_ai_faces", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K19", "rule": "PI1", "metric": "format_changes_per_10min", "op": ">=", "value": 7, "gate": "warn"},
+    {"id": "K20", "rule": "PI1", "metric": "longest_stretch_one_format_s", "op": "<=", "value": 90, "gate": "warn"},
+    {"id": "K21", "rule": "HO3", "metric": "host_box_visible_share", "op": "between", "value_from": "long.host.box_visible_share", "gate": "warn"},
+    {"id": "K22", "rule": "HO2", "metric": "host_full_frame_share", "op": "between", "value_from": "long.host.full_frame_share", "gate": "warn"},
+    {"id": "K23", "rule": "CP3", "metric": "caption_cues_under_0_83s", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K24", "rule": "CP3", "metric": "one_word_caption_cues", "op": "==", "value": 0, "gate": "warn"},
+    {"id": "K25", "rule": "MU2", "metric": "voice_minus_bed_lu_while_speaking", "op": "between", "value": [10, 14], "gate": "warn"},
+    {"id": "K26", "rule": "MU6", "metric": "lowest_pause_level_through_phone_highpass_dbfs", "op": ">=", "value": -46.0, "gate": "hard"},
+    {"id": "K27", "rule": "FX2", "metric": "effects_on_a_word", "op": "==", "value": 0, "gate": "hard"},
+    {"id": "K28", "rule": "FX3", "metric": "accents_per_min", "op": "<=", "value_from": "sound.sfx.accents_per_min_max", "gate": "warn"},
+    {"id": "K29", "rule": "MA1", "metric": "integrated_lufs", "op": "between", "value": [-15.0, -13.0], "gate": "hard"},
+    {"id": "K30", "rule": "MA2", "metric": "true_peak_dbtp", "op": "<=", "value": -1.0, "gate": "hard"},
+    {"id": "K31", "rule": "VO10", "metric": "top3_pause_values_share", "op": "<=", "value": 0.6, "gate": "warn"},
+    {"id": "K32", "rule": "EN2", "metric": "end_bed_s", "op": "between", "value": [12, 20], "gate": "warn"},
+    {"id": "K33", "rule": "EN4", "metric": "last_story_picture_s", "op": "<=", "value": 6.0, "gate": "warn"},
+    {"id": "K34", "rule": "SH1", "metric": "short_shot_median_s", "op": "between", "value": [1.8, 3.0], "gate": "warn"},
+    {"id": "K35", "rule": "SH2", "metric": "short_first_cut_s", "op": "<=", "value": 2.0, "gate": "warn"},
+    {"id": "K36", "rule": "HN1", "metric": "altered_content_disclosure_on", "op": "==", "value": true, "gate": "hard"},
+    {"id": "K37", "rule": "BR8", "metric": "ai_share_of_picture_time", "op": "<=", "value_from": "long.broll.ai_share_of_picture_time_hard_max", "gate": "hard"},
+    {"id": "K38", "rule": "BR8", "metric": "longest_ai_run_shots", "op": "<=", "value_from": "long.broll.ai_run_shots_max", "gate": "hard"},
+    {"id": "K39", "rule": "BR8", "metric": "longest_ai_run_s", "op": "<=", "value_from": "long.broll.ai_run_seconds_max", "gate": "hard"},
+    {"id": "K40", "rule": "BR8", "metric": "longest_stretch_without_real_material_s", "op": "<=", "value_from": "long.broll.stretch_without_real_material_hard_max_s", "gate": "hard"},
+    {"id": "K41", "rule": "BR8", "metric": "longest_stretch_without_real_material_s", "op": "<=", "value_from": "long.broll.stretch_without_real_material_max_s", "gate": "warn"},
+    {"id": "K42", "rule": "BR8", "metric": "real_share_of_screen_time", "op": ">=", "value_from": "long.broll.real_share_of_screen_time_min", "gate": "warn"},
+    {"id": "K43", "rule": "BR8", "metric": "archive_share_of_screen_time", "op": ">=", "value_from": "long.broll.archive_share_of_screen_time_min", "gate": "warn"},
+    {"id": "K44", "rule": "BR8", "metric": "stock_share_of_screen_time", "op": "<=", "value_from": "long.broll.stock_share_of_screen_time_max", "gate": "warn"},
+    {"id": "K45", "rule": "PI7", "metric": "heavy_treatments_per_10min", "op": "<=", "value_from": "long.budget.heavy_per_10min_max", "gate": "hard"},
+    {"id": "K46", "rule": "PI7", "metric": "heavy_treatments_in_any_30s", "op": "<=", "value_from": "long.budget.heavy_in_any_30s_max", "gate": "hard"},
+    {"id": "K47", "rule": "PI7", "metric": "text_events_per_10min", "op": "<=", "value_from": "long.budget.text_events_per_10min_max", "gate": "warn"},
+    {"id": "K48", "rule": "PI7", "metric": "plain_stretches_per_10min", "op": ">=", "value_from": "long.budget.plain_stretches_per_10min_min", "gate": "warn"},
+    {"id": "K49", "rule": "RV8", "metric": "full_reveal_devices_per_10min", "op": "<=", "value_from": "long.reveal.full_devices_per_10min_max", "gate": "warn"},
+    {"id": "K50", "rule": "HO6", "metric": "most_plays_of_one_host_clip", "op": "<=", "value_from": "long.host.clip.max_uses_per_video", "gate": "warn"},
+    {"id": "K51", "rule": "SL1", "metric": "runtime_in_holds_of_8s_or_more", "op": "<=", "value_from": "long.pace.targets.runtime_in_holds_of_8s_or_more_max", "gate": "warn"}
+  ]
+}

@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "updated": "2026-12-21T13:19:29Z",
+ "lessons_version": "4f53cda18c2b",
+ "n_videos": {
+  "long": 7,
+  "shorts": 3
+ },
+ "n_posted": {
+  "long": 0,
+  "shorts": 0
+ },
+ "n_with_outcomes": {
+  "long": 0,
+  "shorts": 0
+ },
+ "rules": {
+  "min_n_per_side": 3,
+  "strong_n": 5,
+  "pacing_min_n": 8,
+  "confidence": "n_min/(n_min+4) * min(1, |d|/0.8); 0 when n_min < 3",
+  "active_needs": "level moderate (confidence >= 0.3) or strong (>= 0.5, n_min >= 5); at most 5 per scope"
+ },
+ "groups": {
+  "long:all": {
+   "n": 7,
+   "n_with_features": 7,
+   "n_with_outcomes": 0,
+   "families": {
+    "pacing": {}
+   }
+  },
+  "long:explainer": {
+   "n": 1,
+   "n_with_features": 1,
+   "n_with_outcomes": 0,
+   "families": {
+    "pacing": {}
+   }
+  },
+  "long:fear": {
+   "n": 6,
+   "n_with_features": 6,
+   "n_with_outcomes": 0,
+   "families": {
+    "pacing": {}
+   }
+  },
+  "shorts:all": {
+   "n": 3,
+   "n_with_features": 3,
+   "n_with_outcomes": 0,
+   "families": {
+    "pacing": {}
+   }
+  },
+  "shorts:fear": {
+   "n": 3,
+   "n_with_features": 3,
+   "n_with_outcomes": 0,
+   "families": {
+    "pacing": {}
+   }
+  }
+ },
+ "arms": {},
+ "lessons": [],
+ "worked": [],
+ "did_not": [],
+ "example_weights": {},
+ "events": []
+}

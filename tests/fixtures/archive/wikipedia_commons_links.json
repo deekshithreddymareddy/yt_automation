@@ -1,0 +1,21 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 4648476,
+    "ns": 0,
+    "title": "Dyatlov Pass incident",
+    "iwlinks": [
+     {
+      "prefix": "commons",
+      "title": "Category:Dyatlov_Pass_incident"
+     }
+    ],
+    "pageprops": {
+     "wikibase_item": "Q814484"
+    }
+   }
+  ]
+ }
+}

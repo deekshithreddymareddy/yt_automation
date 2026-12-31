@@ -1,0 +1,1273 @@
+{
+ "about": "The first real long script (Flannan Isles, 2026-12-22) as the app wrote it, before any repair: only what tests/test_script_repair.py needs. case_file is Wikipedia text.",
+ "plan": {
+  "topic": "The Flannan Isles lighthouse keepers who vanished from Eilean Mòr in December 1900",
+  "keyword": "Flannan Isles mystery",
+  "title": "The dark light on Flannan Isles, December 1900",
+  "promise": "You'll learn what a passing ship saw, what the relief crew found on Eilean Mòr after eleven days, what the official investigation concluded, and which theory the evidence fits best.",
+  "thumbnail_text": "11 DAYS SILENT",
+  "genre": "fear",
+  "resolution": "unsolved",
+  "era": "December 1900",
+  "region": "Flannan Isles, Outer Hebrides, Scotland",
+  "sources": [
+   "Northern Lighthouse Board report by Superintendent Robert Muirhead, December 1900",
+   "Telegram from Captain Jim Harvie to the Northern Lighthouse Board, 26 December 1900",
+   "Relief keeper Joseph Moore's first-hand account",
+   "Mike Dash, Fortean Times investigation of the logbook story"
+  ],
+  "held_back": "Researcher James Love found that Marshall had once been fined five shillings when gear was washed away in a gale, so the men may have gone down to the west landing to save it.",
+  "people": [
+   {
+    "name": "James Ducat",
+    "role": "subject",
+    "living": "no",
+    "named_in_script": true
+   },
+   {
+    "name": "Thomas Marshall",
+    "role": "subject",
+    "living": "no",
+    "named_in_script": true
+   },
+   {
+    "name": "Donald McArthur",
+    "role": "subject",
+    "living": "no",
+    "named_in_script": true
+   },
+   {
+    "name": "Joseph Moore",
+    "role": "witness",
+    "living": "no",
+    "named_in_script": true
+   },
+   {
+    "name": "Jim Harvie",
+    "role": "witness",
+    "living": "no",
+    "named_in_script": true
+   },
+   {
+    "name": "Robert Muirhead",
+    "role": "investigator",
+    "living": "no",
+    "named_in_script": true
+   },
+   {
+    "name": "James Love",
+    "role": "historical",
+    "living": "unknown",
+    "named_in_script": true
+   },
+   {
+    "name": "Walter Aldebert",
+    "role": "witness",
+    "living": "unknown",
+    "named_in_script": true
+   },
+   {
+    "name": "Mike Dash",
+    "role": "historical",
+    "living": "yes",
+    "named_in_script": true
+   },
+   {
+    "name": "Wilfrid Wilson Gibson",
+    "role": "historical",
+    "living": "no",
+    "named_in_script": true
+   }
+  ],
+  "opening": {
+   "hook_options": [
+    {
+     "type": "anomaly",
+     "line": "On 15 December 1900, a passing steamer saw no light where a lighthouse stood."
+    },
+    {
+     "type": "cold_moment",
+     "line": "Noon, December 26th, 1900: a ship's whistle sounds off Eilean Mòr, and nobody comes down."
+    },
+    {
+     "type": "artifact",
+     "line": "One set of oilskins was still inside the lighthouse. Three keepers weren't."
+    }
+   ],
+   "hook_type": "anomaly",
+   "hook_line": "On 15 December 1900, a passing steamer saw no light where a lighthouse stood.",
+   "cold_open": "We see it through the crew of the steamer Archtor, bound from Philadelphia to Leith, in poor weather off the Outer Hebrides on December 15th, 1900. They log that the Flannan Isles light isn't working and won't dock to report it until the 18th.",
+   "grounding": "Three keepers, James Ducat, Thomas Marshall and Donald McArthur, ran a light on Eilean Mòr that'd been lit for barely a year. The story rests on the ship's log, Captain Harvie's telegram, Joseph Moore's account and the Northern Lighthouse Board report.",
+   "first_answer": "What did the relief boat find when it finally got there? There was no flag on the flagpole and no provision boxes on the landing. Captain Harvie blew the whistle and fired a flare, and nobody came. Joseph Moore was rowed ashore alone, and the island was empty.",
+   "wrong_detail": "Up in the lamp room, someone had cleaned and refilled the lamps.",
+   "back_to_start": "Go straight to the three men themselves: Ducat, Marshall and McArthur, with a fourth man rotating ashore, on a light first lit on December 7th, 1899."
+  },
+  "open_loops": [
+   {
+    "question": "What happened to Ducat, Marshall and McArthur?",
+    "opened_in": 1,
+    "paid_in": 7
+   },
+   {
+    "question": "Why did nobody reach the island for eleven days?",
+    "opened_in": 1,
+    "paid_in": 2
+   },
+   {
+    "question": "Why would experienced keepers go down to the west landing in a storm?",
+    "opened_in": 3,
+    "paid_in": 4
+   }
+  ],
+  "best_chapter": 4,
+  "duties": {},
+  "wpm": 142,
+  "chill_beats": [
+   {
+    "n": 1,
+    "kind": "chill",
+    "family": "ANOMALY",
+    "chapter": 1,
+    "setup_fact": "The Archtor logged the light as not working on December 15th, and nobody reached the island until December 26th.",
+    "payoff_line": "Someone had cleaned and refilled the lamps.",
+    "source": "case file",
+    "device": "D2",
+    "strongest": false,
+    "time": 82.0
+   },
+   {
+    "n": 2,
+    "kind": "chill",
+    "family": "VIGILANCE",
+    "chapter": 4,
+    "setup_fact": "Muirhead concluded the men went down in heavy seas to secure the rope box at the west landing.",
+    "payoff_line": "Marshall had once been fined five shillings.",
+    "source": "case file",
+    "device": "D1",
+    "strongest": true,
+    "time": 339.0
+   },
+   {
+    "n": 3,
+    "kind": "chill",
+    "family": "PROXIMITY",
+    "chapter": 6,
+    "setup_fact": "Walter Aldebert kept the Flannans light from 1953 to 1957 and knew its seas first-hand.",
+    "payoff_line": "Nobody has kept that light since 1971.",
+    "source": "case file",
+    "device": "D4",
+    "strongest": false,
+    "time": 511.4
+   }
+  ],
+  "chill_clock": [
+   0.0,
+   114.9,
+   201.1,
+   287.3,
+   373.5,
+   459.7,
+   545.9
+  ],
+  "pitch": {
+   "title": "The dark light on Flannan Isles, December 1900",
+   "hook_line": "On 15 December 1900, a passing steamer saw no light where a lighthouse stood.",
+   "ending": "Even that theory can't explain one recorded detail: the relief keeper found the compound gate and the main door both closed."
+  },
+  "wiki_title": "Flannan Isles Lighthouse",
+  "chapters": [
+   {
+    "title": "No light where a lighthouse stood",
+    "summary": "The Archtor logs a dark light off the Outer Hebrides on December 15th, 1900. Eleven days later the relief boat arrives, and three keepers are gone.",
+    "beats": [
+     "(tension) Hook line. The Archtor, bound from Philadelphia to Leith, logs that the Flannan Isles light isn't working and reports it at Leith on December 18th.",
+     "(calm) Say what this is: three keepers vanished from a lighthouse, and nobody reached them for eleven days.",
+     "(tension) Noon, December 26th: no flag on the flagpole and no provision boxes on the landing. Captain Harvie's whistle and flare get no answer.",
+     "(reveal) Joseph Moore goes ashore alone and finds nobody. Then the wrong detail: the lamps had been cleaned and refilled.",
+     "(calm) Ask where three experienced men could go on an island, then go straight to who they were."
+    ]
+   },
+   {
+    "title": "Three keepers and eleven days",
+    "summary": "Who James Ducat, Thomas Marshall and Donald McArthur were, on a light lit barely a year before. Then why help took eleven days, ending at the closed gate.",
+    "beats": [
+     "(calm) The three keepers, with a rotating fourth man ashore. Ducat had a wife and four children, McArthur a wife and two. The light was first lit on December 7th, 1899.",
+     "(calm) The island itself: every material hauled up 148-foot cliffs, and a cable railway to two landings that forked at 'Clapham Junction'.",
+     "(tension) The Archtor's report reaches the Board on December 18th. The Hesperus can't sail from Breasclete on the 20th because of the weather.",
+     "(tension) Moore climbs from the landing to the compound and finds the gate shut and the main door shut."
+    ]
+   },
+   {
+    "title": "What Joseph Moore found",
+    "summary": "Moore and two of the Hesperus crew search the lighthouse and then the island. The east landing is untouched. The west landing is wrecked.",
+    "beats": [
+     "(calm) Inside: beds unmade, the clock unwound, one set of oilskins still there, McArthur's coat on its peg.",
+     "(tension) Harvie's telegram to the Board, read word for word: 'A dreadful accident has happened at the Flannans.'",
+     "(tension) Moore and three volunteer seamen stay to keep the light. The east landing is intact.",
+     "(reveal) At the west landing: a box 108 feet up smashed open, iron railings bent, the railway wrenched from its concrete, a rock of over a ton moved. Turf is torn away 200 feet up."
+    ]
+   },
+   {
+    "title": "The superintendent and the fine",
+    "summary": "Robert Muirhead, who had recruited all three men, reads the clothing and the damage. James Love's later find suggests why the men went down at all.",
+    "beats": [
+     "(calm) December 29th: Muirhead arrives. He'd hired all three and knew them personally.",
+     "(tension) From the clothing he concludes Ducat and Marshall went to the west landing, and McArthur followed in heavy rain in his shirt sleeves, leaving the light unattended against Board rules.",
+     "(tension) His report: on duty till dinner time on Saturday the 15th, gone to secure the rope box, swept away by an extra large sea. The damage was 'difficult to believe unless actually seen'.",
+     "(reveal) Why risk it? James Love found Marshall had once been fined five shillings when his equipment washed away in a gale.",
+     "(calm) New fact: no bodies were ever found."
+    ]
+   },
+   {
+    "title": "The log entries that never existed",
+    "summary": "With no bodies, the stories grew. A ballad and an invented logbook filled the gaps, and the record pushes back on both.",
+    "beats": [
+     "(calm) Newspapers' 'fascinated national speculation': a sea serpent, new lives abroad, foreign spies, and locals blaming the Phantom of the Seven Hunters.",
+     "(tension) The 1912 ballad by Wilfrid Wilson Gibson gives an overturned chair and an uneaten meal. Moore's own account says 'The kitchen utensils were all very clean'.",
+     "(tension) The logbook story: Marshall's 'twenty years' of wind, McArthur crying, the men praying, 'God is over all.' No storms were reported on December 12th, 13th or 14th.",
+     "(reveal) Mike Dash, writing for the Fortean Times, showed the log entries were fictional, added later.",
+     "(calm) New fact: the west landing sits in a narrow geo that ends in a cave."
+    ]
+   },
+   {
+    "title": "Three theories at the west landing",
+    "summary": "The serious theories, each with its best evidence and biggest problem, and which one the record fits best.",
+    "beats": [
+     "(tension) Wave theory, from Muirhead and James Love: water bursting from the cave, and McArthur running down to warn the others. It explains the oilskins and the coat on its peg, but perhaps not the closed door and gate.",
+     "(calm) Walter Aldebert, a Flannans keeper from 1953 to 1957, believed one man was washed in and the others were lost trying to save him. It rests on his first-hand experience, but nobody saw it happen.",
+     "(tension) PROXIMITY chill: the light has run without keepers since 1971.",
+     "(calm) The fight theory rests only on McArthur's alleged temper and has no evidence behind it. The damage and the clothing fit the sea best."
+    ]
+   },
+   {
+    "title": "A closed gate, a closed door",
+    "summary": "An honest status line, the detail no theory settles, and the last moment the record gives the men.",
+    "beats": [
+     "(calm) Status: no bodies were found and no witness saw what happened. The sea explains the most.",
+     "(tension) The callback: the light the Archtor couldn't see, and the gate and main door Moore found closed.",
+     "(calm) Close on the last dated fact: dinner time, Saturday, December 15th, 1900."
+    ]
+   }
+  ],
+  "youtuber": {
+   "version": 1,
+   "seed": "247f0aa3d76246f9bf8c04af71978af5",
+   "parent": "fear",
+   "hook_exit": "person",
+   "ending_shape": "last_record",
+   "light": false,
+   "genre": "unsolved_mystery",
+   "kind": "long",
+   "hook_type": "anomaly",
+   "examples": [
+    "uns-open-anomaly-01",
+    "uns-passage-03",
+    "uns-pair-18",
+    "uns-end-07"
+   ],
+   "signposts": {
+    "1": [
+     "that's the official version",
+     "go back to that first line"
+    ],
+    "2": [
+     "which leaves one person",
+     "nobody asked about it at the time"
+    ],
+    "3": [
+     "that's a guess, and I'll call it one",
+     "it gets harder from here"
+    ],
+    "4": [
+     "the dates don't line up",
+     "that detail matters"
+    ],
+    "5": [
+     "keep that number",
+     "here's what we know for sure"
+    ],
+    "6": [
+     "and that's where it stops adding up",
+     "there's a simpler explanation"
+    ],
+    "7": [
+     "look at the order of things",
+     "that should have been the end of it"
+    ]
+   },
+   "retention": {
+    "plants": [
+     {
+      "detail": "Moore found the compound gate and the main door both closed",
+      "planted_in": 2,
+      "paid_in": 7
+     },
+     {
+      "detail": "One set of oilskins left inside and McArthur's coat still on its peg",
+      "planted_in": 3,
+      "paid_in": 6
+     }
+    ],
+    "rehooks": [
+     {
+      "chapter": 2,
+      "device": "stakes",
+      "hint": "Ducat had a wife and four children waiting ashore."
+     },
+     {
+      "chapter": 3,
+      "device": "evidence",
+      "hint": "Behind that shut door, the beds were unmade."
+     },
+     {
+      "chapter": 4,
+      "device": "time_jump",
+      "hint": "Three days later, the man who'd hired them arrived."
+     },
+     {
+      "chapter": 5,
+      "device": "question",
+      "hint": "So where did the logbook story come from?"
+     },
+     {
+      "chapter": 6,
+      "device": "callback",
+      "hint": "That coat still hanging on its peg."
+     }
+    ],
+    "cta_after": 4,
+    "last_image": "An empty lighthouse with its gate and door shut, and a record that stops at dinner time on Saturday, December 15th, 1900."
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "No light where a lighthouse stood",
+   "segments": [
+    {
+     "lines": [
+      "On 15 December 1900, a passing steamer saw no light where a lighthouse stood.",
+      "She was the Archtor, bound from Philadelphia to Leith.",
+      "Her crew noted it in poor weather off the Outer Hebrides.",
+      "The Flannan Isles light was dark."
+     ],
+     "visual": "stormy sea night",
+     "shots": [
+      "steamship rough sea",
+      "dark lighthouse silhouette"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a black rocky island at night under heavy cloud, a lighthouse tower standing unlit against the sky",
+      "December 1900, Outer Hebrides, Scotland an old coal-fired steamer with a tall funnel pushing through grey Atlantic swell at dusk",
+      "December 1900, Outer Hebrides, Scotland a ship's officer seen from behind on a wet bridge in an oilskin coat, writing in a log by lantern light",
+      "December 1900, Outer Hebrides, Scotland a distant lighthouse lantern room sitting dark on a cliff top, rain sweeping across in the night"
+     ],
+     "alternatives": [
+      "rocky island dusk"
+     ],
+     "headline": "11 DAYS SILENT",
+     "bullets": [],
+     "beat": "tension",
+     "caption": "15 DECEMBER 1900 · OUTER HEBRIDES"
+    },
+    {
+     "lines": [
+      "That light was kept by three men.",
+      "James Ducat, Thomas Marshall and Donald McArthur worked it on Eilean Mòr, a rock west of Lewis.",
+      "Ducat had a wife and four children waiting ashore.",
+      "Our record is the ship's log, Captain Harvie's telegram and the relief keeper's own account.",
+      "Nobody reached them for eleven days, and when someone did, the question was simple: where had all three gone?"
+     ],
+     "visual": "lighthouse cliff island",
+     "shots": [
+      "stone cottage window",
+      "old logbook candle"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland three lighthouse keepers in dark wool uniforms seen from behind, standing on a windy cliff path at dusk",
+      "December 1900, Flannan Isles, Scotland a white stone lighthouse and keepers' compound on a steep green island above grey sea, overcast light",
+      "December 1900, Outer Hebrides, Scotland a small stone cottage window glowing with one oil lamp at night, a shawl hanging by the door",
+      "December 1900, Scotland a leather-bound ship's logbook closed on a wooden desk beside a brass oil lamp, no writing visible",
+      "December 1900, Flannan Isles, Scotland a deserted island landing stage in fading winter light, waves breaking against bare rock"
+     ],
+     "alternatives": [
+      "empty lighthouse stairs"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": "EILEAN MÒR · FLANNAN ISLES"
+    },
+    {
+     "lines": [
+      "The Archtor didn't dock to report it until the 18th.",
+      "The relief boat, the Hesperus, reached the island at noon on December 26th.",
+      "Captain Jim Harvie looked for the usual signs.",
+      "There was no flag on the flagpole.",
+      "No provision boxes sat on the landing.",
+      "Harvie blew the whistle.",
+      "Then he fired a flare.",
+      "Nobody came. Joseph Moore was rowed ashore alone.",
+      "The island was empty."
+     ],
+     "visual": "rowing boat rough sea",
+     "shots": [
+      "empty flagpole wind",
+      "signal flare night sky"
+     ],
+     "pictures": [
+      "December 1900, Scotland an old steamer tied up at a stone harbor quay in drizzle, gas lamps lit along the dock",
+      "December 1900, Outer Hebrides, Scotland a small black-hulled lighthouse tender approaching a cliff-edged island across choppy grey water at midday",
+      "December 1900, Outer Hebrides, Scotland a ship captain in a peaked cap seen from behind at the rail, looking toward a lighthouse through a brass telescope",
+      "December 1900, Flannan Isles, Scotland a bare wooden flagpole on a cliff top with no flag, its rope slapping in the wind",
+      "December 1900, Flannan Isles, Scotland an empty concrete landing at the foot of a cliff, wet with spray, nothing stacked on it",
+      "December 1900, Outer Hebrides, Scotland white steam bursting from the brass whistle of an old ship's funnel under a grey sky",
+      "December 1900, Outer Hebrides, Scotland a red signal flare arcing over dark sea toward a silent island",
+      "December 1900, Flannan Isles, Scotland a steep empty stone stairway climbing a cliff, no figure anywhere on it",
+      "December 1900, Flannan Isles, Scotland an empty grassy island plateau with a silent lighthouse, low clouds and no one in sight"
+     ],
+     "alternatives": [
+      "empty stone jetty"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": "26 DECEMBER 1900 · NOON"
+    },
+    {
+     "lines": [
+      "Then Moore went up to the lamp room.",
+      "The light had been dark for days.",
+      "But up there... Someone had cleaned and refilled the lamps."
+     ],
+     "visual": "lighthouse lens interior",
+     "shots": [
+      "brass oil lamp",
+      "spiral staircase lighthouse"
+     ],
+     "pictures": [
+      "December 1900, Flannan Isles, Scotland a man's hand on an iron rail of a narrow spiral staircase rising into a lighthouse tower, grey daylight",
+      "December 1900, Flannan Isles, Scotland a large glass lighthouse lens standing unlit in a cold lantern room, grey sea beyond the windows",
+      "December 1900, Flannan Isles, Scotland the top of a lighthouse stair opening onto a quiet lantern room in pale winter light"
+     ],
+     "alternatives": [
+      "lighthouse lantern room"
+     ],
+     "headline": "",
+     "bullets": [],
+     "chill": 1,
+     "beat": "reveal",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "Ready, and nobody there to light them.",
+      "So where do three experienced keepers go on one small island?",
+      "Start with the light itself, first lit on December 7th, 1899.",
+      "It had run for barely a year.",
+      "Four keepers shared it, three on the island and one rotating ashore.",
+      "Donald McArthur had a wife and two children.",
+      "That month, the man ashore was Joseph Moore.",
+      "The relief boat meant to take him back was due to sail on December 20th.",
+      "If you're counting, that's six days before it actually got there."
+     ],
+     "visual": "lighthouse dusk sea",
+     "shots": [
+      "harbor boat calendar winter",
+      "stone lighthouse construction"
+     ],
+     "pictures": [
+      "December 1900, Flannan Isles, Scotland a lighthouse lantern room at dusk with its lamps unlit, the sea darkening behind",
+      "December 1900, Flannan Isles, Scotland a wide view of a small steep island ringed by white surf, seen from a boat in the afternoon",
+      "December 1899, Flannan Isles, Scotland a newly built white lighthouse tower glowing for the first time over a dark winter sea",
+      "December 1900, Outer Hebrides, Scotland a lighthouse beam crossing open water on a clear winter night",
+      "December 1900, Outer Hebrides, Scotland a keeper's empty wooden bunk with a folded wool blanket in a whitewashed stone room, lantern light",
+      "December 1900, Outer Hebrides, Scotland a pair of small knitted mittens left on a cottage windowsill overlooking the sea",
+      "December 1900, Outer Hebrides, Scotland a man in a heavy coat and cap seen from behind on a harbor wall, looking out to sea",
+      "December 1900, Breasclete, Isle of Lewis, Scotland a lighthouse tender moored at a small stone pier under heavy storm clouds",
+      "December 1900, Outer Hebrides, Scotland waves breaking over a stone breakwater in a gale, an old steamer waiting inside the harbor"
+     ],
+     "alternatives": [
+      "empty harbor pier dusk"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": "FIRST LIT · 7 DECEMBER 1899"
+    }
+   ],
+   "words": 288,
+   "fear_notes": [],
+   "chills": [
+    {
+     "n": 1,
+     "segment": 3,
+     "line": 2,
+     "found": true,
+     "score": 1.0,
+     "last": true
+    }
+   ],
+   "opening_notes": [],
+   "check_facts": [
+    "Hook line date: 15 December 1900, steamer Archtor saw no light at Flannan Isles",
+    "Archtor route: bound from Philadelphia to Leith",
+    "Archtor reported the dark light on arrival at Leith on December 18th, 1900",
+    "Keepers' names: James Ducat, Thomas Marshall, Donald McArthur",
+    "Island name: Eilean Mòr, Flannan Isles, west of Lewis",
+    "James Ducat had a wife and four children",
+    "Donald McArthur had a wife and two children",
+    "Relief boat Hesperus arrived at noon on December 26th, 1900"
+   ]
+  },
+  {
+   "title": "Three keepers and eleven days",
+   "segments": [
+    {
+     "lines": [
+      "James Ducat had a wife and four children waiting ashore.",
+      "Donald McArthur had a wife and two.",
+      "Thomas Marshall made the third man on the rock, with a fourth keeper rotating onto land for his leave.",
+      "The light they kept was new.",
+      "It was first lit on December 7th, 1899, barely a year before it went dark."
+     ],
+     "visual": "cottage window lamplight",
+     "shots": [
+      "lighthouse lamp lens",
+      "stormy sea cliffs"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a stone cottage window glowing with oil lamplight at dusk, small shoes lined up by the door",
+      "December 1900, Outer Hebrides, Scotland a woman's hands folding a wool shawl beside a peat fire in a cottage kitchen",
+      "December 1900, Outer Hebrides, Scotland three keepers in dark uniforms seen from behind on a windswept rock, a lighthouse tower ahead",
+      "December 1900, Flannan Isles, Scotland a brass and glass lighthouse lens gleaming under lantern light in a lamp room",
+      "December 1899, Flannan Isles, Scotland a lighthouse beam first shining out over a dark winter sea at night"
+     ],
+     "alternatives": [
+      "empty fishing village dusk"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": "Eilean Mòr, Flannan Isles"
+    },
+    {
+     "lines": [
+      "Getting anything up there was the hard part.",
+      "Every brick and every tin of oil came up cliffs about 148 feet high.",
+      "A cable railway ran from the top down to two landings, one east and one west.",
+      "Where the track split, the men called it Clapham Junction."
+     ],
+     "visual": "sea cliffs waves",
+     "shots": [
+      "old rail track",
+      "rocky landing stairs"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a sheer grey sea cliff with waves breaking at its base under low cloud",
+      "December 1900, Flannan Isles, Scotland a stack of oil tins and bricks waiting at the foot of a steep rock face",
+      "December 1900, Flannan Isles, Scotland narrow iron rails running steeply down a grassy cliff toward the sea",
+      "December 1900, Flannan Isles, Scotland a fork in narrow iron rails on a windswept hillside under grey afternoon light"
+     ],
+     "alternatives": [
+      "cliff top grass wind"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "The Archtor docked at Leith, and on December 18th its report of a dark light reached the Northern Lighthouse Board.",
+      "The relief boat, the Hesperus, was already due out on the 20th.",
+      "That day the weather was too rough, and she couldn't sail from Breasclete.",
+      "If you're wondering why help took eleven days, that's the record's plain answer.",
+      "Christmas came and went, and the boat stayed tied up."
+     ],
+     "visual": "harbor storm waves",
+     "shots": [
+      "old steamship dock",
+      "rain harbor night"
+     ],
+     "pictures": [
+      "December 1900, Leith, Scotland a steamship moored at a stone dock in grey winter light, smoke trailing from its funnel",
+      "December 1900, Outer Hebrides, Scotland a small steamer tied up at a stone pier, its deck empty",
+      "December 1900, Breasclete, Scotland heavy waves crashing over a harbor wall under a dark storm sky",
+      "December 1900, Outer Hebrides, Scotland rain streaking a cottage window that looks out on a wild grey sea",
+      "December 1900, Breasclete, Scotland mooring ropes straining on iron bollards at a deserted pier at dusk"
+     ],
+     "alternatives": [
+      "empty pier storm"
+     ],
+     "headline": "",
+     "bullets": [],
+     "chill": -1,
+     "beat": "tension",
+     "caption": "December 18th, 1900"
+    },
+    {
+     "lines": [
+      "When the Hesperus finally landed Joseph Moore on the 26th, he started the long climb up from the landing.",
+      "At the top stood the lighthouse compound.",
+      "He found its gate shut.",
+      "The main door was shut too."
+     ],
+     "visual": "stone steps cliff",
+     "shots": [
+      "iron gate closed",
+      "lighthouse door"
+     ],
+     "pictures": [
+      "December 1900, Flannan Isles, Scotland a lone keeper seen from behind climbing worn stone steps up a cliff in wind",
+      "December 1900, Flannan Isles, Scotland a white lighthouse and low stone buildings on a bare hilltop under grey cloud",
+      "December 1900, Flannan Isles, Scotland a closed iron gate in a stone wall, wet with rain, no one in sight",
+      "December 1900, Flannan Isles, Scotland a heavy wooden lighthouse door standing shut in flat winter light"
+     ],
+     "alternatives": [
+      "lighthouse compound wall"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": "December 26th, 1900"
+    }
+   ],
+   "words": 210,
+   "chapter_notes": [
+    "\"James Ducat had a wife and four children waiting ashore.\" repeats chapter 1 (\"Ducat had a wife and four children waiting ashore.\"); tell it once: refer back in a few words or cut it.",
+    "\"The Archtor docked at Leith, and on December 18th its report of a dark light reached the Northern Lighthouse Board.\" repeats chapter 1 (\"The Archtor didn't dock to report it until the 18th.\"); tell it once: refer back in a few words or cut it.",
+    "\"It was first lit on December 7th, 1899, barely a year before it went dark.\" repeats chapter 1 (\"Start with the light itself, first lit on December 7th, 1899.\"); tell it once: refer back in a few words or cut it."
+   ],
+   "fear_notes": [],
+   "check_facts": [
+    "Ducat had a wife and four children; McArthur a wife and two",
+    "A fourth keeper rotated ashore",
+    "Flannan Isles light first lit December 7th, 1899",
+    "Cliffs about 148 feet high",
+    "Cable railway to east and west landings; fork nicknamed 'Clapham Junction'",
+    "Archtor docked at Leith; report reached the Northern Lighthouse Board December 18th, 1900",
+    "Hesperus due to sail December 20th from Breasclete, held back by weather",
+    "Hesperus arrived and landed Joseph Moore December 26th, 1900"
+   ]
+  },
+  {
+   "title": "What Joseph Moore found",
+   "segments": [
+    {
+     "lines": [
+      "Here's a new piece of evidence: behind that shut door, the beds were unmade.",
+      "One set of oilskins still hung inside, and Donald McArthur's coat was on its peg.",
+      "The clock had stopped.",
+      "Nobody had wound it."
+     ],
+     "visual": "lighthouse interior bedroom",
+     "shots": [
+      "old wall clock",
+      "oilskin coat hook"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a narrow iron bed with rumpled wool blankets in a stone keeper's room, grey window light",
+      "December 1900, Outer Hebrides, Scotland a single yellow oilskin coat and a dark wool coat hanging on wooden pegs by a stone wall",
+      "December 1900, Outer Hebrides, Scotland a plain Victorian wall clock with still hands in a dim whitewashed room",
+      "December 1900, Outer Hebrides, Scotland a small brass clock key resting untouched on a wooden shelf, lit by a single oil lamp"
+     ],
+     "alternatives": [
+      "empty cottage room"
+     ],
+     "headline": "",
+     "bullets": [],
+     "chill": -1,
+     "beat": "calm",
+     "caption": "Eilean Mòr, December 26th, 1900"
+    },
+    {
+     "lines": [
+      "Joseph Moore went back down to the landing for help.",
+      "Two men from the Hesperus climbed up with him, and they searched the whole island.",
+      "They didn't find anyone.",
+      "Jim Harvie then wired the Northern Lighthouse Board.",
+      "His telegram began, \"A dreadful accident has happened at the Flannans.\""
+     ],
+     "visual": "stone steps cliff",
+     "shots": [
+      "windswept island grass",
+      "old telegraph key"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a man in a heavy wool coat seen from behind, descending steep stone steps toward a grey sea",
+      "December 1900, Outer Hebrides, Scotland two sailors in peacoats seen from far away, walking across bare windswept grass on a cliff top",
+      "December 1900, Outer Hebrides, Scotland an empty rocky island plateau under low cloud, no one in sight, dusk light",
+      "December 1900, Scotland a hand resting on a brass telegraph key on a wooden desk, lit by one oil lamp",
+      "December 1900, Scotland a steam vessel anchored off a dark island in rough water, its deck lantern glowing"
+     ],
+     "alternatives": [
+      "rocky island coast"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": "\"A dreadful accident has happened\""
+    },
+    {
+     "lines": [
+      "Moore stayed behind to keep the light, with three seamen who volunteered.",
+      "Then they checked the landings.",
+      "The east landing was untouched.",
+      "The west landing faced the open Atlantic."
+     ],
+     "visual": "lighthouse dusk sea",
+     "shots": [
+      "stone jetty calm",
+      "atlantic waves rocks"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a white stone lighthouse at dusk with its lamp glowing over a dark sea",
+      "December 1900, Outer Hebrides, Scotland three figures in oilskins seen from behind, walking a cliff path toward the shore",
+      "December 1900, Outer Hebrides, Scotland a small stone landing stage with intact iron railings beside quiet grey water",
+      "December 1900, Outer Hebrides, Scotland heavy Atlantic waves breaking white against a narrow rocky inlet under a stormy sky"
+     ],
+     "alternatives": [
+      "lighthouse tower night"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "There, someone or something had smashed open a box kept a hundred and eight feet above the sea.",
+      "Iron railings were bent.",
+      "The railway had been wrenched out of its concrete.",
+      "A rock weighing over a ton had moved.",
+      "And higher still... turf torn away, two hundred feet up.",
+      "You have to ask why experienced keepers would go down there in a storm."
+     ],
+     "visual": "sea cliff storm",
+     "shots": [
+      "bent iron railing",
+      "torn turf cliff"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a wooden storage box split open on a rocky ledge high above crashing surf",
+      "December 1900, Outer Hebrides, Scotland twisted iron railings along a cliff stairway, grey storm light",
+      "December 1900, Outer Hebrides, Scotland broken iron rails of a small cable railway pulled loose from cracked concrete",
+      "December 1900, Outer Hebrides, Scotland a huge boulder sitting out of place on a wet rock shelf above the sea",
+      "December 1900, Outer Hebrides, Scotland a raw strip of torn turf on a high cliff edge, wind flattening the grass",
+      "December 1900, Outer Hebrides, Scotland a lone keeper's silhouette at a cliff top looking down at a churning landing below at dusk"
+     ],
+     "alternatives": [
+      "empty rocky inlet"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "reveal",
+     "caption": "West landing, Eilean Mòr"
+    }
+   ],
+   "words": 177,
+   "chapter_notes": [],
+   "fear_notes": [],
+   "check_facts": [
+    "Beds unmade inside the lighthouse when Moore entered on December 26th, 1900",
+    "Clock stopped / unwound",
+    "One set of oilskins left inside, McArthur's coat on its peg",
+    "Moore searched the island with two Hesperus crew members",
+    "Telegram from Jim Harvie to the Northern Lighthouse Board, 26 December 1900, wording: \"A dreadful accident has happened at the Flannans.\"",
+    "Moore stayed to keep the light with three volunteer seamen",
+    "East landing found intact",
+    "West landing: box 108 feet above sea level smashed open"
+   ]
+  },
+  {
+   "title": "The superintendent and the fine",
+   "segments": [
+    {
+     "lines": [
+      "Three days later, the man who'd hired them arrived.",
+      "Superintendent Robert Muirhead landed on December 29th, 1900, and he knew all three keepers personally.",
+      "He walked the station first, then the west landing.",
+      "His conclusion was simple.",
+      "The men had gone down in heavy seas to secure the box of mooring ropes."
+     ],
+     "visual": "rocky island landing",
+     "shots": [
+      "lighthouse cliff winter",
+      "stormy sea rocks"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a small wooden rowing boat nearing a wet rock landing under a low grey winter sky",
+      "December 1900, Outer Hebrides, Scotland a man in a dark Victorian greatcoat seen from behind, climbing stone steps cut into a sea cliff",
+      "December 1900, Outer Hebrides, Scotland an empty whitewashed lighthouse corridor lit by one oil lamp in a window",
+      "December 1900, Outer Hebrides, Scotland a lone figure in a long coat from behind, looking down a cliff toward a wrecked concrete landing at dusk",
+      "December 1900, Outer Hebrides, Scotland a coil of heavy hemp mooring rope inside a wooden box on wet rocks, waves breaking beyond"
+     ],
+     "alternatives": [
+      "empty stone jetty"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": "December 29th, 1900, Eilean Mòr"
+    },
+    {
+     "lines": [
+      "The clothes told him who went first.",
+      "Ducat and Marshall had taken their oilskins.",
+      "McArthur's coat stayed on its peg, so Muirhead reckoned he ran after them in his shirt sleeves, in heavy rain.",
+      "That left the light unattended, against Board rules.",
+      "An extra large sea, his report says, took all three.",
+      "The damage, he wrote, was \"difficult to believe unless actually seen.\""
+     ],
+     "visual": "oilskin coat hook",
+     "shots": [
+      "heavy rain cliff",
+      "lighthouse lamp night"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland two empty iron wall hooks beside a stone doorway in a lighthouse hallway, grey morning light",
+      "December 1900, Outer Hebrides, Scotland two figures in yellow oilskins seen from behind, walking down a wet cliff path in wind",
+      "December 1900, Outer Hebrides, Scotland a single dark wool coat hanging on a wooden peg in a dim lighthouse room",
+      "December 1900, Outer Hebrides, Scotland a lighthouse lantern glowing alone at the top of a tower in driving rain at dusk",
+      "December 1900, Outer Hebrides, Scotland a huge grey wave bursting white over black rocks below a sea cliff",
+      "December 1900, Outer Hebrides, Scotland bent iron railings and broken concrete at the edge of a rock landing under storm clouds"
+     ],
+     "alternatives": [
+      "empty coat rack"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "But why risk a storm for ropes?",
+      "Researcher James Love turned up one small detail.",
+      "Once, a gale had washed gear away.",
+      "Marshall had once been fined five shillings."
+     ],
+     "visual": "gale sea rocks",
+     "shots": [
+      "old coins table",
+      "rope washed ashore"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a frayed rope dragged by surf across black rocks in a gale",
+      "an old wooden study desk lit by one oil lamp, a closed leather-bound ledger resting on it, early 1900s",
+      "December 1900, Outer Hebrides, Scotland a wooden crate tumbling in white surf away from a rock landing",
+      "five Victorian silver shilling coins stacked on a rough wooden table beside a dim oil lamp"
+     ],
+     "alternatives": [
+      "empty rocky shore"
+     ],
+     "headline": "",
+     "bullets": [],
+     "chill": 2,
+     "beat": "reveal",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "It's a small sum.",
+      "It was also a lesson.",
+      "It isn't proof, but it's the likeliest reason experienced keepers went down in a storm.",
+      "They may have been trying to save the gear before the sea took it.",
+      "If records that answer a question are your thing, subscribe for the rest.",
+      "And no bodies were ever found."
+     ],
+     "visual": "lighthouse dusk sea",
+     "shots": [
+      "waves cliff base",
+      "empty shoreline fog"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a keeper's rough hand resting on a wooden windowsill, a grey sea visible through the glass",
+      "December 1900, Outer Hebrides, Scotland a lighthouse tower standing alone on a cliff top at dusk, its lamp just lit",
+      "December 1900, Outer Hebrides, Scotland storm waves rising toward a narrow rock landing under a dark winter sky",
+      "December 1900, Outer Hebrides, Scotland a wooden box of ropes on a wet concrete landing as a wave approaches",
+      "December 1900, Outer Hebrides, Scotland calm grey sea around a small rocky island with a lighthouse, seen from far away",
+      "December 1900, Outer Hebrides, Scotland an empty stretch of rocky shoreline in fog, nothing on the stones"
+     ],
+     "alternatives": [
+      "foggy island coast"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": ""
+    }
+   ],
+   "words": 201,
+   "chapter_notes": [],
+   "fear_notes": [],
+   "chills": [
+    {
+     "n": 2,
+     "segment": 2,
+     "line": 3,
+     "found": true,
+     "score": 1.0,
+     "last": true
+    }
+   ],
+   "check_facts": [
+    "Superintendent Robert Muirhead arrived on Eilean Mòr on December 29th, 1900",
+    "Muirhead had recruited all three keepers and knew them personally",
+    "Muirhead concluded the men went to the west landing to secure the box of mooring ropes",
+    "Ducat and Marshall took their oilskins; McArthur's coat stayed on its peg",
+    "Muirhead believed McArthur followed in his shirt sleeves in heavy rain, leaving the light unattended against Northern Lighthouse Board rules",
+    "Muirhead's report: the men were swept away by an extra large sea",
+    "Exact quote from Muirhead's report: \"difficult to believe unless actually seen\"",
+    "Researcher James Love found Thomas Marshall had once been fined five shillings when equipment was washed away in a gale"
+   ]
+  },
+  {
+   "title": "The logbook that never existed",
+   "segments": [
+    {
+     "lines": [
+      "No bodies meant no ending, and people started writing their own.",
+      "So where did the famous logbook story come from?",
+      "It starts with the newspapers, and what one account calls \"fascinated national speculation.\"",
+      "They floated a sea serpent.",
+      "Locals, the story goes, blamed the Phantom of the Seven Hunters."
+     ],
+     "visual": "stormy sea rocks",
+     "shots": [
+      "old newspapers printing press",
+      "misty island ocean dusk"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland grey waves breaking over bare black rocks under a heavy winter sky, no one in sight",
+      "December 1900, Scotland a wooden desk by an oil lamp with an old leather-bound logbook lying closed in the lamplight",
+      "December 1900, Edinburgh a Victorian print shop at night, an iron press lit by one gas lamp, a man's hands on the lever",
+      "December 1900, North Atlantic a dark ripple and wake on a calm grey sea at dusk, nothing visible beneath the surface",
+      "December 1900, Outer Hebrides a cluster of small islands half hidden in sea mist at dusk, seen from a distant shore"
+     ],
+     "alternatives": [
+      "empty rocky coastline fog"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "In 1912, Wilfrid Wilson Gibson published a ballad about the Flannans.",
+      "But his poem gives the keepers an overturned chair and a meal left uneaten on the table.",
+      "Joseph Moore's own account says something else.",
+      "\"The kitchen utensils were all very clean.\"",
+      "No chair on the floor, no plates waiting."
+     ],
+     "visual": "old kitchen table",
+     "shots": [
+      "candle desk writing",
+      "clean pots stove"
+     ],
+     "pictures": [
+      "1912, Britain a poet's hand holding a dip pen over a blank sheet on a wooden desk by candlelight, seen from behind",
+      "1912, Scotland a wooden kitchen chair lying on its side beside a table set with an untouched plate, lit by a single lamp",
+      "December 1900, Outer Hebrides a keeper in a dark wool coat seen from behind, standing in a stone lighthouse kitchen doorway in grey daylight",
+      "December 1900, Flannan Isles clean iron pots and tin cups lined neatly on a shelf above a cold stove, soft window light",
+      "December 1900, Flannan Isles a bare scrubbed wooden table with every chair pushed in, empty, in pale winter light"
+     ],
+     "alternatives": [
+      "empty stone cottage interior"
+     ],
+     "headline": "",
+     "bullets": [],
+     "chill": -1,
+     "beat": "tension",
+     "caption": "Gibson's ballad, 1912"
+    },
+    {
+     "lines": [
+      "Then there's the logbook.",
+      "In the popular version, the last entries describe a wind Marshall hadn't seen in \"twenty years.\"",
+      "McArthur is crying, and the men are praying.",
+      "The final line reads \"God is over all.\"",
+      "But if you check the weather, no storms were reported on December 12th, 13th or 14th."
+     ],
+     "visual": "lighthouse storm night",
+     "shots": [
+      "oil lamp table night",
+      "calm grey sea"
+     ],
+     "pictures": [
+      "December 1900, Scotland an old leather logbook lying open but blank on a desk beside a brass oil lamp, close-up",
+      "December 1900, Flannan Isles a white stone lighthouse on a cliff top lashed by wind and spray under a black storm sky",
+      "December 1900, Outer Hebrides two men in dark wool coats seen from behind, kneeling by a small window in a lamplit room",
+      "December 1900, Scotland a lone oil lamp burning low on a wooden table in an empty room at night",
+      "December 1900, Outer Hebrides a flat grey sea under a quiet overcast sky, barely any wind on the water"
+     ],
+     "alternatives": [
+      "lighthouse winter dusk"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": "\"God is over all\""
+    },
+    {
+     "lines": [
+      "Mike Dash, writing for the Fortean Times, looked hard at those entries.",
+      "What he showed was simple... the entries were fiction.",
+      "Someone added them later.",
+      "That leaves the real ground at the west landing.",
+      "It sits in a narrow inlet in the cliffs called a geo, and the geo ends in a cave."
+     ],
+     "visual": "sea cave cliffs",
+     "shots": [
+      "narrow rocky inlet waves",
+      "stone steps cliff sea"
+     ],
+     "pictures": [
+      "a researcher's hands turning pages of an old bound volume under a desk lamp in a quiet archive room",
+      "a single page torn loose and set apart from an old bound logbook on a dark table, lit by one lamp",
+      "an old fountain pen lying across a closed leather notebook in dim lamplight, shadows on the wood",
+      "December 1900, Flannan Isles a concrete landing and iron railing at the foot of a steep cliff, waves washing over it, grey light",
+      "December 1900, Outer Hebrides a narrow rock inlet between high cliffs, surf running into the black mouth of a cave at dusk"
+     ],
+     "alternatives": [
+      "dark sea cave entrance"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "reveal",
+     "caption": "Mike Dash, Fortean Times"
+    }
+   ],
+   "words": 204,
+   "chapter_notes": [],
+   "fear_notes": [],
+   "check_facts": [
+    "Phrase \"fascinated national speculation\" and its source",
+    "Newspaper theories: sea serpent, new lives abroad, foreign spies",
+    "Local legend name: Phantom of the Seven Hunters",
+    "Wilfrid Wilson Gibson ballad published 1912, with overturned chair and uneaten meal",
+    "Joseph Moore quote: \"The kitchen utensils were all very clean\"",
+    "Logbook story details: Marshall's \"twenty years\" of wind, McArthur crying, men praying, \"God is over all\"",
+    "No storms reported on December 12th, 13th or 14th, 1900",
+    "Mike Dash, Fortean Times, showed the log entries were fictional and added later"
+   ]
+  },
+  {
+   "title": "Three theories at the west landing",
+   "segments": [
+    {
+     "lines": [
+      "Remember that coat? You'd think it would tell us something, still hanging on its peg.",
+      "Muirhead blamed one extra large sea, and later researchers like James Love added the cave, with McArthur running down to warn the others.",
+      "In their version, Ducat and Marshall are down at the west landing in their oilskins.",
+      "A big sea drives into the cave at the end of the geo and bursts back out.",
+      "So McArthur sees it and runs down to warn them, in his shirt sleeves.",
+      "One wave takes all three."
+     ],
+     "visual": "stormy sea cliffs",
+     "shots": [
+      "coat hanging wall",
+      "sea cave waves",
+      "rocky coast storm"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland, a heavy wool keeper's coat hanging alone on a wooden peg in a dim stone hallway, grey window light",
+      "December 1900, Outer Hebrides, Scotland, two pairs of weathered hands spreading a hand-drawn chart of a rocky island across a lamplit wooden desk",
+      "December 1900, Outer Hebrides, Scotland, two figures in dark oilskins seen from behind on a wet stone landing below sheer cliffs, storm light",
+      "December 1900, Outer Hebrides, Scotland, a huge grey wave surging out of a narrow sea cave mouth between black cliffs at dusk",
+      "December 1900, Outer Hebrides, Scotland, a man in shirt sleeves seen from behind running down a steep wet stone path in heavy rain",
+      "December 1900, Outer Hebrides, Scotland, white water breaking over an empty iron-railed landing at the foot of dark cliffs, overcast sky"
+     ],
+     "alternatives": [
+      "empty rocky inlet"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "Walter Aldebert saw it differently.",
+      "He kept the Flannans light from 1953 to 1957, and he knew that water first-hand.",
+      "He believed the sea washed one man in, and the other two were lost trying to save him.",
+      "It's the view of a man who'd watched that sea.",
+      "Nobody saw it happen.",
+      "Nobody has kept that light since 1971."
+     ],
+     "visual": "lighthouse storm night",
+     "shots": [
+      "rough sea waves",
+      "lighthouse lamp beam"
+     ],
+     "pictures": [
+      "1950s, Outer Hebrides, Scotland, a lone lighthouse keeper in a heavy jumper seen from behind at a tower window, looking at a grey sea",
+      "1950s, Outer Hebrides, Scotland, a white stone lighthouse on a high rocky island under low cloud, waves breaking far below",
+      "December 1900, Outer Hebrides, Scotland, a churning swell rising against a narrow rocky gully, foam thrown high in fading light",
+      "1950s, Outer Hebrides, Scotland, weathered hands resting on an iron gallery rail above a rolling grey ocean at dusk",
+      "December 1900, Outer Hebrides, Scotland, an empty cliff top in driving rain, grass flattened by wind, no one in sight",
+      "Outer Hebrides, Scotland, a lighthouse beam sweeping across a dark empty sea at night, the tower windows unlit below the lamp"
+     ],
+     "alternatives": [
+      "lighthouse island fog"
+     ],
+     "headline": "",
+     "bullets": [],
+     "chill": 3,
+     "beat": "tension",
+     "caption": "Walter Aldebert, keeper 1953 to 1957"
+    },
+    {
+     "lines": [
+      "Out on Eilean Mòr, the beam still crosses an empty landing every night.",
+      "The last theory is a fight, and it rests only on McArthur's alleged temper.",
+      "There's no evidence behind it.",
+      "Weigh the damage and the clothing, and the sea fits best."
+     ],
+     "visual": "lighthouse beam night",
+     "shots": [
+      "bent iron railing",
+      "stone steps rain"
+     ],
+     "pictures": [
+      "Outer Hebrides, Scotland, a pale lighthouse beam passing over wet empty stone steps leading down to the sea at night",
+      "December 1900, Outer Hebrides, Scotland, a single upturned kitchen chair silhouette in a lamplit stone room, seen through a doorway",
+      "December 1900, Outer Hebrides, Scotland, a bare wooden table in a lighthouse kitchen, clean tin plates stacked neatly under a single oil lamp",
+      "December 1900, Outer Hebrides, Scotland, twisted iron railings and torn turf on a cliff edge above heavy surf, grey morning light"
+     ],
+     "alternatives": [
+      "empty coast night"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": ""
+    },
+    {
+     "lines": [
+      "Even the sea leaves one loose end, and that's where it stops adding up.",
+      "Moore found the gate shut and the main door shut.",
+      "Would a man racing to warn his friends stop to close both?",
+      "Would a man racing to warn his friends stop to close both? Nobody knows, and the record doesn't say."
+     ],
+     "visual": "closed wooden door",
+     "shots": [
+      "iron gate rain",
+      "lighthouse compound wall"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland, a narrow stone path between low walls leading away from a lighthouse, wet in fading light",
+      "December 1900, Outer Hebrides, Scotland, a closed iron gate in a whitewashed compound wall, rain streaking down the bars",
+      "December 1900, Outer Hebrides, Scotland, a heavy wooden lighthouse door shut tight, its iron latch lit by a single lantern",
+      "December 1900, Outer Hebrides, Scotland, a hand in a dark sleeve resting on a closed iron gate latch, seen close in grey dusk"
+     ],
+     "alternatives": [
+      "stone doorway dusk"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "tension",
+     "caption": ""
+    }
+   ],
+   "words": 246,
+   "chapter_notes": [],
+   "fear_notes": [],
+   "chills": [
+    {
+     "n": 3,
+     "segment": 1,
+     "line": 5,
+     "found": true,
+     "score": 1.0,
+     "last": true
+    }
+   ],
+   "check_facts": [
+    "Wave theory attributed to both Robert Muirhead and James Love, including water bursting from the cave at the end of the geo",
+    "McArthur followed in his shirt sleeves (from Muirhead's reading of the clothing)",
+    "One set of oilskins left inside and McArthur's coat on its peg",
+    "Walter Aldebert kept the Flannans light from 1953 to 1957",
+    "Aldebert's theory: one man washed in, the other two lost trying to save him",
+    "The Flannan Isles light has been automated, with no keepers, since 1971",
+    "The light on Eilean Mòr still operates today",
+    "Fight theory rests only on McArthur's alleged temper, with no evidence"
+   ]
+  },
+  {
+   "title": "A closed gate, a closed door",
+   "segments": [
+    {
+     "lines": [
+      "So here's what we actually know.",
+      "No bodies were ever found, and nobody saw what happened to Ducat, Marshall and McArthur.",
+      "The wrecked landing and the clothing left behind point to one thing, and that's the sea.",
+      "If you want the honest answer, it's that the three men were most likely lost at the west landing.",
+      "That's as far as the record goes."
+     ],
+     "visual": "stormy sea cliffs",
+     "shots": [
+      "waves crashing rocks",
+      "empty rocky shore dusk"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a lone lighthouse on a dark cliff top under heavy grey winter cloud at dusk",
+      "December 1900, Outer Hebrides, Scotland an empty rocky shoreline at low light, waves breaking white with nobody on the rocks",
+      "December 1900, Outer Hebrides, Scotland bent iron railings on a wet stone landing beside a churning grey sea, storm light",
+      "December 1900, Outer Hebrides, Scotland a huge Atlantic swell rolling into a narrow rock inlet under a low dark sky",
+      "December 1900, Outer Hebrides, Scotland the open grey ocean stretching to the horizon at dusk, no boat in sight"
+     ],
+     "alternatives": [
+      "grey ocean horizon"
+     ],
+     "headline": "",
+     "bullets": [],
+     "beat": "calm",
+     "caption": "Eilean Mòr, Flannan Isles"
+    },
+    {
+     "lines": [
+      "But even that theory can't explain one recorded detail.",
+      "When Joseph Moore climbed up from the landing, he found the compound gate and the main door both closed.",
+      "Three men went down to a raging sea, one of them in a hurry... and both were shut.",
+      "The light the Archtor couldn't see had been kept until the very end.",
+      "The record stops at dinner time, Saturday, December 15th, 1900."
+     ],
+     "visual": "closed wooden door",
+     "shots": [
+      "iron gate wind",
+      "lighthouse lantern dusk"
+     ],
+     "pictures": [
+      "December 1900, Outer Hebrides, Scotland a low stone wall around a lighthouse compound on a windswept island, rain falling at dusk",
+      "December 1900, Outer Hebrides, Scotland a keeper in a dark wool coat seen from behind, climbing a steep stone path toward a lighthouse",
+      "December 1900, Outer Hebrides, Scotland a closed iron gate in a stone wall and a shut wooden door behind it, wet in lantern light",
+      "December 1900, Outer Hebrides, Scotland a steamer's dim silhouette at sea at night, looking toward a dark island with no light showing",
+      "December 1900, Outer Hebrides, Scotland an empty lighthouse kitchen table at evening, clean plates stacked, one oil lamp glowing"
+     ],
+     "alternatives": [
+      "empty lighthouse night"
+     ],
+     "headline": "",
+     "bullets": [],
+     "chill": -1,
+     "beat": "reveal",
+     "caption": "Saturday, December 15th, 1900"
+    }
+   ],
+   "words": 132,
+   "chapter_notes": [],
+   "fear_notes": [],
+   "check_facts": [
+    "No bodies of Ducat, Marshall or McArthur were ever found",
+    "Joseph Moore found the compound gate and the main door both closed",
+    "Muirhead's report: keepers on duty until dinner time on Saturday, December 15th, 1900",
+    "The steamer Archtor reported the Flannan Isles light not lit on December 15th, 1900",
+    "Damage at the west landing and the clothing left behind as the basis for the sea theory"
+   ]
+  }
+ ],
+ "case_file": "Flannan Isles Lighthouse is a lighthouse near the highest point on Eilean Mòr, one of the Flannan Isles in the Outer Hebrides off the west coast of Scotland. In 1900, its three keepers disappeared under mysterious circumstances.\n\nHistory\nThe 23-metre (75 ft) lighthouse was designed by David Alan Stevenson for the Northern Lighthouse Board (NLB). Construction, between 1895 and 1899, was undertaken by George Lawson of Rutherglen at a cost of £1,899 (equivalent to £216,000 in 2025) inclusive of the building, landing places, stairs, and railway tracks. All of the materials used had to be hauled up the 45-metre (148 ft) cliffs directly from supply boats. A further £3,526 (£401,000 in 2025) was spent on the shore station at Breasclete on the Isle of Lewis. The lighthouse was first lit on 7 December 1899.\n\nA cable-hauled railway was built to facilitate the transport of provisions up the steep gradients from the landing places. At that time, the light consumed twenty barrels of paraffin a year. The cable was powered by a small steam engine in a shed adjoining the lighthouse. The rail line descended from the lighthouse in a westerly direction and then curved round to the south. In the approximate centre of the island it forked by means of a set of hand-operated points  dubbed \"Clapham Junction\", in reference to a railway junction in London; one branch continued in its curvature to head eastwards to the east landing place, on the south-east corner of the island, thus forming a half-circle, while the other, slightly shorter, branch curved back to the west to serve the west landing, situated in a small inlet on the island's south coast. The final approaches to the landing stages were extremely steep. The cable was guided round the curves by pulleys set between the rails, and a line of posts set outside the inner rail prevented it from going too far astray should it jump off the pulleys. The cargo was carried in a small four-wheeled bogie.\nIn 1925, the lighthouse became one of the first Scottish lights to receive communications from the shore by wireless telegraphy. \nIn the 1960s, the island's transport system was modernised. The railway was removed, leaving behind the concrete bed on which it had been laid to serve as a roadway for a \"Gnat\" – a three-wheeled, rubber-tyred cross-country vehicle powered by a 400-cubic-centimetre (24 cu in) four-stroke engine, built by Aimers McLean of Galashiels. This had a somewhat shorter working life than the railway, becoming redundant in its turn when the helipad was constructed.\nOn 28 September 1971, the lighthouse was automated. A reinforced concrete helipad was constructed at the same time to enable maintenance visits in heavy weather. The light is produced by burning acetylene gas and has a range of 17 nautical miles (20 mi; 31 km). It is now monitored from the Butt of Lewis and the shore station has been converted into flats.\nIn December 2025, Western Isles Council gave planning permission for the renovation and development of the shore station, which is a Grade B listed building. The plans involved creating exhibition space and offices on the ground floor, and two self-catering holiday flats on the first floor, with an additional self-catering unit in an adjacent building.\n\n1900 crew disappearance\n\nThe first record that something was abnormal on the Flannan Isles was on 15 December 1900 when the steamer Archtor, on a passage from Philadelphia to Leith, noted in its log that the light was not operational in poor weather conditions. When the ship docked in Leith on 18 December 1900, the sighting was passed on to the Northern Lighthouse Board. The relief vessel, the lighthouse tender Hesperus, was unable to sail from Breasclete, Lewis, as planned on 20 December due to adverse weather; she did not reach the island until noon on 26 December. The lighthouse was manned by three men: James Ducat, Thomas Marshall and Donald McArthur, with a rotating fourth man spending time on shore.\nOn arrival, the crew of Hesperus and the relief keeper found that the flagpole had no flag, none of the usual provision boxes had been left on the landing stage for restocking and none of the lighthouse keepers were there to welcome them ashore. Jim Harvie, the captain of Hesperus, attempted to reach them by blowing the ship's whistle and firing a flare but was unsuccessful.\nA boat was launched and Joseph Moore, the relief keeper, was put ashore alone. He found the entrance gate to the compound and the main door both closed, the beds unmade and the clock unwound. Returning to the landing stage with this news, he then went back up to the lighthouse with Hesperus's second mate and a seaman. A further search revealed that the lamps had been cleaned and refilled. A set of oilskins was found, suggesting that one of the keepers had left the lighthouse without them. There was no sign of any of the keepers, neither inside the lighthouse nor anywhere on the island.\nMoore and three volunteer seamen were left on the island to attend the light and Hesperus returned to Lewis. Captain Harvie sent a telegram to the Northern Lighthouse Board dated 26 December 1900, stating:\n\nA dreadful accident has happened at the Flannans. The three keepers, Ducat, Marshall and the Occasional have disappeared from the Island... The clocks were stopped and other signs indicated that the accident must have happened about a week ago. Poor fellows they must have been blown over the cliffs or drowned trying to secure a crane.\nOn Eilean Mòr the men scoured every corner of the island for clues as to the fate of the keepers. They found that everything was intact at the east landing but the west landing provided considerable evidence of damage caused by recent storms. A box at 33 metres (108 ft) above sea level had been broken and its contents strewn about; iron railings were bent over, the iron railway by the path was wrenched out of its concrete and a rock weighing more than a ton had been displaced. On top of the cliff, at more than 60 metres (200 ft) above sea level, turf had been ripped away as far as 10 metres (33 ft) from the cliff edge.\n\nNorthern Lighthouse Board investigation\nOn 29 December 1900 Robert Muirhead, a Northern Lighthouse Board (NLB) superintendent, arrived to conduct the official investigation into the incident. Muirhead had originally recruited all three of the missing men and knew them personally.\nHe examined the clothing left behind in the lighthouse and concluded that Ducat and Marshall had gone down to the western landing stage and that McArthur (the 'Occasional') had left the lighthouse during heavy rain in his shirt sleeves. He noted that whoever left the light last and unattended was in breach of NLB rules. He also noted that some of the damage to the west landing was \"difficult to believe unless actually seen\".\n\nFrom evidence which I was able to procure I was satisfied that the men had been on duty up till dinner time on Saturday the 15th of December, that they had gone down to secure a box in which the mooring ropes, landing ropes etc. were kept, and which was secured in a crevice in the rock about 110 feet [34 metres] above sea level, and that an extra large sea had rushed up the face of the rock, had gone above them, and coming down with immense force, had swept them completely away.\nDucat left a wife and four children; McArthur a wife and two children. The disappearances tarnished the lighthouse's reputation for many years after the incident.\n\nSpeculation and conjecture\nNo bodies were ever found, but there have been some mysterious sights resulting in \"fascinated national speculation\" in newspapers and periodicals of the era. Implausible stories ensued, such as that a sea serpent had carried the men away; that they had arranged for a ship to take them away and start new lives; that they had been abducted by foreign spies; or that they had met their fate through the malevolent presence of a boat filled with ghosts (the baleful influence of the \"Phantom of the Seven Hunters\" was widely suspected locally). More than ten years later the events were still being commemorated and elaborated on. The 1912 ballad \"Flannan Isle\" by Wilfrid Wilson Gibson refers erroneously to an overturned chair and uneaten meal laid out on the table, indicating that the keepers had been suddenly disturbed.\n\nHowever, in a first-hand account made by Moore, the relief keeper, he stated that: \"The kitchen utensils were all very clean, which is a sign that it must be after dinner some time they left.\"\n\nLater theories and interpretations\nOver time a story has developed of the existence of unusual log book entries. They supposedly have Marshall saying on 12 December that there were \"severe winds the likes of which I have never seen before in twenty years\". He also is said to have reported that Ducat had been \"very quiet\" and Donald McArthur had been crying. McArthur was a veteran mariner with a reputation for brawling, and thus it would be strange for him to be crying in response to a storm. Log entries on 13 December were said to have stated that the storm was still raging and that all three men had been praying. This was also puzzling, as all three men were experienced lighthouse keepers who knew they were in a secure structure 150 feet above sea level and should have known they were safe inside. Furthermore, there had been no reported storms in the area on the 12, 13 and 14 December. The final log entry is said to have been made on 15 December, stating \"Storm ended, sea calm. God is over all.\" However, an investigation by Mike Dash for the Fortean Times revealed that the logbooks were fictional, later additions to the story.\n\nSubsequent researchers have taken into account the geography of the islands. The coastline of Eilean Mòr is deeply indented with narrow gullies called geos. The west landing, which is situated in such a geo, terminates in a cave. In high seas or storms water would rush into the cave and then explode out again with considerable force. It was possible McArthur saw a series of large waves approaching the island and, knowing the likely danger to his colleagues, ran down to warn them only to be washed away as well in the violent swell. Recent research by James Love discovered that Marshall was previously fined five shillings when his equipment was washed away during a huge gale. It is likely, in seeking to avoid another fine, that he and Ducat tried to secure their equipment during a storm and were swept away as a result. The fate of McArthur, although he had been required to stay behind to man the lighthouse, can be guessed to be the same. Love speculates that McArthur probably tried to warn or help his colleagues and was swept away too. This theory also has the advantage of explaining the set of oilskins remaining indoors and McArthur's coat remaining on its peg, although perhaps not the closed door and gate. Another theory is based on the first-hand experiences of Walter Aldebert, a keeper on the Flannans from 1953 to 1957. He believed one man may have been washed into the sea but then his companions, who were trying to rescue him, were washed away by more rogue waves.\nA further proposal is based on the psychology of the keepers. Allegedly, McArthur was a volatile character; this may have led to a fight breaking out near the cliff edge by the West Landing that caused all three men to fall to their deaths.\n\nIn popular culture\nWilfrid Wilson Gibson's (1878–1962) poem \"Flannan Isle\" recounts the horror of the search party who find an empty lighthouse with no trace of \"three men dead\".\nBritish rock group Genesis wrote and recorded \"The Mystery of the Flannan Isle Lighthouse\" in 1968. It was released in 1998 on Genesis Archive 1967–75.\nFictional use of this premise was featured in the Doctor Who serial Horror of Fang Rock.\nThe mystery was inspiration for Peter Maxwell Davies's 1979 chamber opera The Lighthouse.\nThe 2018 film The Vanishing is based on the event."
+}

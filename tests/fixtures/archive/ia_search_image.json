@@ -1,0 +1,184 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 63,
+  "params": {
+   "query": "(text:lighthouse OR text:lighthouse OR text__reviews:lighthouse) AND mediatype:image",
+   "qin": "(lighthouse) AND mediatype:(image)",
+   "fields": "identifier,title,licenseurl,date,year,creator,mediatype,publisher,subject,possible-copyright-status,collection,language,description,rights",
+   "wt": "json",
+   "rows": 8,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 882,
+  "start": 0,
+  "docs": [
+   {
+    "collection": [
+     "waynelougeeart"
+    ],
+    "creator": "W. Lougee",
+    "date": "2022-10-03T00:00:00Z",
+    "description": "RHB and added lighthouse ",
+    "identifier": "ffc-1-e-4-e-3-fc-6-d-4-b-69-905-f-38-bac-82-d-1-da-1",
+    "language": "eng",
+    "licenseurl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "mediatype": "image",
+    "subject": [
+     "drawing",
+     "art",
+     "RHB",
+     "lighthouse"
+    ],
+    "title": "RHB and Lighthouse",
+    "year": 2022
+   },
+   {
+    "collection": [
+     "opensource_image",
+     "community"
+    ],
+    "creator": "Charles W. Bailey, Jr.",
+    "date": "2015-01-02T00:00:00Z",
+    "description": "Public domain photo of the Annisquam Harbor Light in Gloucester, Massachusetts in the late nineteenth century that was altered with the Topaz DeJPEG plug-in, then the Topaz DeNoise plug-in, then the Topaz Detail plug-in (smooth and bold effect), then the Topaz ReStyle plug-in (teal skies and setting sun effect), then the Topaz Lens Effects plug-in (gold bottom and silver bottom effects), and then the Topaz Impression plug-in (pastel 1 type 3 effect)",
+    "identifier": "AnnisquamHarborLight",
+    "language": "eng",
+    "licenseurl": "http://creativecommons.org/licenses/by-nc/3.0/",
+    "mediatype": "image",
+    "subject": [
+     "Annisquam Harbor Light",
+     "Lighthouse",
+     "Gloucester",
+     "Massachusetts",
+     "United States",
+     "Seascape",
+     "Photoshop",
+     "Photo Manipulation",
+     "Topaz",
+     "Topaz Labs",
+     "Topaz DeNoise",
+     "Topaz DeJPEG",
+     "Topaz Detail",
+     "Topaz ReStyle",
+     "Topaz Lens Effects",
+     "Topaz Impression",
+     "Pastel",
+     "Drawing",
+     "Art",
+     "Fine Art",
+     "Visual Arts",
+     "Digital Art",
+     "Digital Artist",
+     "Charles W. Bailey Jr."
+    ],
+    "title": "Digital Pastel Drawing of the Annisquam Harbor Light in Gloucester",
+    "year": 2015
+   },
+   {
+    "collection": [
+     "maps_usgs",
+     "usgs_ut"
+    ],
+    "description": "USGS DRG o map of Utah 39.375N 110.125W D2 Lighthouse Canyon",
+    "identifier": "usgs_drg_ut_39110_d2",
+    "mediatype": "image",
+    "title": "Map of Utah 39.375N 110.125W"
+   },
+   {
+    "collection": [
+     "community_image_galleries",
+     "individual-image-collections"
+    ],
+    "creator": "Enoch Leung",
+    "date": "2024-12-06T00:00:00Z",
+    "description": "Appears on Flickr , DeviantArt , Instagram . DSC_3138.NEF - original raw file DSC_3138 2024-12-06 edit1 - published version .xmp file - Lightroom sidecar file .dng file - Lightroom digital negative file Flickr/DeviantArt/Instagram description and caption: Brockton Point Lighthouse in Stanley Park, Vancouver. Alt text: A lighthouse at the edge of a harbour with a red stripe in the middle. A walkway bordering the harbour goes under the lighthouse. A city and mountains are in the distance across the water. Date Taken: Dec 6, 2024 11:01:36 AM PST Camera: Nikon Z 8 Lens: AF-S Nikkor 24-70mm f/2.8E ED VR Shutter Speed: 1/125 sec Aperture: f/8 ISO Speed: 100 Focal Length: 24mm Flash: Off, did not fire",
+    "identifier": "dsc-3138_brockton-point",
+    "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "mediatype": "image",
+    "subject": "Enoch Leung's photography",
+    "title": "Brockton Point",
+    "year": 2024
+   },
+   {
+    "collection": [
+     "ana-dig-dlv",
+     "archivo-nacional-aruba",
+     "aruba",
+     "globallibraries"
+    ],
+    "date": "1954-01-01T00:00:00Z",
+    "description": "Onderdeel van een serie Domeinkaarten van Aruba. Legenda: Schaal 1:2500 H: Huur O.P: Oud Permit C: Concessie + nummer Markeringen in rood zijn oude concessienummers Published by Archivo Nacional Aruba as part of it's digital collection",
+    "identifier": "DLV-DIG-DK-22-XXII",
+    "language": "Papiamento",
+    "mediatype": "image",
+    "subject": [
+     "Domeinkaarten",
+     "Kadaster",
+     "Kaart",
+     "Map",
+     "terreinen",
+     "tereno",
+     "gronden",
+     "concessie",
+     "huurgronden",
+     "Aruba",
+     "Kolonien en Overzeese gebiedsdelen",
+     "archival materials",
+     "historical documents",
+     "historical maps",
+     "Kudarebe",
+     "Kudarebo",
+     "California",
+     "dunes",
+     "duintjes",
+     "Arasji",
+     "Arashi",
+     "California lighthouse"
+    ],
+    "title": "Domeinkaart XXII",
+    "year": 1954
+   },
+   {
+    "collection": [
+     "opensource_image",
+     "community"
+    ],
+    "description": "Lighthouse. Explain how",
+    "identifier": "Hqdefault2_201801",
+    "mediatype": "image",
+    "subject": "Curivature",
+    "title": "Hqdefault ( 2)"
+   },
+   {
+    "collection": [
+     "opensource_image",
+     "community"
+    ],
+    "creator": "oliv",
+    "date": "2015-03-08T00:00:00Z",
+    "description": "tes1",
+    "identifier": "Lighthouse_201504",
+    "mediatype": "image",
+    "subject": "picture",
+    "title": "Lighthouse",
+    "year": 2015
+   },
+   {
+    "collection": [
+     "folksoundomy_podfic",
+     "folksoundomy"
+    ],
+    "description": "Written: https://archiveofourown.org/works/87540406 Podfic: https://archiveofourown.org/works/88597871 By fpwoper, based on art by Opal_Autumn Edward Teach is fed up with his job as a concert pianist. He’s over having to play the same classical pieces over and over again to polite applause. When he walks into The Lighthouse, a newly opened queer bar, and spots a grand piano in it, he figures he might have found something new and exciting, and he gladly takes the new job the bar owner, Stede Bonnet, offers him. Maybe this bar (and Stede) can be the way out of his slump? A 2026 OFMD Reverse Big Bang collab between FPwoper (words) and Opal_autumn (art).",
+    "identifier": "sing-us-a-song-youre-the-piano-man-6",
+    "mediatype": "image",
+    "subject": [
+     "ofmd",
+     "podfic"
+    ],
+    "title": "sing us a song (you're the piano man)"
+   }
+  ]
+ }
+}

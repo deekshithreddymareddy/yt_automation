@@ -1,0 +1,26 @@
+What this is: 222 words of an ordinary person telling a true story out loud. The story writer copies the rhythm, never the words, the events or the voice (docs/STORY_PROMPT.md, step 1).
+Chosen on 25 December 2026, because the owner uses open sources instead of a recording of their own. Put other words in voice_sample.txt to change the rhythm.
+
+SPEAKER: Art Sowls, wildlife biologist, born 1951
+COLLECTION: U.S. Fish and Wildlife Service Oral History Program (Heritage Committee)
+DATE: 30 October 2006, Homer, Alaska; interviewer John Cornely
+WHERE IN TRANSCRIPT: printed pages 14-15
+PAGE: https://www.fws.gov/media/art-sowls-oral-history-transcript
+TRANSCRIPT: https://www.fws.gov/sites/default/files/documents/2024-04/2066.pdf
+WORDS: 222
+
+RIGHTS
+Item licence field on the FWS page: "Media Usage Rights/License Public Domain" (https://www.fws.gov/media/art-sowls-oral-history-transcript)
+What FWS means by public domain, from its own release form 3-2259: "As a result of being in the public domain, the USFWS, or anyone else, may freely publish, reproduce, use and/or distribute these products in any media without your approval or permission" (https://www.fws.gov/sites/default/files/documents/Copyright%20Release%20Form_3-2259.pdf). This shows the agency's meaning; I did not see such a form signed for this interview.
+Department of the Interior: "Generally, materials produced by federal agencies are in the public domain and may be reproduced without permission." The same page adds that it "cannot confirm copyright status for any item" and that materials are used "at your own risk" (https://www.doi.gov/copyright).
+FWS site: "Not all the information on our site is in the public domain." It asks for a credit such as "Credit: U.S. Fish and Wildlife Service" (https://www.fws.gov/notices).
+No page says the words "commercial use" about this transcript; the permission rests on the Public Domain label.
+
+SPEAKER
+Agreed to a recorded agency oral history interview. No signed release seen. Nothing found about speech synthesis or voice copying: treat as NOT agreed. Interior also says of people's likenesses: "Anyone who intends to use these materials commercially should contact the individuals depicted or their representatives."
+Use the text for rhythm and word choice only. Do not copy the voice, do not use the speaker's name in a video, do not reuse the sentences or the events.
+
+TEXT
+Word for word from the agency's PDF transcript. Only line breaks and the printed page number were removed. "we're in these..." is a broken-off sentence in the transcript.
+Checked against the transcript, not against the recording: I cannot hear.
+Fetched 2026-12-23.

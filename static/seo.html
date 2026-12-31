@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO Studio · Local Shorts</title>
+  <link rel="stylesheet" href="/seo-assets/seo.css">
+  <script src="/seo-assets/seo.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/#long"><span class="brand-icon" aria-hidden="true"></span>Local Shorts</a>
+    <nav aria-label="Main">
+      <p class="nav-caption">Create</p>
+      <a class="nav-item" href="/#long" data-page="long"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9v6l5-3z"/></svg>Long videos</a>
+      <a class="nav-item" href="/#shorts" data-page="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9v6l4.5-3z"/></svg>Shorts</a>
+      <p class="nav-caption">Manage</p>
+      <a class="nav-item" href="/#history" data-page="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>History</a>
+      <a class="nav-item active" href="/seo" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>SEO Studio</a>
+      <a class="nav-item" href="/#settings" data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><p>Your content stays on this PC. Optional YouTube discovery sends only the search topic.</p><button id="theme-toggle" class="quiet">Switch to dark mode</button></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Studio <span class="muted">/</span> <strong id="breadcrumb">Keyword research</strong></span><div><button id="mobile-theme" class="quiet" aria-label="Toggle light and dark mode">Theme</button><button id="saved-toggle" class="quiet">Saved projects</button><button id="export-all" class="quiet">Export JSON</button></div></header>
+    <main>
+      <section class="page-heading"><div><p class="eyebrow">SEO INTELLIGENCE</p><h1 id="page-title">Find your next great topic.</h1><p id="page-subtitle">Explore relevant ideas, understand intent, and build metadata around your content.</p></div><span class="privacy-chip">Local analysis · no paid API</span></section>
+      <div class="tool-tabs" role="group" aria-label="SEO tools">
+        <button class="tool active" data-tab="keywords">Keywords</button><button class="tool" data-tab="titles">Titles</button><button class="tool" data-tab="tags">Tags</button><button class="tool" data-tab="metadata">Description and SEO</button><button class="tool" data-tab="score">Score</button>
+      </div>
+      <div id="notice" role="status" class="notice" hidden></div>
+      <form id="unlock-form" class="card" hidden><h2>Unlock this workspace</h2><label>Workspace access token<input id="access-token" type="password" autocomplete="off"></label><button type="submit" class="primary">Unlock</button></form>
+      <section class="card brief-card">
+        <div class="section-title"><div><h2>Your content brief</h2><p>The more specific your source, the more grounded the results.</p></div><span id="provider-status" class="pill">Ready locally</span></div>
+        <div class="brief-main"><label class="grow">Video topic<input id="topic" maxlength="240" placeholder="e.g. Editing YouTube Shorts with Python" required></label><label>Language<select id="language"><option value="en">English</option><option value="te">Telugu</option><option value="hi">Hindi</option></select></label><label>Format<select id="video-format"><option value="shorts">Shorts</option><option value="long">Long-form</option></select></label></div>
+        <div class="brief-main"><label class="grow">Primary keyword<input id="primary-keyword" maxlength="100" placeholder="Main phrase, or leave blank to use the topic"></label><label class="grow">Secondary keywords<input id="secondary-keywords" maxlength="2000" placeholder="Separate related phrases with commas"></label></div>
+        <label>Script or content summary<textarea id="script" rows="3" maxlength="20000" placeholder="Paste what is actually said. Generated descriptions use this source; unsupported claims are flagged."></textarea></label>
+        <details id="brief-options"><summary>Audience, data sources & generation settings</summary><div class="options-grid">
+          <label>Category<input id="category" value="Education" maxlength="80"></label><label>Audience<input id="audience" value="General audience" maxlength="100"></label>
+          <label>Country<select id="country"><option value="IN">India</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="SG">Singapore</option></select></label>
+          <label>Tone<select id="tone"><option value="clear">Clear</option><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="energetic">Energetic</option></select></label>
+          <label>Generation provider<select id="provider"><option value="rules">Local rules & text analysis</option><option value="ollama">Local AI · Ollama</option><option value="claude" hidden disabled>Claude AI · best quality (paid)</option></select></label>
+          <label>Title options<select id="title-count"><option>10</option><option selected>12</option><option>15</option><option>20</option></select></label>
+          <label>Keyword dataset (JSON)<input id="dataset-file" type="file" accept=".json,application/json"><small id="dataset-status">Optional: permitted measurements with source, region and date.</small></label>
+          <label>Timed transcript (JSON)<input id="transcript-file" type="file" accept=".json,application/json"><small>Existing transcript.json or ordered segments; required for chapters.</small></label>
+          <label>Duration in seconds<input id="duration" type="number" min="1" max="86400" placeholder="For chapter validation"></label>
+          <label class="check"><input id="public-discovery" type="checkbox"> Include public YouTube discovery (server key required)</label>
+          <label class="check"><input id="retain-history" type="checkbox" checked> Save searches locally for 30 days</label>
+        </div><p class="helper">No live search volume or trend data is invented. Imported measurements remain labeled unverified. Local AI uses your installed model; CPU is the default.</p></details>
+        <div class="action-row"><span id="action-note" class="helper">Start with a topic or paste a script.</span><button id="generate" class="primary">Research keywords</button></div>
+      </section>
+      <div class="studio-grid">
+        <div class="results-column">
+          <section id="keywords-panel" class="card result-panel"><div class="section-title"><div><h2>Keyword opportunities</h2><p>Ideas grounded in your topic. Measurements require source data.</p></div><button id="export-keywords" class="quiet">Export CSV</button></div>
+            <div class="filters"><input id="keyword-filter" aria-label="Filter keywords" placeholder="Filter keywords…"><select id="intent-filter" aria-label="Filter intent"><option value="">All intents</option><option>informational</option><option>question</option><option>commercial</option><option>comparison</option></select><select id="keyword-sort" aria-label="Sort keywords"><option value="relevance">Relevance</option><option value="opportunity">Opportunity</option><option value="demand">Demand</option><option value="competition">Competition (low first)</option></select></div>
+            <div id="keyword-empty" class="empty"><span>⌕</span><h3>Your research starts here</h3><p>Add your topic above to discover related phrases, question ideas, and intent clusters.</p></div>
+            <div class="table-wrap" id="keyword-table-wrap" hidden><table><thead><tr><th>Keyword / source</th><th>Intent</th><th>Relevance</th><th>Demand</th><th>Competition</th><th>Trend</th><th>Opportunity</th><th>Use</th></tr></thead><tbody id="keyword-rows"></tbody></table></div>
+            <div id="discovery"></div>
+          </section>
+          <section id="titles-panel" class="card result-panel" hidden><div class="section-title"><div><h2>Titles with a reason</h2><p>Ranked by metadata quality, not predicted clicks.</p></div><button id="regenerate-titles" class="quiet">Regenerate</button></div><div id="title-results" class="title-results"><p class="empty-text">Generate title options from your topic and script.</p></div></section>
+          <section id="tags-panel" class="card result-panel" hidden><div class="section-title"><div><h2>Relevant tags, without the noise</h2><p>Tags support discovery; they are a minor signal.</p></div><button id="copy-tags" class="quiet">Copy all</button></div><div id="tag-results" class="chips"></div><div class="inline-input"><input id="new-tag" maxlength="100" placeholder="Add a relevant tag" aria-label="New tag"><button id="add-tag" class="quiet">Add tag</button></div><p id="tag-count" class="helper">0 / 500 characters, including separators and phrase quotes.</p></section>
+          <section id="metadata-panel" class="card result-panel" hidden><div class="section-title"><div><h2>Your SEO package</h2><p>Edit every field. Your quality score updates as you type.</p></div><button id="copy-package" class="quiet">Copy metadata</button></div>
+            <label>Video title<div class="field-action"><input id="meta-title" maxlength="500" placeholder="A clear, accurate title"><button class="quiet" data-regenerate="titles" type="button">Regenerate</button></div><small id="title-count-label">0 / 100 characters</small></label>
+            <label>Description<div class="field-action"><textarea id="meta-description" rows="9" maxlength="20000" placeholder="A source-grounded summary and a clear next step."></textarea><button class="quiet" data-regenerate="description" type="button">Regenerate</button></div><small id="description-count">0 / 5,000 UTF-8 bytes</small></label>
+            <label>Tags, separated by commas<div class="field-action"><textarea id="meta-tags" rows="2" placeholder="Relevant phrases"></textarea><button class="quiet" data-regenerate="tags" type="button">Regenerate</button></div></label>
+            <div class="component-grid"><div><h3>Hashtags <button class="text-button" data-regenerate="hashtags">Regenerate</button></h3><p id="hashtags">None generated yet.</p></div><div><h3>Audience <button class="text-button" data-regenerate="audience">Regenerate</button></h3><p id="audience-output">Use your brief to define the intended viewer.</p></div><div><h3>Call to action <button class="text-button" data-regenerate="cta">Regenerate</button></h3><p id="cta-output">None generated yet.</p></div><div><h3>Chapters <button class="text-button" data-regenerate="chapters">Regenerate</button></h3><p id="chapter-output">Available for long-form videos with valid timestamps and duration.</p></div></div>
+            <p id="source-note" class="helper">Generated metadata needs your review for factual accuracy.</p>
+          </section>
+          <section id="score-panel" class="card result-panel" hidden><div class="section-title"><div><h2>Make every edit count</h2><p>Every deduction is explained. Edit the metadata above to recalculate.</p></div><button id="optimize" class="primary">Apply safe fixes</button></div><div id="recommendations"></div></section>
+        </div>
+        <aside class="score-column"><section class="card score-card"><p class="eyebrow">METADATA QUALITY</p><div id="score-gauge" class="score-gauge" role="progressbar" aria-label="Metadata quality score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div><strong id="score-value">0</strong><span>out of 100</span></div></div><h2 id="score-class">Start with your content</h2><p id="score-caption">Your score will update as you edit.</p><div id="score-breakdown" class="breakdown"></div><p class="score-disclaimer">Independent metadata assessment. Not an official YouTube score or a ranking guarantee.</p><button id="show-analyzer" class="quiet wide">View recommendations</button></section>
+          <section class="card insight-card"><h3>Accuracy over promises</h3><p>Use the actual script. Keep claims specific. Review draft outputs before publishing.</p><p id="usage-note" class="helper">Local generation has no paid API charges.</p></section></aside>
+      </div>
+      <section id="saved-panel" class="card" hidden><div class="section-title"><h2>Your workspace</h2><button id="close-saved" class="quiet">Close</button></div><div class="inline-input"><input id="project-name" maxlength="100" placeholder="Project name" aria-label="Project name"><button id="save-project" class="primary">Save project</button><button id="new-project" class="quiet">Save as new</button></div><div class="saved-grid"><div><h3>Saved projects</h3><div id="project-list"></div><div id="feedback-form" hidden><h3>Creator feedback</h3><label>Rating<select id="feedback-rating"><option value="5">5 · Useful</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1 · Not useful</option></select></label><label>Feedback<textarea id="feedback-note" maxlength="1000" rows="2"></textarea></label><label class="check"><input id="feedback-consent" type="checkbox"> Allow future personalization from this feedback</label><button id="send-feedback" class="quiet">Save feedback</button><button id="delete-feedback" class="quiet">Delete all feedback</button></div></div><div><h3>Search history <button id="clear-history" class="text-button">Clear history</button></h3><div id="history-list"></div></div></div></section>
+      <footer>Local Shorts SEO Studio · Source-aware generation and explainable scoring.<a href="/">Back to video clips</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,716 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 148964071,
+    "ns": 14,
+    "title": "Category:Dyatlov's team grave"
+   },
+   {
+    "pageid": 11703788,
+    "ns": 6,
+    "title": "File:Dyatlov Pass incident 02.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 403725,
+      "width": 809,
+      "height": 640,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Dyatlov_Pass_incident_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 1920,
+      "thumbheight": 1519,
+      "thumbattribs": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/7/71/Dyatlov_Pass_incident_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 1519
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Dyatlov_Pass_incident_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dyatlov_Pass_incident_02.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11703788",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2013-12-09 20:55:54",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Dyatlov Pass incident 02",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|Taken on missing SDC inception|Russia photographs taken on 1959-02-26|PD-RU-exempt (possible wrong license)|Deletion requests December 2026",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "Artist": {
+        "value": "<div class=\"fn value\">\n<span lang=\"en\">Anonymous</span><span style=\"display:none\">Unknown author</span> / Soviet investigators</div>",
+        "source": "commons-desc-page"
+       },
+       "ImageDescription": {
+        "value": "A view of the tent as the rescuers found it on Feb. 26, 1959. The tent had been cut open from inside, and most of the skiers had fled in socks or barefoot. Photo taken by soviet authorities at the camp of the <a href=\"https://en.wikipedia.org/wiki/Dyatlov_Pass_incident\" class=\"extiw\" title=\"en:Dyatlov Pass incident\">Dyatlov Pass incident</a> and anexed to the legal inquest that investigated the deaths.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "Taken on 26 February 1959",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.sptimes.ru/story/25093\">\"Mysterious Deaths of 9 Skiers Still Unresolved\"</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 44843380,
+    "ns": 6,
+    "title": "File:Ауспия 2015.JPG",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 4157576,
+      "width": 3264,
+      "height": 2448,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG/1920px-%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 1440,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/a/ab/%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG/1920px-%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 1440,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/a/ab/%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%83%D1%81%D0%BF%D0%B8%D1%8F_2015.JPG",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/44843380",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2015-11-07 09:23:52",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Ауспия 2015",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|Auspiya River|Self-published work|Files with coordinates missing SDC location of creation",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "река Ауспия, 2015 год",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2015-10-07 12:21:38",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Futball80&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Futball80 (page does not exist)\">Futball80</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 67937150,
+    "ns": 6,
+    "title": "File:Dyatlov.Volume 1.Page 384.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1022783,
+      "width": 2284,
+      "height": 3797,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dyatlov.Volume_1.Page_384.jpg/1920px-Dyatlov.Volume_1.Page_384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 3192,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/6/60/Dyatlov.Volume_1.Page_384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dyatlov.Volume_1.Page_384.jpg/1920px-Dyatlov.Volume_1.Page_384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 3192,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/6/60/Dyatlov.Volume_1.Page_384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Dyatlov.Volume_1.Page_384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dyatlov.Volume_1.Page_384.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/67937150",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2018-04-02 09:49:36",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Dyatlov.Volume 1.Page 384",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|PD-RU-exempt",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Decision on the termination of the criminal case on the occasion of the \"Dyatlov Pass incident\", page 1",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1959-05-28",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://taina.li/forum/index.php?topic=7124.msg478824#msg478824\">http://taina.li/forum/index.php?topic=7124.msg478824#msg478824</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Лев Никитич Иванов, прокурор-криминалист Свердловской областной прокуратуры",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 67937151,
+    "ns": 6,
+    "title": "File:Dyatlov.Volume 1.Page 386.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1168258,
+      "width": 2290,
+      "height": 3796,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dyatlov.Volume_1.Page_386.jpg/1920px-Dyatlov.Volume_1.Page_386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 3183,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/6/65/Dyatlov.Volume_1.Page_386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dyatlov.Volume_1.Page_386.jpg/1920px-Dyatlov.Volume_1.Page_386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 3183,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/6/65/Dyatlov.Volume_1.Page_386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Dyatlov.Volume_1.Page_386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dyatlov.Volume_1.Page_386.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/67937151",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2018-04-02 09:49:36",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Dyatlov.Volume 1.Page 386",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|PD-RU-exempt",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Decision on the termination of the criminal case on the occasion of the \"Dyatlov Pass incident\", page 3",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1959-05-28",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://taina.li/forum/index.php?topic=7124.msg478824#msg478824\">http://taina.li/forum/index.php?topic=7124.msg478824#msg478824</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Лев Никитич Иванов, прокурор-криминалист Свердловской областной прокуратуры",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 67937152,
+    "ns": 6,
+    "title": "File:Dyatlov.Volume 1.Page 385.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1080386,
+      "width": 2299,
+      "height": 3796,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Dyatlov.Volume_1.Page_385.jpg/1920px-Dyatlov.Volume_1.Page_385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 3170,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Dyatlov.Volume_1.Page_385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Dyatlov.Volume_1.Page_385.jpg/1920px-Dyatlov.Volume_1.Page_385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 3170,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Dyatlov.Volume_1.Page_385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Dyatlov.Volume_1.Page_385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dyatlov.Volume_1.Page_385.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/67937152",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2018-04-02 09:49:36",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Dyatlov.Volume 1.Page 385",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|PD-RU-exempt",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Decision on the termination of the criminal case on the occasion of the \"Dyatlov Pass incident\", page 2",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1959-05-28",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://taina.li/forum/index.php?topic=7124.msg478824#msg478824\">http://taina.li/forum/index.php?topic=7124.msg478824#msg478824</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Лев Никитич Иванов, прокурор-криминалист Свердловской областной прокуратуры",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 67937153,
+    "ns": 6,
+    "title": "File:Dyatlov.Volume 1.Page 387.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1017510,
+      "width": 2325,
+      "height": 3796,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Dyatlov.Volume_1.Page_387.jpg/1920px-Dyatlov.Volume_1.Page_387.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 3135,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Dyatlov.Volume_1.Page_387.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Dyatlov.Volume_1.Page_387.jpg/1920px-Dyatlov.Volume_1.Page_387.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 3135,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Dyatlov.Volume_1.Page_387.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Dyatlov.Volume_1.Page_387.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dyatlov.Volume_1.Page_387.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/67937153",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2018-04-02 09:49:38",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Dyatlov.Volume 1.Page 387",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|PD-RU-exempt",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Decision on the termination of the criminal case on the occasion of the \"Dyatlov Pass incident\", page 4",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1959-05-28",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://taina.li/forum/index.php?topic=7124.msg478824#msg478824\">http://taina.li/forum/index.php?topic=7124.msg478824#msg478824</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Лев Никитич Иванов, прокурор-криминалист Свердловской областной прокуратуры",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 68195428,
+    "ns": 6,
+    "title": "File:Dyatlov.Volume 1.Original cover.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 237878,
+      "width": 431,
+      "height": 651,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Dyatlov.Volume_1.Original_cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 1920,
+      "thumbheight": 2900,
+      "thumbattribs": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Dyatlov.Volume_1.Original_cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 2900
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Dyatlov.Volume_1.Original_cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Dyatlov.Volume_1.Original_cover.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/68195428",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2018-04-09 22:40:32",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Dyatlov.Volume 1.Original cover",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|PD ineligible",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "The original cover of the criminal case on the occasion of the \"Dyatlov Pass incident\"",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "1959",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://img-fotki.yandex.ru/get/6424/164520479.42/0_8ec3d_9def6e6e_XL\">https://img-fotki.yandex.ru/get/6424/164520479.42/0_8ec3d_9def6e6e_XL</a>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Прокуратура Свердловской области, СССР",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "false",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Copyrighted": {
+        "value": "False",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "pd",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 76506891,
+    "ns": 6,
+    "title": "File:Map of djatlov pass incident 2.svg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 141647,
+      "width": 998,
+      "height": 560,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Map_of_djatlov_pass_incident_2.svg/1920px-Map_of_djatlov_pass_incident_2.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 1077,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Map_of_djatlov_pass_incident_2.svg/3840px-Map_of_djatlov_pass_incident_2.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Map_of_djatlov_pass_incident_2.svg/1920px-Map_of_djatlov_pass_incident_2.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 1077,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Map_of_djatlov_pass_incident_2.svg/3840px-Map_of_djatlov_pass_incident_2.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Map_of_djatlov_pass_incident_2.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Map_of_djatlov_pass_incident_2.svg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/76506891",
+      "extmetadata": {
+       "DateTime": {
+        "value": "2022-01-10 22:05:44",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+       },
+       "ObjectName": {
+        "value": "Map of djatlov pass incident 2",
+        "source": "mediawiki-metadata"
+       },
+       "Categories": {
+        "value": "Dyatlov Pass incident|Self-published work|Valid SVG created with Inkscape:Maps",
+        "source": "commons-categories",
+        "hidden": ""
+       },
+       "ImageDescription": {
+        "value": "Draft map of the Dyatlov Pass incident in forest. The hikers came from tent and maybe settled at two different places: in the ravine and at a cedar tree. Near the cedar they made fire. Maybe all six died of hypothermia.",
+        "source": "commons-desc-page"
+       },
+       "DateTimeOriginal": {
+        "value": "2019-02-11",
+        "source": "commons-desc-page"
+       },
+       "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Merikanto&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Merikanto (page does not exist)\">Merikanto</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "AttributionRequired": {
+        "value": "true",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+       },
+       "Copyrighted": {
+        "value": "True",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "Restrictions": {
+        "value": "",
+        "source": "commons-desc-page",
+        "hidden": ""
+       },
+       "License": {
+        "value": "cc-by-sa-4.0",
+        "source": "commons-templates",
+        "hidden": ""
+       }
+      },
+      "mime": "image/svg+xml"
+     }
+    ]
+   }
+  ]
+ }
+}
