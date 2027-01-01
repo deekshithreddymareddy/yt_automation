@@ -1,7 +1,6 @@
 """The market study data file the youtuber playbook reads: present, well formed, and free of bulk text or secrets."""
 import json
 from pathlib import Path
-import re
 import unittest
 
 STUDY = Path(__file__).resolve().parents[1] / 'youtuber' / 'data' / 'market_study.json'

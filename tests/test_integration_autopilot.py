@@ -43,12 +43,10 @@ from claude_ai import AIError  # noqa: E402
 import judge  # noqa: E402
 import longform  # noqa: E402
 from test_autopilot import FakeVoice  # noqa: E402
-import test_autopilot_fear as fear_run_fixtures  # noqa: E402
 from test_autopilot_fear import (CASE_TEXT, FEAR_IDEA, FIXED_LENGTH, STAMP, fake_render_chapter,  # noqa: E402
                                  fake_thumbnailer, no_footage)
 import test_explainer_unchanged as explainer_fixtures  # noqa: E402
 import test_longform_fear as fear_fixtures  # noqa: E402
-import voice as voice_module  # noqa: E402
 
 MODEL = 'claude-opus-5-6'
 SOUNDS = {'sfx': {}, 'music': {}}

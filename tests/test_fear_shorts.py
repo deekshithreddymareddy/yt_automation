@@ -13,7 +13,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import fearcheck  # noqa: E402
 from footage import PALETTES, gradient  # noqa: E402
 from genre import FEAR_MOODS, MOOD_FALLBACK  # noqa: E402
 import scriptwriter  # noqa: E402

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock
 
 from caption_sync import check_caption_sync
 from edit_timeline import make_timeline, map_time, retime_words, retime_sfx, zoom_plan

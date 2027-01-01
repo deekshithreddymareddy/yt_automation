@@ -12,7 +12,6 @@ from unittest.mock import patch
 import autopilot
 from autopilot import AutopilotError, AutopilotService
 from claude_ai import AIError
-import longform
 import test_autopilot_fear as fear_runs
 from test_autopilot_fear import FakeBank, FakeVoice, SOUNDS
 from test_story_fixture import CASE, FakeTeller, NAME, PLAN

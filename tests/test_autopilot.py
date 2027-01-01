@@ -20,7 +20,6 @@ import numpy as np
 import autopilot
 from autopilot import AutopilotError, AutopilotService, best_time, post_text, seo_package
 from claude_ai import AIError
-import footage
 from footage import FootageError, Pexels, best_file, fetch_footage, plan_scenes
 import longform
 from main import create_app

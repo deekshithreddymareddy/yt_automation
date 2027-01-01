@@ -4,7 +4,6 @@ The checker's answers used here are the ones SigLIP really gave (fit.Matcher) fo
 made by this PC's painter, so each test also says that the real picture would be caught. Offline, no graphics card."""
 from pathlib import Path
 from types import SimpleNamespace
-import json
 import sys
 import unittest
 from unittest.mock import patch

@@ -771,7 +771,6 @@ class RunTests(unittest.TestCase):
         import test_autopilot_fear as harness
         from test_autopilot import FakeVoice
         import longform
-        import voice as voice_module
 
         engine = harness.LabelEngine([harness.fear_fixtures.fear_item()], harness.fear_chapter)
         bank = harness.FakeBank(harness.FEAR_IDEA)

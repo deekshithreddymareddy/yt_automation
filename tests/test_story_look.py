@@ -13,7 +13,6 @@ import cv2
 import numpy as np
 
 import longedit
-import presenter
 from youtuber import cards_map, cutplan, edit_run, editstyle, host_plan, moves, parallax, scene_look
 
 STYLE = editstyle.load('unsolved_mystery')

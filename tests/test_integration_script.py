@@ -16,7 +16,7 @@ import claude_ai
 from claude_ai import AIError, strict_schema
 import longform
 from longform import (ScriptLedger, chapter_kicker, chapter_step, chill_count, chill_marks, clean_chapter,
-                      clean_chill_beats, clean_music, clean_pitches, clean_plan, combine_checks, fact_check, fact_notes,
+                      clean_music, clean_pitches, clean_plan, combine_checks, fact_check, fact_notes,
                       fix_repeats, history_check, keep_pitch, locate_chills, music_family, opening_candidates,
                       opening_problems, payoff_concrete, picture_rows, plan_prompt, plan_schema, repeat_notes,
                       rewrite_chapter, route_step, script_repeats, sentence_groups, sentences, takes_step,

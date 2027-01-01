@@ -17,7 +17,7 @@ from autopilot import AutopilotService
 import test_autopilot_fear as harness
 from test_story_fixture import FakeTeller, PLAN
 from test_story_run import Bank
-from youtuber import edit_run, lookover, story
+from youtuber import edit_run, lookover
 
 
 class Painter:

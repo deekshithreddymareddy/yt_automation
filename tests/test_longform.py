@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from contextlib import ExitStack
 import json
-import math
 from pathlib import Path
 import re
 import tempfile
@@ -30,7 +29,6 @@ from local_runtime import executable
 from main import create_app
 from render import probe, run as run_command
 import thumbs
-from voice import SAMPLE_RATE
 
 from test_autopilot import FakeVoice, PACK
 

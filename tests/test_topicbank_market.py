@@ -12,7 +12,7 @@ if str(HERE.parent) not in sys.path:
     sys.path.insert(0, str(HERE.parent))
 
 import topicbank  # noqa: E402
-from test_topicbank_fear import ARTICLES, NICHE, FearBankCase, idea  # noqa: E402
+from test_topicbank_fear import NICHE, FearBankCase, idea  # noqa: E402
 
 SOURCES = (('List of ghosts', 'hauntings and haunted places'), ('Category:Ghosts', 'hauntings and haunted places'),
            ('List of unsolved murders (before 1900)', 'unsolved murders'))

@@ -23,7 +23,7 @@ import train
 
 try:
     import torch
-    from safetensors.torch import load_file, save_file
+    from safetensors.torch import save_file
     from transformers import Qwen2Config, Qwen2ForCausalLM
 except ImportError:
     torch = None

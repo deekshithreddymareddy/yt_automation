@@ -3,7 +3,6 @@ one popular-titles search a day), the background warm-up, and the long-video bri
 competitor titles not to copy). Fakes only: no network, no quota, no Claude, no video is made."""
 from __future__ import annotations
 
-from datetime import timedelta
 import json
 from pathlib import Path
 import sys

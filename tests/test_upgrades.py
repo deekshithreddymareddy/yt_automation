@@ -10,7 +10,6 @@ import unittest
 from unittest.mock import Mock, patch
 
 from audio_mix import audio_mix
-import pipeline
 import render
 from sfx_plan import SFXClient, SFX_SCHEMA, build_plan, parse_suggestions
 from transcribe import batched_records, model_language, required_model_files, transcription_options

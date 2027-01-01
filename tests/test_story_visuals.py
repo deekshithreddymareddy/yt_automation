@@ -3,8 +3,6 @@ where and when every sentence plays, and a legend shows no person or page as if 
 from pathlib import Path
 import sys
 import tempfile
-import threading
-import time
 import unittest
 from unittest.mock import patch
 
@@ -14,7 +12,6 @@ if str(HERE) not in sys.path:
 
 import autopilot  # noqa: E402
 from autopilot import AutopilotService, visuals_of  # noqa: E402
-import longform  # noqa: E402
 from test_story_run import StoryRunCase  # noqa: E402
 
 

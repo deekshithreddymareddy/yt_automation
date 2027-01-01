@@ -3,7 +3,6 @@ story's people, other places' pictures that are not the story's own, a body that
 Wikimedia asks of a caller without a contact, and a stock library's key that never reaches a log. Offline: fakes only."""
 from __future__ import annotations
 
-import os
 from pathlib import Path
 import sys
 import tempfile

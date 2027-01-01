@@ -30,7 +30,6 @@ from market import brain  # noqa: E402
 import test_longform_fear as fear_fixtures  # noqa: E402
 import test_market_brain as market  # noqa: E402
 import test_topicbank_fear as fear_bank  # noqa: E402
-import topicbank  # noqa: E402
 from topicbank import PHOTOS_DAYS, PHOTOS_ENOUGH, PHOTOS_FEW, photos_of, showable  # noqa: E402
 
 NICHE = fear_bank.NICHE
