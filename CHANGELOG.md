@@ -18,6 +18,15 @@ in [youtuber/STATUS.md](youtuber/STATUS.md), and from the dates of the files. Fr
 - `tools/recheck.py` judges finished videos again with today's rules.
 - README: a new opening (what the app is, a diagram, the technology, screenshots). Two patch files that were applied long
   ago were removed.
+- **GitHub tests every push.** Three jobs: the tests that need no models, the tests that need FFmpeg, and a check for
+  unused and unknown names (`.github/workflows/tests.yml`, `scripts/run_tests.py`). It found two tests that passed only
+  on this PC; both are fixed.
+- **Website.** No other site can show the app inside a frame. An upload through a shared link may be 4 GB at most and is
+  refused before it is kept; an upload the disk has no room for is refused too. Every page has its own title and a skip
+  link for the keyboard.
+- **Captions.** Curly quotes, dashes and accents no longer hide a word from the emphasis rule.
+- New: `SECURITY.md`, `docs/MODULES.md` (a map of the code), tests for the desktop launcher, `.env.example` in step
+  with the code.
 
 ## December 2026
 
