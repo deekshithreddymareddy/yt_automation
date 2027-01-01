@@ -461,17 +461,27 @@ class EffortAndRoomTests(RouteTestCase):
         self.assertEqual([(r['model'], r['output_config']['effort']) for r in self.sdk.requests],
                          [(OPUS, 'low'), (OPUS, 'high')])
 
-    def test_steps_that_think_longer_get_room_to_finish(self):
+    def test_the_guard_counts_steps_that_think_longer_with_more(self):
         engine = self.engine()
-        engine.ask_json('s', 'p', SCHEMA, effort='medium', max_tokens=10000, step='plan')      # Opus, high
-        engine.ask_json('s', 'p', SCHEMA, effort='medium', max_tokens=9000, step='chapter')    # as asked
-        engine.ask_json('s', 'p', SCHEMA, effort='low', max_tokens=7000, step='idea')          # low -> medium
-        engine.ask_json('s', 'p', SCHEMA, effort='medium', max_tokens=20000, step='plan')      # already enough
-        self.assertEqual([r['max_tokens'] for r in self.sdk.requests],
-                         [claude_ai.ROUTED_MAX_TOKENS, 9000, claude_ai.ROUTED_MAX_TOKENS, 20000])
-        engine.budget.spent = 1.40  # Back on Opus at the caller's effort: the caller's own max_tokens again.
+        sizes = [engine.route_for(step, effort=effort, max_tokens=size).max_tokens for step, effort, size in (
+            ('plan', 'medium', 10000),      # Opus, high
+            ('chapter', 'medium', 9000),    # as asked
+            ('idea', 'low', 7000),          # low -> medium
+            ('plan', 'medium', 20000))]     # already enough
+        self.assertEqual(sizes, [claude_ai.ROUTED_MAX_TOKENS, 9000, claude_ai.ROUTED_MAX_TOKENS, 20000])
+        engine.budget.spent = 1.40  # Back on Opus at the caller's effort: the caller's own size again.
+        self.assertEqual(engine.route_for('opening', effort='medium', max_tokens=10000).max_tokens, 10000)
+
+    def test_every_request_is_sent_with_all_its_model_can_write(self):
+        # 1 January 2027, the owner's rule: the sizes above decide whether a request may start, never how long its answer may be.
+        engine = self.engine()
+        engine.ask_json('s', 'p', SCHEMA, effort='medium', max_tokens=10000, step='plan')
+        engine.ask_json('s', 'p', SCHEMA, effort='medium', max_tokens=9000, step='chapter')
+        engine.ask_json('s', 'p', SCHEMA, max_tokens=300)   # a request without a step too
+        engine.budget.spent = 1.40
         engine.ask_json('s', 'p', SCHEMA, effort='medium', max_tokens=10000, step='opening')
-        self.assertEqual(self.sdk.requests[-1]['max_tokens'], 10000)
+        self.assertEqual([r['max_tokens'] for r in self.sdk.requests], [claude_ai.MODEL_MAX_OUTPUT[r['model']] for r in self.sdk.requests])
+        self.assertEqual({r['max_tokens'] for r in self.sdk.requests}, {128000})
 
 class StreamSDK:
     """A fake SDK that streams: each request records when it was sent and when its first event came; the first

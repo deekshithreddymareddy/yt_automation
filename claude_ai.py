@@ -58,9 +58,13 @@ GRAMMAR_REFUSALS = ('compiled grammar is too large', 'grammar is too large', 'sc
 LOOSE_FORM_NOTE = ('\n\nAnswer format: think about the content, but do not draft or write out the JSON in your reasoning; write it once, in your answer. Reply with ONE JSON object only (no prose, no code fences) that matches this '
                    'JSON schema exactly. Every property listed is required, no other properties are allowed, and '
                    'enum fields must use one of the listed values:\n')
-# Room for an answer written without the strict format (streamed, so past the non-streaming limit), lowered so the
-# worst case still fits under the run's hard cap.
-LOOSE_MAX_TOKENS = 32000
+# The owner's rule of 1 January 2027, after a story plan was paid for and thrown away ("cut off at max_tokens"): no
+# answer is cut short by a limit of the app. Every request is sent with the most its model can write (Anthropic's
+# Models API, asked that day: 128,000 tokens for both models the app uses). The max_tokens a caller passes, and what
+# the route makes of it, is from then on only the size the money guard counts with: it decides whether a request may
+# start, never how long its answer may be.
+MODEL_MAX_OUTPUT = {'claude-fable-5-2': 128_000, 'claude-opus-5-6': 128_000}
+_asked_output: dict[str, int] = {}
 _loose_forms: set[str] = set()
 _loose_lock = threading.Lock()
 
@@ -185,13 +189,12 @@ PREFIX_CACHE_TOKENS['scene'] = 2400
 DEFAULT_STEP_TOKENS = (4000, 3200)
 # The most a script repair may write, thinking included, by effort: the budget guard keeps its worst case, not its typical one.
 REPAIR_TOKENS = {'medium': 6000, 'low': 4000}
+# Since 1 January 2027 the sizes below are what the money guard counts with, not what is sent (MODEL_MAX_OUTPUT).
 # Callers size max_tokens for their own effort on Opus. A step routed to Fable, or to a higher effort, thinks
-# longer, and a turn cut off at max_tokens is paid for and then thrown away, so it gets at least this much.
-# 16k is the largest that stays comfortably inside a non-streaming request's timeout.
+# longer, so the guard counts it with at least this much.
 ROUTED_MAX_TOKENS = 16000
-# Near the hard cap a request's max_tokens is lowered so that even a turn that thinks to its limit stays under the
-# cap (capped_max_tokens), but never below this many times the step's expected output, nor below MIN_CAPPED_TOKENS:
-# a turn cut off at max_tokens is paid for and thrown away.
+# Near the hard cap the guard counts a request with a smaller size (capped_max_tokens): does even a turn that thinks
+# that far stay under the cap? Never below this many times the step's expected output, nor below MIN_CAPPED_TOKENS.
 CAPPED_OUTPUT_SHARE = 1.25
 # The judge's expected output is measured with its thinking and it runs late in the script, near the cap: at 2x its
 # worst case crossed the hard cap ($2.15). A judge request that does not fit even at this floor is refused (_choose),
@@ -375,9 +378,10 @@ def worst_cost(step: str | None, model: str, max_tokens: int | None, *, fast: bo
 
 def capped_max_tokens(step: str | None, model: str, effort: str | None, max_tokens: int | None, room: float, *,
                       fast: bool = False) -> int | None:
-    """max_tokens lowered so that the request's worst case fits in room (dollars left under the hard cap), but
-    never below CAPPED_OUTPUT_SHARE (CAPPED_SHARES) x the expected output or MIN_CAPPED_TOKENS. The cap is checked against
-    estimates; a Fable turn sent with 16k tokens could otherwise cost several times its estimate and cross it."""
+    """The size the money guard counts a request with near the cap: lowered so that its worst case fits in room (dollars
+    left under the hard cap), but never below CAPPED_OUTPUT_SHARE (CAPPED_SHARES) x the expected output or MIN_CAPPED_TOKENS.
+    Not what is sent: since 1 January 2027 every request goes out with all its model can write (most_output), so an answer
+    that runs far past its estimate can take a run over the cap. No request is started after that."""
     if not max_tokens or worst_cost(step, model, max_tokens, fast=fast) <= room:
         return max_tokens
     input_price, output_price = model_price(model)
@@ -640,7 +644,37 @@ def form_problems(data, schema, path: str = '$', limit: int = 6) -> list[str]:
     return problems[:limit]
 
 
+def allowed_output(exc, body: dict) -> int:
+    """The answer length to send a request once more with, when the API refused it as more than the model may write (a model
+    set in .env whose limit nobody could say, a limit that changed), else 0: the length the refusal names, or
+    ROUTED_MAX_TOKENS when it names none. A named length is remembered for the model, so its next request asks for that at
+    once."""
+    asked = body.get('max_tokens') or 0
+    text = str(getattr(exc, 'message', '') or exc)
+    if type(exc).__name__ != 'BadRequestError' or 'max_tokens' not in text or asked <= ROUTED_MAX_TOKENS:
+        return 0
+    named = [int(number.replace(',', '')) for number in re.findall(r'\d[\d,]{3,}', text)]
+    allowed = max((number for number in named if ROUTED_MAX_TOKENS <= number < asked), default=0)
+    if allowed:
+        with _loose_lock:
+            _asked_output[body.get('model') or ''] = allowed
+    return allowed or ROUTED_MAX_TOKENS
+
+
 def send(sdk, body: dict, on_start=None):
+    """One request (send_once), and once more with a shorter answer length when the API refuses the length asked for: a
+    refused request costs nothing, and a video must not stop on it."""
+    try:
+        return send_once(sdk, body, on_start)
+    except Exception as exc:  # noqa: BLE001 - only the one refusal is handled; everything else is raised as it came
+        allowed = allowed_output(exc, body)
+        if not allowed:
+            raise
+        log.warning('%s may write %s tokens at most, not %s: asked again with that', body.get('model'), allowed, body.get('max_tokens'))
+        return send_once(sdk, dict(body, max_tokens=allowed), on_start)
+
+
+def send_once(sdk, body: dict, on_start=None):
     """One request. The real SDK streams it (a long thinking turn never hits a read timeout, and max_tokens can go
     past the non-streaming limit); a client without .stream (the test fakes) is sent a plain create.
     on_start is called once the answer has started streaming (its first event: the prompt is read and its cache
@@ -661,6 +695,24 @@ def send(sdk, body: dict, on_start=None):
     finally:
         if on_start is not None:
             on_start()
+
+
+def most_output(model: str, sized: int | None = None) -> int:
+    """The max_tokens a request is sent with: all its model can write. A model that is not in MODEL_MAX_OUTPUT (one set
+    in .env) is asked about once, a free request; when nobody can say, the caller's own size is kept, so a request is never
+    refused as larger than its model allows."""
+    with _loose_lock:
+        asked = _asked_output.get(model)  # What the API itself said (the Models API, or a refusal: allowed_output).
+    if asked is None and model in MODEL_MAX_OUTPUT:
+        return MODEL_MAX_OUTPUT[model]
+    if asked is None:
+        try:
+            asked = int(getattr(_sdk_client().models.retrieve(model), 'max_tokens', 0) or 0)
+        except Exception:  # noqa: BLE001 - no network, no such model, a client that cannot ask: the caller's size
+            asked = 0
+        with _loose_lock:
+            _asked_output[model] = asked
+    return asked or max(sized or 0, ROUTED_MAX_TOKENS)
 
 
 def with_form(system, form: dict):
@@ -953,7 +1005,7 @@ class ClaudeEngine:
         def build(loose: bool, extra: str = '') -> dict:
             # No 'thinking' field: Opus 5.6 and Fable 5.x always think adaptively and reject other settings.
             request = {
-                'model': model, 'max_tokens': max_tokens,
+                'model': model, 'max_tokens': most_output(model, max_tokens),  # never the caller's size: see MODEL_MAX_OUTPUT
                 'system': with_form(system, form) if loose else system,
                 'messages': [{'role': 'user', 'content': content if not extra else
                               (content + extra if isinstance(content, str) else content + [{'type': 'text',
@@ -979,8 +1031,6 @@ class ClaudeEngine:
             else:
                 gate.started.wait(CACHE_LEAD_WAIT)  # before taking a slot: the writer may need one
         request = build(loose)
-        if loose:
-            request['max_tokens'] = self._loose_room(model, max_tokens, hold)
         client = _sdk_client()
         started = time.perf_counter()
         attempts = [True, False] if self._fast_for(model) else [False]
@@ -1000,7 +1050,6 @@ class ClaudeEngine:
                         with _loose_lock:
                             _loose_forms.add(key)
                         loose, request = True, build(True)
-                        request['max_tokens'] = self._loose_room(model, max_tokens, hold)
                         body = dict(request, speed='fast') if fast else request
                         response = send(sdk, body, on_start)
                     speed = 'fast' if fast else 'standard'
@@ -1083,16 +1132,6 @@ class ClaudeEngine:
         with self._lock:
             self.calls.append(lost)
         self.budget.book(lost['cost_usd'], hold)
-
-    def _loose_room(self, model: str, max_tokens: int, hold) -> int:
-        """max_tokens for a loose-format request: up to LOOSE_MAX_TOKENS, but its worst case (every token used)
-        stays under the hard cap, counting this request's own reservation as free room. Never below max_tokens."""
-        _, output_price = model_price(model)
-        with self.budget.lock:
-            room = self.budget.hard - self.budget.spent - self.budget.reserved
-        room += getattr(hold, 'amount', 0.0) or 0.0
-        fits = int(max(0.0, room) * 1e6 / output_price) if output_price else LOOSE_MAX_TOKENS
-        return max(max_tokens, min(LOOSE_MAX_TOKENS, fits))
 
     def _loose_answer(self, text: str, form: dict, *, label: str, repair) -> dict:
         """An answer written without the strict format: parsed and checked here. One repair request (booked like

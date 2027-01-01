@@ -148,8 +148,13 @@ class StoryCostTests(unittest.TestCase):
             self.assertTrue(size <= expected <= 1.7 * size, (step, size, expected))
 
 
+# The app no longer cuts an answer short (1 January 2027): the only limit left is the model's own, and an answer that
+# really writes that much is the one thing that can take a video past its cap. This is what one such answer costs.
+ONE_FULL_ANSWER = max(claude_ai.worst_cost('human', model, size) for model, size in claude_ai.MODEL_MAX_OUTPUT.items())
+
+
 class CutOff(CountingSDK):
-    """The first answers of the human pass stop at max_tokens: paid for, and thrown away."""
+    """The first answers of the human pass stop at max_tokens (all the model can write): paid for, and thrown away."""
 
     def __init__(self, cuts: int):
         super().__init__()
@@ -166,7 +171,8 @@ class CutOff(CountingSDK):
 class PaidForNothingTests(unittest.TestCase):
     def test_answers_that_were_cut_off_count_when_the_owner_presses_go_on(self):
         """An answer cut off at its limit is paid for. "Go on" starts a new engine from story.json: it has to know that money, or
-        the cap starts again lower and the video can cost more than $2."""
+        the cap starts again lower and request after request is sent past it. One full answer can cross the cap; nothing is
+        started after it."""
         clean = {key: value for key, value in os.environ.items() if not key.startswith(('ANTHROPIC_', 'LOCAL_SHORTS_', 'CLAUDE_'))}
         for cuts in (1, 2, 4):
             with self.subTest(cuts=cuts), tempfile.TemporaryDirectory() as folder, patch.object(claude_ai, '_env_loaded', True), \
@@ -183,7 +189,7 @@ class PaidForNothingTests(unittest.TestCase):
                     except claude_ai.AIError:
                         pass
                     really += engine.budget.spent - before
-                    self.assertLessEqual(really, engine.budget.hard)
+                    self.assertLessEqual(really, engine.budget.hard + ONE_FULL_ANSWER)
                     if told is not None:
                         break
                 self.assertIsNotNone(told)  # And there is still a story: the scenes as first written, when no room is left.

@@ -56,6 +56,7 @@ class LooseFormTests(unittest.TestCase):
         self.enterContext(patch.object(claude_ai, '_sdk_client', return_value=sdk))
         self.enterContext(patch.object(claude_ai, '_fast_rejected', set()))
         self.enterContext(patch.object(claude_ai, '_loose_forms', set()))
+        self.enterContext(patch.object(claude_ai, '_asked_output', {}))
         return claude_ai.ClaudeEngine(max_parallel=2, kind='long')
 
     def ask(self, engine, schema=SCHEMA):
@@ -85,7 +86,7 @@ class LooseFormTests(unittest.TestCase):
         self.assertNotIn('format', sdk.requests[2]['output_config'])
 
     def test_other_bad_requests_still_fail_at_once(self):
-        sdk = ScriptedSDK(refused('max_tokens: too large'))
+        sdk = ScriptedSDK(refused('messages: text content blocks must be non-empty'))
         engine = self.engine(sdk)
         with self.assertRaises(claude_ai.AIError):
             self.ask(engine)
@@ -197,19 +198,61 @@ class StreamingAndRoomTests(LooseFormTests):
         self.assertIs(claude_ai.send(sdk, {'model': 'm'}), final)
         self.assertEqual(bodies, [{'model': 'm'}])
 
-    def test_a_loose_request_gets_more_room_but_never_past_the_hard_cap(self):
+    def test_no_answer_is_cut_short_by_the_app_not_even_next_to_the_cap(self):
+        # 1 January 2027: a story plan was cut off at 16,000 tokens, paid for and thrown away. The owner's rule since: every
+        # request is sent with all its model can write, with the strict format or without it.
         sdk = ScriptedSDK(refused(), json.dumps(GOOD))
         engine = self.engine(sdk)
         self.ask(engine)
-        self.assertEqual(sdk.requests[1]['max_tokens'], claude_ai.LOOSE_MAX_TOKENS)
-        # Near the cap: only what the room pays for (Fable output $40/M: $0.40 left -> 10,000 tokens), but never
-        # less than the caller asked for.
+        self.assertEqual([(request['model'], request['max_tokens']) for request in sdk.requests],
+                         [('claude-opus-5-6', 128000), ('claude-opus-5-6', 128000)])
         sdk = ScriptedSDK(json.dumps(GOOD))
         engine = self.engine(sdk)
-        claude_ai._loose_forms.add(claude_ai.form_key(claude_ai.strict_schema(SCHEMA)))
-        engine.budget.spent = engine.budget.hard - 0.40
-        self.assertAlmostEqual(engine._loose_room('claude-fable-5-2', 4000, None), 10000, delta=1)
-        self.assertEqual(engine._loose_room('claude-fable-5-2', 12000, None), 12000)
+        engine.budget.spent = engine.budget.hard - 0.40   # The cap decides whether a request starts, not how long it may be.
+        self.ask(engine)
+        self.assertEqual(sdk.requests[0]['max_tokens'], claude_ai.MODEL_MAX_OUTPUT[sdk.requests[0]['model']])
+
+    def test_a_model_that_is_not_in_the_table_is_asked_about_once(self):
+        asked = []
+
+        def retrieve(name):
+            asked.append(name)
+            return SimpleNamespace(id=name, max_tokens=64000)
+
+        sdk = SimpleNamespace(models=SimpleNamespace(retrieve=retrieve))
+        with patch.object(claude_ai, '_sdk_client', return_value=sdk), patch.object(claude_ai, '_asked_output', {}):
+            self.assertEqual(claude_ai.most_output('claude-fable-5-2', 4000), 128000)
+            self.assertEqual(asked, [])   # Known: nobody is asked.
+            self.assertEqual((claude_ai.most_output('claude-opus-9', 4000), claude_ai.most_output('claude-opus-9', 9000)), (64000, 64000))
+            self.assertEqual(asked, ['claude-opus-9'])
+
+    def test_a_length_the_api_refuses_is_asked_again_shorter_and_remembered(self):
+        # Nothing is paid for a refused request, and a video must not stop on it.
+        too_long = refused('max_tokens: 128000 > 64000, which is the maximum allowed number of output tokens for claude-opus-5-6')
+        sdk = ScriptedSDK(too_long, json.dumps(GOOD), json.dumps(GOOD))
+        engine = self.engine(sdk)
+        self.assertEqual(self.ask(engine), GOOD)
+        self.assertEqual(self.ask(engine), GOOD)
+        self.assertEqual([request['max_tokens'] for request in sdk.requests], [128000, 64000, 64000])
+        self.assertEqual(len(engine.calls), 2)   # Two answers were paid for, not three.
+
+    def test_another_refusal_is_not_taken_for_a_length(self):
+        learned = self.enterContext(patch.object(claude_ai, '_asked_output', {}))
+        for error, asked in ((refused('messages: text content blocks must be non-empty'), 128000),
+                             (refused('max_tokens: 9000 > 8192'), 9000),   # Already a small request: nothing shorter to try.
+                             (OSError('max_tokens'), 128000)):
+            with self.subTest(error=error):
+                self.assertEqual(claude_ai.allowed_output(error, {'model': 'm', 'max_tokens': asked}), 0)
+        # A refusal that names no length: the size that always worked, for this request only.
+        self.assertEqual(claude_ai.allowed_output(refused('max_tokens is too large for this model'), {'model': 'm', 'max_tokens': 128000}),
+                         claude_ai.ROUTED_MAX_TOKENS)
+        self.assertEqual(learned, {})
+
+    def test_when_nobody_can_say_the_callers_own_size_is_kept(self):
+        # Larger than the model allows would be refused by the API: better the size that worked before.
+        with patch.object(claude_ai, '_sdk_client', side_effect=OSError('offline')), patch.object(claude_ai, '_asked_output', {}):
+            self.assertEqual(claude_ai.most_output('claude-opus-9', 4000), claude_ai.ROUTED_MAX_TOKENS)
+            self.assertEqual(claude_ai.most_output('claude-opus-9', 20000), 20000)
 
     def test_the_written_format_asks_for_no_json_draft_in_the_reasoning(self):
         self.assertIn('do not draft or write out the JSON', claude_ai.LOOSE_FORM_NOTE)

@@ -1514,8 +1514,11 @@ A true story told on the channel (`youtuber/story.py`) needs nobody between the 
   brings back the stop after the plan.
 - **Told twice.** After the scenes are written one by one, Claude tells the whole story once more in one go, and a second
   request, which only listens, keeps the better telling. Every fact check runs on the one that is kept.
-- **At most $4 of Claude for one long video** (`CLAUDE_RUN_HARD_CAP`; 60 cents for a set of shorts). A 10-minute story is
-  expected to cost $2.30 to $2.90; the real cost is in `run.json`.
+- **$4 of Claude for one long video** (`CLAUDE_RUN_HARD_CAP`; 60 cents for a set of shorts): at that sum no new request
+  is started. A 10-minute story is expected to cost $2.30 to $2.90; the real cost is in `run.json`.
+- **No answer is cut short by the app** (1 January 2027). Every request is sent with all its model can write (128,000
+  tokens on Fable 5.2 and Opus 5.6, `claude_ai.MODEL_MAX_OUTPUT`), after a story plan was cut off at 16,000, paid for and
+  thrown away. The price: an answer that runs far past its estimate is paid in full, so a video can end over the $4.
 - **The story is chosen by what can be shown.** Before Claude is paid, the free real pictures of up to 6 waiting ideas are counted
   (`archive.photo_supply`), and the first with 25 or more is made. The count leaves out what the search would refuse: actors in a
   play or film about the case, the backs of postcards, another ship of the same name. An idea that is only a sentence is
