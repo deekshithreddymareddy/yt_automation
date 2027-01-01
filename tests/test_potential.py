@@ -74,6 +74,73 @@ class RateTests(unittest.TestCase):
         self.assertGreater(unknown('They jumped over the sea and never got wet'), unknown('Lady Be Good: they jumped and never got wet'))
 
 
+class TitleRuleTests(unittest.TestCase):
+    def title(self, text, name='', known=None):
+        return potential._title(text, name, known)
+
+    def test_a_title_that_breaks_no_rule_gets_the_most_a_rule_can_give(self):
+        self.assertEqual(self.title('He radioed for help over an empty desert'),
+                         (potential.BEST_RULED, 'Short, clear, and it leaves something open.'))
+
+    def test_a_title_a_phone_cuts_off_loses_two_points(self):
+        long = 'He radioed for help over an empty desert, and nobody ever answered him'
+        self.assertGreater(len(long), 60)
+        self.assertEqual(self.title(long), (7.0, 'It is cut off on a phone (over 60 characters).'))
+
+    def test_sixty_characters_are_not_cut_off(self):
+        exact = 'He never came back from the desert, and nobody knows why now'
+        self.assertEqual(len(exact), 60)
+        self.assertEqual(self.title(exact)[0], potential.BEST_RULED)
+
+    def test_a_title_too_short_to_make_anybody_curious_loses_a_point(self):
+        self.assertEqual(self.title('He never landed'), (8.0, 'It is too short to make anybody curious.'))
+
+    def test_a_title_that_only_names_its_subject_says_both_things(self):
+        self.assertEqual(self.title('The Flannan Isles lighthouse in 1900'),
+                         (6.0, 'Nothing in it is odd, missing or unanswered, and nobody is in it.'))
+
+    def test_spaces_do_not_count_and_no_title_is_the_lowest(self):
+        self.assertEqual(self.title('  He   radioed for help over an   empty desert  ')[0], potential.BEST_RULED)
+        for nothing in ('', '   ', None):
+            self.assertEqual(self.title(nothing), (1.0, 'There is no title.'))
+
+    def test_the_score_never_goes_under_one(self):
+        worst = self.title('The Flannan Isles lighthouse and its lamp room, its stairs and its store of oil in 1900', 'Lizzie Borden', True)
+        self.assertEqual(worst[0], 1.0)
+        self.assertTrue(worst[1].startswith('It does not say "Lizzie Borden", which people search for, and it is cut off'), worst[1])
+
+
+class OpeningRuleTests(unittest.TestCase):
+    GOOD = "It's twelve minutes past midnight, and a sergeant they call Rip is on a bomber flying back to Libya, all alone in the dark."
+
+    def test_somebody_in_trouble_within_two_sentences_is_a_full_opening(self):
+        self.assertEqual(potential._opening(self.GOOD, None), (10.0, 'Somebody is in trouble within two sentences.'))
+        self.assertEqual(potential._opening([self.GOOD[:60], self.GOOD[60:]], None)[0], 10.0)      # the lines of a script
+
+    def test_greeting_the_viewers_first_costs_four_points(self):
+        greeted = 'Hello and welcome back to the channel. Today we look at a man who vanished from a lighthouse.'
+        self.assertEqual(potential._opening(greeted, None), (6.0, 'It greets the viewers before anything happens.'))
+
+    def test_an_opening_with_nobody_in_it_and_nothing_odd_says_both(self):
+        plain = 'The lighthouse stands on a rock in the Atlantic. It was built in 1899 and it is twenty three metres tall.'
+        self.assertEqual(potential._opening(plain, None),
+                         (6.0, 'Nobody is in the first two sentences, and nothing is odd in the first two sentences.'))
+
+    def test_a_person_who_comes_after_the_first_two_sentences_comes_too_late(self):
+        late = ' '.join(['The lighthouse stands on a rock in the Atlantic and it is very tall.'] * 3) + ' Then a man vanished.'
+        self.assertGreater(len(late.split()[:28]), 27)
+        self.assertEqual(potential._opening(late, None)[0], 6.0)
+
+    def test_a_stuck_first_picture_is_counted_on_top(self):
+        self.assertEqual(potential._opening(self.GOOD, {'longest': 12.0})[0], 9.0)
+        self.assertEqual(potential._opening(self.GOOD, {'longest': 66.3}), (6.0, 'One picture stays for 66 seconds.'))
+        self.assertEqual(potential._opening(self.GOOD, {'longest': None})[0], 10.0)
+
+    def test_no_script_is_the_lowest(self):
+        for nothing in ('', [], None, ['', '  ']):
+            self.assertEqual(potential._opening(nothing, None), (1.0, 'There is no script.'))
+
+
 class PeopleTests(unittest.TestCase):
     """A photo with four faces drawn as grey boxes; the face finder is told where they are."""
 
