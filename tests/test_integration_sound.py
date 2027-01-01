@@ -14,6 +14,7 @@
 Every render here runs on the CPU (libx264 / FFmpeg audio only); nothing calls Claude or the GPU."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -35,6 +36,9 @@ from local_runtime import executable  # noqa: E402
 import sounds  # noqa: E402
 
 RATE = longedit.MIX_RATE
+# A 60-second mix must be made in under a minute on the PC the app is for. GitHub's shared machine runs four test
+# files at once on four slow cores (it once needed 60.5 s): there the mix gets three minutes.
+MIX_SECONDS = 180 if os.environ.get('CI') else 60
 
 
 # ----- helpers ---------------------------------------------------------------------------------------------
@@ -746,7 +750,7 @@ class MixTests(unittest.TestCase):
         self.assertTrue(report['ok'])
         self.assertGreater(report['phone_lufs'], report['lufs'] - 12.0)  # Still heard through a phone.
         self.assertAlmostEqual(report['phone_drop'], report['lufs'] - report['phone_lufs'], places=2)
-        self.assertLess(time.perf_counter() - started, 60)
+        self.assertLess(time.perf_counter() - started, MIX_SECONDS)
 
     def test_an_explainer_mix_keeps_the_true_peak_under_minus_1_dbtp(self):
         report, _, _ = self.mix('explainer.mp4', genre='explainer', beats=False)

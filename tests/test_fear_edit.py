@@ -3,6 +3,7 @@ reveals and the 9 LU bed. Explainer videos are locked by test_explainer_unchange
 the explainer path only show that the fear additions leave it alone. Every render runs on the CPU (libx264)."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -23,6 +24,9 @@ from youtuber import edit_run, editstyle, soundstyle  # noqa: E402
 from render import probe  # noqa: E402
 
 RATE = longedit.MIX_RATE
+# A 60-second mix must be made in under a minute on the PC the app is for. GitHub's shared machine runs four test
+# files at once on four slow cores (it once needed 60.5 s): there the mix gets three minutes.
+MIX_SECONDS = 180 if os.environ.get('CI') else 60
 
 
 def plan_of(*spans, card=0.0):
@@ -453,7 +457,7 @@ class FearMixTests(unittest.TestCase):
             # Without bed_lufs, assemble measures the music itself and lands in the same place.
             measured = longedit.loudness(mix('bed2.mp4', 'silence.wav', work / 'dread.wav', 0.0), RATE)
             self.assertAlmostEqual(measured, bed, delta=0.3)
-        self.assertLess(time.perf_counter() - started, 60)
+        self.assertLess(time.perf_counter() - started, MIX_SECONDS)
 
     def test_the_fear_mix_command_keeps_the_sidechain_and_leaves_true_peak_room(self):
         commands = []
