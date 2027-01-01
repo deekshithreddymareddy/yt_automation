@@ -55,6 +55,12 @@ class RateTests(unittest.TestCase):
             self.assertTrue(1.0 <= rated['score'] <= 10.0)
         self.assertLessEqual(max(parts(self.rate())[part] for part in ('title', 'thumbnail')), potential.BEST_RULED)
 
+    def test_one_picture_for_most_of_the_first_half_minute_costs_the_opening(self):
+        quick, slow, stuck = (parts(self.rate(edit={**EDIT, 'longest': seconds}))['opening'] for seconds in (6.0, 12.1, 66.3))
+        self.assertEqual((quick - slow, quick - stuck), (1.0, 4.0))
+        said = next(row['why'] for row in self.rate(edit={**EDIT, 'longest': 66.3})['parts'] if row['part'] == 'opening')
+        self.assertIn('picture stays for 66 seconds', said)
+
     def test_what_nobody_measured_is_said_and_never_counted_as_good(self):
         rated = self.rate(readers=None, edit=None)
         self.assertEqual(parts(rated)['story'], 5.0)

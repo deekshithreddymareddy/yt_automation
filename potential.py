@@ -17,6 +17,7 @@ WEAK_LINK = 3.0      # The whole is never more than this above its weakest click
 CLICK = ('story', 'title', 'thumbnail')
 BEST_RULED = 9.0     # A title and a thumbnail that break no rule can still be dull: only viewers give the last point.
 OPENING_WORDS = 75   # What a told story says in its first half minute.
+STUCK_OPENING = 15.0  # Seconds one picture may fill in the first half minute before the opening counts as stuck.
 # Words of something odd, missing or not yet known. A title or an opening without any of them only names its subject.
 OPEN = re.compile(r"\b(?:vanish\w*|disappear\w*|never|nobody|no one|nothing|without|missing|lost|gone|empty|alone|last|only|still|but|"
                   r"wrong|who|why|what|how|where|secret\w*|hidden|found|escap\w*|surviv\w*|stop(?:s|ped)?|silent|silence|"
@@ -111,7 +112,7 @@ def _opening(script, first_shots: dict | None) -> tuple[float, str]:
         why.append('nothing is odd in the first two sentences')
     longest = (first_shots or {}).get('longest')
     if isinstance(longest, (int, float)) and longest > 9.5:
-        points -= 1.0
+        points -= 1.0 if longest <= STUCK_OPENING else 4.0   # One picture for most of the first half minute: the viewer is gone.
         why.append(f'one picture stays for {longest:.0f} seconds')
     return _held(points), (', and '.join(why)[:1].upper() + ', and '.join(why)[1:] + '.') if why else 'Somebody is in trouble within two sentences.'
 

@@ -406,6 +406,15 @@ class ReadyOnlyWhenItIs(unittest.TestCase):
         self.assertEqual(AutopilotService._check_edit(app, {}, {}, edit, Path('.'), []), 2)
         edit.check.return_value = {'before_posting': []}
         self.assertEqual(AutopilotService._check_edit(app, {}, {}, edit, Path('.'), []), 0)
+        # The longest picture of the first half minute is kept with the counts: the view potential reads it.
+        video = {}
+        edit.check.return_value = {'before_posting': [], 'rows': [{'status': 'fail'}, {'status': 'warn'}, {'status': 'pass'}],
+                                   'measures': {'value': {'first_30s_longest_s': 66.27}, 'where': {}}}
+        AutopilotService._check_edit(app, {}, video, edit, Path('.'), [])
+        self.assertEqual(video['edit_counts'], {'fail': 1, 'warn': 1, 'longest': 66.3})
+        edit.check.return_value = {'before_posting': [], 'rows': [], 'measures': {}}
+        AutopilotService._check_edit(app, {}, video, edit, Path('.'), [])
+        self.assertEqual(video['edit_counts'], {'fail': 0, 'warn': 0})
         edit.check.side_effect = RuntimeError('no')  # Said in the log only.
         self.assertEqual(AutopilotService._check_edit(app, {}, {}, edit, Path('.'), []), 0)
 
