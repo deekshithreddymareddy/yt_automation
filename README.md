@@ -21,6 +21,16 @@ opens only on the computer it runs on (`127.0.0.1`).
 | **History** | Every finished video, with what it cost, how much of it is real pictures, and what to check before posting. |
 | **Its own checks** | Facts against the source, a safety check for true stories, how natural the script sounds, the edit (pace, pictures, sound), and an estimate of how well the video can do. A video that fails is shown as not ready. |
 
+## What it looks like
+
+| Long videos: type a topic | History: every finished video |
+| --- | --- |
+| ![The Long videos page with the topic box](docs/screenshots/long.png) | ![The History page with finished long videos](docs/screenshots/history.png) |
+
+| Shorts | SEO Studio |
+| --- | --- |
+| ![The Shorts page](docs/screenshots/shorts.png) | ![SEO Studio: keyword research](docs/screenshots/seo.png) |
+
 ## How a long video is made
 
 ```mermaid
