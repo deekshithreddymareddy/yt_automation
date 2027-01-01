@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import test_topicbank_fear as fear
 from autopilot import AutopilotService
+import main
 from main import JOB_FILE
 from scriptwriter import wish_block, write_shorts
 from test_autopilot import ScriptEngine, WebAutopilotTests as WebCase, short_item
@@ -88,9 +89,16 @@ class HistoryTests(WebCase):
 
     def test_a_typed_long_video_becomes_its_idea(self):
         client, asked = self.client(), {}
+        # Whether Claude is on is said here, not left to the machine: the test once passed only on a PC with a key in its environment.
         with patch.object(self.service, 'typed_idea', return_value='0123456789ab') as typed, \
-                patch.object(self.service, 'submit', side_effect=lambda *args, **options: asked.update(options) or {'id': 'x'}):
-            response = client.post('/api/autopilot', json={'niche': 'stories', 'kind': 'long', 'topic': 'The Mary Celeste'})
+                patch.object(self.service, 'submit', side_effect=lambda *args, **options: asked.update(options) or {'id': 'x'}) as submit:
+            with patch.object(main, 'claude_allowed', return_value=False):
+                refused = client.post('/api/autopilot', json={'niche': 'stories', 'kind': 'long', 'topic': 'The Mary Celeste'})
+            self.assertEqual((refused.status_code, refused.json()['detail']), (503, 'Making a video uses Claude, which is off here'))
+            typed.assert_not_called()   # Nothing is looked up and nothing is started without Claude.
+            submit.assert_not_called()
+            with patch.object(main, 'claude_allowed', return_value=True):
+                response = client.post('/api/autopilot', json={'niche': 'stories', 'kind': 'long', 'topic': 'The Mary Celeste'})
         self.assertEqual(response.status_code, 202, response.text)
         typed.assert_called_once_with('stories', 'The Mary Celeste', 'fear')  # The topic's own words set the style.
         self.assertEqual((asked['topic_id'], asked['wish'], asked['genre']), ('0123456789ab', 'The Mary Celeste', 'fear'))
