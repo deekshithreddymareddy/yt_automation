@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import test_topicbank_fear as fear
+from autopilot import AutopilotService
 from main import JOB_FILE
 from scriptwriter import wish_block, write_shorts
 from test_autopilot import ScriptEngine, WebAutopilotTests as WebCase, short_item
@@ -83,6 +84,7 @@ class HistoryTests(WebCase):
         self.assertEqual((row['id'], row['kind'], row['status'], row['ready'], row['posted']), (run['id'], 'shorts', 'ready', 1, False))
         self.assertEqual(row['title'], run['shorts'][0]['seo']['title'])
         self.assertNotIn('shorts', row)  # Light rows: the whole run is asked for when it is opened.
+        self.assertEqual(row['edit_faults'], 0)
 
     def test_a_typed_long_video_becomes_its_idea(self):
         client, asked = self.client(), {}
@@ -113,6 +115,18 @@ class HistoryTests(WebCase):
     def test_a_shared_link_sees_no_history(self):
         response = self.client(public_origin='https://test-8000.inc1.devtunnels.ms').get('/api/history')
         self.assertEqual(response.status_code, 403, response.text)
+
+
+class NotReadyTests(unittest.TestCase):
+    def test_a_video_that_failed_the_edit_check_is_not_listed_as_ready(self):
+        run = {'id': 'a' * 32, 'kind': 'long', 'status': 'ready', 'niche': 'stories',
+               'shorts': [{'status': 'ready', 'title': 'One house for a minute', 'edit_counts': {'fail': 2, 'warn': 3}}]}
+        self.assertEqual(AutopilotService._history_row(run)['edit_faults'], 2)
+        for counts in (None, {}, {'fail': 0}, {'fail': None}, 'two'):
+            run['shorts'][0]['edit_counts'] = counts
+            self.assertEqual(AutopilotService._history_row(run)['edit_faults'], 0, counts)
+        self.assertIn("run.edit_faults ? ['warn', 'Needs a fix']", PAGE)
+        self.assertIn('Not ready yet: the check of the edit found', PAGE)
 
 
 class PageTests(unittest.TestCase):

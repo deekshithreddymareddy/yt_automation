@@ -1038,7 +1038,7 @@
       player.src = video.video_url; if (video.thumb_url) player.poster = video.thumb_url; player.setAttribute('aria-label', 'Long video player');
       const banner = element('p', 'ready-banner');
       const kept = retentionBox(run, video);  // Shown once the video is posted.
-      const showPosted = () => { const low = (video.visuals || {}).real_enough === false; banner.textContent = video.posted ? 'Posted. Nice work!' : low ? 'Not ready yet: too few real pictures' : 'Ready to upload · best time: about 2-4 PM, before the evening peak'; banner.className = `ready-banner${video.posted ? ' posted' : low ? ' low' : ''}`; kept.hidden = !video.posted; };
+      const showPosted = () => { const low = (video.visuals || {}).real_enough === false, faults = editFaults(video); banner.textContent = video.posted ? 'Posted. Nice work!' : low ? 'Not ready yet: too few real pictures' : faults ? `Not ready yet: the check of the edit found ${faults} thing${faults === 1 ? '' : 's'} to put right (see "Before you post")` : 'Ready to upload · best time: about 2-4 PM, before the evening peak'; banner.className = `ready-banner${video.posted ? ' posted' : low || faults ? ' low' : ''}`; kept.hidden = !video.posted; };
       showPosted();
       const more = element('details', 'card-more'); more.append(element('summary', '', 'More details'));
       const grid = element('div', 'long-grid'); const main = element('div'); const side = element('div');
@@ -1358,7 +1358,8 @@
       const over = ['ready', 'error'].includes(run.status);  // Finished: the steps and the bar have nothing more to say.
       entry.stepList.hidden = entry.progress.hidden = over; entry.message.hidden = run.status === 'ready';
       const lowReal = (run.shorts || []).some(short => short && short.visuals && short.visuals.real_enough === false), posted = (run.shorts || []).some(short => short && short.posted);
-      const [tone, state] = runBadge({...run, low_real:lowReal, posted});
+      const faults = (run.shorts || []).reduce((sum, short) => sum + editFaults(short), 0);
+      const [tone, state] = runBadge({...run, low_real:lowReal, edit_faults:faults, posted});
       entry.badge.textContent = state; entry.badge.className = `badge ${tone}`;
       entry.progress.max = run.total_steps || 1; entry.progress.value = run.completed_steps || 0;
       const active = autoSteps.indexOf(run.status === 'waiting' ? 'script' : run.status);
@@ -1542,10 +1543,12 @@
     // ----- History: every video and set of clips as a row, opened one at a time -----
     function day(value) { const date = new Date(value || ''); return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}); }
     function isWorking(run) { return !['ready', 'error'].includes(run.status); }
+    // Rules of the edit check a finished video failed (autopilot.edit_faults): it is not ready until they are put right.
+    function editFaults(video) { const fail = Number(((video || {}).edit_counts || {}).fail); return Number.isFinite(fail) && fail > 0 ? fail : 0; }
     function runBadge(run) {
       if (isWorking(run)) return ['', autoLabels[run.status] || 'Working'];
       if (run.status === 'error') return run.can_go_on ? ['warn', 'Can go on'] : ['error', 'Stopped'];
-      return run.posted ? ['', 'Posted'] : run.low_real ? ['warn', 'Needs more real photos'] : ['done', 'Ready'];
+      return run.posted ? ['', 'Posted'] : run.low_real ? ['warn', 'Needs more real photos'] : run.edit_faults ? ['warn', 'Needs a fix'] : ['done', 'Ready'];
     }
     function videoRow({href, picture, clip, tall, title, meta, badge}) {
       const row = element('a', 'video-row'); row.href = href;
@@ -1574,7 +1577,7 @@
         groups.get(root.id).push(run);
       }
       return [...groups.values()].map(group => {
-        const best = group.find(run => run.posted) || group.find(run => run.status === 'ready' && !run.low_real) || group.find(run => run.status === 'ready') || group[0];
+        const best = group.find(run => run.posted) || group.find(run => run.status === 'ready' && !run.low_real && !run.edit_faults) || group.find(run => run.status === 'ready' && !run.low_real) || group.find(run => run.status === 'ready') || group[0];
         return [best, group.filter(run => run !== best)];
       });
     }

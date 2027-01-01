@@ -1121,6 +1121,12 @@ def pictures_text(video: dict) -> str:
     return '\n'.join(lines) + '\n'
 
 
+def edit_faults(video: dict) -> int:
+    """How many rules of the edit check a finished video failed: it is not ready to post until they are put right."""
+    counts = (video or {}).get('edit_counts')
+    return max(0, int(counts.get('fail') or 0)) if isinstance(counts, dict) else 0
+
+
 def few_real(video: dict, words: str, **more) -> str:
     """One of the FEW_REAL texts for a video under the 70% rule, with its measured share filled in."""
     visuals = video.get('visuals') or {}
@@ -1942,7 +1948,7 @@ class AutopilotService:
                 'created_at': run.get('created_at'), 'duration': first.get('duration') if run.get('kind') == 'long' else None,
                 'picture': first.get('thumb_url') or first.get('cover_url'), 'ready': len(ready), 'count': len(shorts) or run.get('count', 1),
                 'posted': bool(ready) and all(short.get('posted') for short in ready), 'again_of': run.get('again_of'),
-                'low_real': real.get('real_enough') is False, 'can_go_on': run.get('can_go_on') is True,
+                'low_real': real.get('real_enough') is False, 'edit_faults': edit_faults(first), 'can_go_on': run.get('can_go_on') is True,
                 'message': str(run.get('error') or run.get('message') or '')[:300]}
 
     def mark_posted(self, run_id: str, number: int, posted: bool = True, video_id: str | None = None) -> dict:
