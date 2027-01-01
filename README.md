@@ -1,5 +1,7 @@
 # Local Shorts
 
+[![tests](https://github.com/deekshithreddymareddy/yt_automation/actions/workflows/tests.yml/badge.svg)](https://github.com/deekshithreddymareddy/yt_automation/actions/workflows/tests.yml)
+
 An AI video studio that runs on one Windows PC. Type a topic and it researches the story, writes the script, records the
 voice, finds real photographs and film, edits the video, makes the thumbnails and the upload text, and then checks its own
 work and says whether the video is ready to post.
