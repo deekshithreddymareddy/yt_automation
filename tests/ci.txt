@@ -32,6 +32,7 @@ test_fear_look.py
 test_fear_thumbs.py
 test_fearcheck.py
 test_final_fixes.py
+test_fit.py
 test_genre.py
 test_hdphotos.py
 test_highlights.py
