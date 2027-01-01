@@ -4,6 +4,7 @@ plan that breaks in the places its own guards cannot see: a planned chapter that
 mixed, a playbook that raises, a check that fails after the video is finished. No Claude request, no network, no GPU."""
 from __future__ import annotations
 
+from collections import Counter
 import logging
 from pathlib import Path
 import sys
@@ -186,9 +187,13 @@ class BrokenEditTests(unittest.TestCase):
         self.assertEqual(self.edit.checked, [('ready', True)])
 
     def test_nothing_was_asked_of_claude_twice(self):
-        labels = [row['options'].get('label') for row in self.engine.asked]
-        self.assertEqual(labels.count('Long video plan'), 1)
-        self.assertLessEqual(max(labels.count(label) for label in labels), 3)  # A chapter: one retry, one repeat fix.
+        asked = Counter(row['options'].get('label') for row in self.engine.asked)
+        self.assertEqual(asked['Long video plan'], 1)
+        # Chapter 1 is written as two candidates side by side (longform.opening_candidates), each with one retry: 2 to 4
+        # requests, by which candidate is finished first. One limit of 3 for every label failed on a slower machine.
+        opening = asked.pop('Long video chapter 1')
+        self.assertIn(opening, (2, 3, 4), asked)
+        self.assertLessEqual(max(asked.values()), 3, asked)  # Any other chapter: one retry, one repeat fix.
 
 
 class WithoutAnEditTests(unittest.TestCase):
