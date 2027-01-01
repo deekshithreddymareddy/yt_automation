@@ -110,6 +110,11 @@ hundred files, about 2,900 tests) on a clean Windows machine: `.github/workflows
 and nothing else (`tests/ci-ffmpeg.txt`: captions, cuts, sound and the renders of Shorts). The same run checks every Python file for names
 that are used but never made, or made but never used (`ruff check .`, set up in `ruff.toml`).
 
+How much of the code those tests run is measured there too (`.github/workflows/coverage.yml`, `.coveragerc`). On
+1 January 2027 it was 87% of the 52,852 statements of the app. What they do not reach is mainly the code around the model
+files, the graphics card and the network (painting, Whisper, downloads); the tests that need the models cover part of
+that on the PC. The table by file is on the summary page of each Coverage run.
+
 ## How this guide is ordered
 
 The project grew in stages, and the guide kept the order it was built in: first cutting Shorts out of a long video (stages 1
