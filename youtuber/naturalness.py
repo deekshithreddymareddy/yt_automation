@@ -1319,7 +1319,6 @@ def _evaluate(S, F, kind, ctx, collect=True):
             break
     # repeats inside the text, and against earlier scripts (owner rule: scripts never repeat)
     seen8, rep_self, seen_full = {}, 0, {}
-    sp = ctx['signposts']
     for k, s in enumerate(S):
         words = F[k]['shingle']
         hit = False

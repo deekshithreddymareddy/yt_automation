@@ -16,7 +16,7 @@ from pathlib import Path
 import re
 
 from . import cards
-from .cards import MONTHS, tokens
+from .cards import MONTHS
 from .editstyle import get
 from .screen_text import place_name
 

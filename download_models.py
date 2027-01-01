@@ -9,8 +9,6 @@ from pathlib import Path
 import sys
 import urllib.request
 
-from local_runtime import ROOT
-
 
 def file_sha256(path: Path) -> str:
     digest = hashlib.sha256()

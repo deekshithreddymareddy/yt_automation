@@ -18,7 +18,7 @@ video long1.mp4, thumb1.jpg to thumb3.jpg, captions1.srt and post1.txt), so the 
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import CancelledError, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
 from functools import partial
@@ -69,12 +69,12 @@ from local_runtime import ROOT
 from render import probe
 from longedit import (CARD_SECONDS, SHOT_SECONDS, STUDIO_RED, VOICE_LUFS, assemble_checked, chapter_ass, chapter_scenes,
                       before_end, chapter_speech, chill_design, chill_moments, chill_pause, check_video, clock, cue_sections,
-                      effects_track, fear_grade, fear_scenes, fit_to_pauses, loudness, music_score, overlay_times,
+                      effects_track, fear_scenes, fit_to_pauses, loudness, music_score, overlay_times,
                       phone_check, picture_holds, picture_size, plan_chapter, render_chapter, sound_design, sound_design_fear, srt,
                       subtitle_cues, thumbnail)
 from longedit import place_stills, quiet_cuts, real_of, real_shortest, still_clip, studio_grade
 from longform import (BODY_CHAPTERS, CHAPTER_END_PAUSE, FEAR_SILENCE, MINUTES, OPENING_LONGEST, OPENING_SHOT_SECONDS,
-                      SEGMENT_PAUSE, SENTENCE_PAUSE, VOICE_SPEED, WORDS_PER_MINUTE, ScriptLedger, chapter_text,
+                      SEGMENT_PAUSE, SENTENCE_PAUSE, WORDS_PER_MINUTE, ScriptLedger, chapter_text,
                       FACT_PART_NAMES, case_name, drop_stock_links, fear_pause, voice_speed,
                       FACTS_UNCHECKED_NOTE, chapter_words, chill_marks, combine_checks, fact_check, fact_notes,
                       fix_repeats, history_check, may_retry, over_cap,

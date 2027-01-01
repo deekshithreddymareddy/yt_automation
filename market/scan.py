@@ -172,7 +172,6 @@ def gap_scores(videos: list[dict], subs: dict[str, int | None], now: datetime) -
         return _int(value)
 
     change = _utc(datetime.fromisoformat(VIEW_CHANGE))
-    longs_all = [row for row in rows if row['duration'] >= LONG_S]
     shorts_all = [row for row in rows if 0 < row['duration'] <= SHORT_S]
     fresh_longs = [row for row in top if row['duration'] >= LONG_S and row['published']
                    and row['published'] >= change]

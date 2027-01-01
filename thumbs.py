@@ -56,7 +56,7 @@ import genre as genres
 import kinds
 from local_runtime import ROOT, executable
 from longedit import clock
-from longform import CLICKBAIT, THUMB_HYPE, clean_thumbnail_ideas, thumb_hype, thumb_words
+from longform import THUMB_HYPE, clean_thumbnail_ideas, thumb_hype, thumb_words
 import presenter
 from seo.nlp import STOP
 
