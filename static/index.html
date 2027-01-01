@@ -194,6 +194,9 @@
     .sidebar { position:fixed; inset:0 auto 0 0; width:228px; background:#fff; border-right:1px solid var(--line); padding:24px 14px 18px; display:flex; flex-direction:column; overflow-y:auto; }
     .sidebar .brand { color:var(--ink); text-decoration:none; padding:0 10px; margin-bottom:22px; }
     .nav-caption { margin:16px 12px 6px; font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:#7a859c; }
+    .skip-link { position:absolute; left:-9999px; top:12px; z-index:100; background:#fff; color:var(--accent); border:2px solid var(--accent); padding:9px 14px; border-radius:10px; font-weight:650; }
+    .skip-link:focus { left:12px; }
+    main:focus { outline:none; }
     .nav-item { display:flex; align-items:center; gap:12px; padding:10px 12px; margin:2px 0; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:600; font-size:15px; }
     .nav-item svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
     .nav-item:hover { background:#f5f7fc; color:var(--ink); }
@@ -292,6 +295,7 @@
   </style>
 </head>
 <body class="page-long">
+  <a class="skip-link" href="#main" id="skip-link">Skip to the page</a>
   <aside class="sidebar">
     <a class="brand" href="#long"><span class="brand-icon" aria-hidden="true"></span>Local Shorts</a>
     <nav aria-label="Main">
@@ -305,7 +309,7 @@
     </nav>
     <div class="sidebar-bottom"><span id="ai-badge" class="ai-badge" hidden></span><p id="footer">Your videos stay on this PC. Keep the app open while one is being made.</p></div>
   </aside>
-  <main>
+  <main id="main" tabindex="-1">
     <header class="page-head"><h1 id="page-title">Long videos</h1><p class="intro" id="page-intro"></p></header>
 
     <div id="make-page">
@@ -728,7 +732,9 @@
       try { chime(); } catch (_) {}
       if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(title, {body}); } catch (_) {} }
     }
-    window.addEventListener('focus', () => { readyCount = 0; document.title = 'Local Shorts'; });
+    window.addEventListener('focus', () => { readyCount = 0; document.title = pageTitle(); });
+    // The page's address is its hash (#long, #history/...), so the link past the menu moves the focus itself and leaves the address alone.
+    document.getElementById('skip-link').addEventListener('click', event => { event.preventDefault(); document.getElementById('main').focus(); });
     const alertsButton = document.getElementById('alerts');
     function showAlertState() {
       if (!('Notification' in window)) { alertsButton.hidden = true; return; }
@@ -1306,6 +1312,7 @@
       if (host.status === 'ready') {
         entry.host.append(element('strong', '', 'Your video with the talking host'));
         const player = element('video'); player.controls = true; player.preload = 'metadata'; player.playsInline = true; player.src = host.video_url;
+        player.setAttribute('aria-label', 'The video with the talking host');
         const link = element('a', 'download', 'Download this one'); link.href = host.download_url; link.download = 'long1_host.mp4';
         entry.host.append(player, link, element('p', 'meta', 'YouTube asks about altered or synthetic content: answer Yes, the host and his voice are computer-made.'));
         if (wasBusy) notifyReady('The host is in your video', run.niche);
@@ -1506,6 +1513,8 @@
       }
       document.getElementById('history-item').replaceChildren();
     }
+    // The tab's title names the page: five tabs called "Local Shorts" cannot be told apart, by eye or by a screen reader.
+    function pageTitle() { return `${pages[page][0]} · Local Shorts`; }
     function showPage() {
       const shared = document.body.classList.contains('shared');
       const [name, rest = ''] = location.hash.slice(1).split('/');
@@ -1514,6 +1523,7 @@
       leaveDetail();
       document.body.className = `page-${page}${page === 'shorts' ? ` at-${tab}` : ''}${shared ? ' shared' : ''}`;
       document.getElementById('page-title').textContent = pages[page][0];
+      if (!readyCount) document.title = pageTitle();
       document.getElementById('page-intro').textContent = pages[page][1];
       const making = page === 'long' || page === 'shorts';
       document.getElementById('make-page').hidden = !making;
@@ -1554,7 +1564,7 @@
       const row = element('a', 'video-row'); row.href = href;
       const pic = element('div', `video-pic${tall ? ' tall' : ''}`);
       if (picture) { const image = element('img'); image.src = picture; image.alt = ''; image.loading = 'lazy'; image.addEventListener('error', () => image.remove()); pic.append(image); }
-      else if (clip) { const still = element('video'); still.muted = true; still.preload = 'metadata'; still.tabIndex = -1; still.src = `${clip}#t=1`; pic.append(still); }
+      else if (clip) { const still = element('video'); still.muted = true; still.preload = 'metadata'; still.tabIndex = -1; still.setAttribute('aria-hidden', 'true'); still.src = `${clip}#t=1`; pic.append(still); }
       const text = element('div', 'video-text'); text.append(element('strong', '', title), element('p', 'meta', meta.filter(Boolean).join(' · ')));
       row.append(pic, text, element('span', `badge ${badge[0]}`, badge[1]));
       return row;

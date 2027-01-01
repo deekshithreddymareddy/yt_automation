@@ -145,6 +145,20 @@ class PageTests(unittest.TestCase):
         self.assertIn('(data.runs || []).filter(isWorking)', PAGE)  # Finished videos stay off the making pages.
         self.assertNotIn('innerHTML', PAGE)
 
+    def test_the_page_can_be_used_without_a_mouse_or_eyes(self):
+        # A link past the menu that moves the focus and leaves the address (the hash is the page) alone.
+        self.assertIn('<a class="skip-link" href="#main" id="skip-link">Skip to the page</a>', PAGE)
+        self.assertIn('<main id="main" tabindex="-1">', PAGE)
+        self.assertIn("event.preventDefault(); document.getElementById('main').focus();", PAGE)
+        # Every page names itself in the tab, and a "ready" count is not wiped by a change of page.
+        self.assertIn('function pageTitle() { return `${pages[page][0]} · Local Shorts`; }', PAGE)
+        self.assertIn('if (!readyCount) document.title = pageTitle();', PAGE)
+        # Every player says what it plays; a still beside its own title is hidden from a screen reader.
+        players = [line for line in PAGE.splitlines() if "element('video')" in line]
+        self.assertEqual(len(players), 5)
+        self.assertEqual(PAGE.count("player.setAttribute('aria-label'"), 4)   # Clips, Shorts, the long video, the one with the host.
+        self.assertIn("still.setAttribute('aria-hidden', 'true')", PAGE)
+
     def test_the_topic_travels_with_both_kinds(self):
         self.assertIn('wish ? {topic:wish} : {}', PAGE)
         self.assertEqual(PAGE.count('...about}'), 2)
