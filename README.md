@@ -103,6 +103,9 @@ explains the pages.
 The tests use stand-ins for Claude, the network and the graphics card, so they cost nothing and run offline. Each file's
 output is kept in `outputs/testlogs`.
 
+On every push GitHub runs the 106 test files that need no models, no graphics card and no FFmpeg (`tests/ci.txt`, about
+2,900 tests) on a clean Windows machine: `.github/workflows/tests.yml`.
+
 ## How this guide is ordered
 
 The project grew in stages, and the guide kept the order it was built in: first cutting Shorts out of a long video (stages 1

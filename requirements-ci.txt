@@ -1,0 +1,13 @@
+# What the tests of tests/ci.txt need: the web app and the picture maths, without torch, Whisper or the voices.
+# The full set for a PC with a graphics card is requirements-setup.txt (installed by setup.ps1).
+numpy>=1.26,<3
+opencv-python-headless>=4.10,<5
+Pillow>=11,<14
+scipy>=1.11,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.34,<1
+httpx>=0.27,<1
+emoji>=2,<3
+anthropic>=1.17,<2
+yt-dlp>=2026.11.23
