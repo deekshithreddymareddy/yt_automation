@@ -1,0 +1,9 @@
+# What `ruff check .` looks for here: mistakes, not style.
+#   E9  a file that Python cannot read
+#   F   a name that is used but never made, made but never used, or made twice
+# GitHub runs it on every push (.github/workflows/tests.yml).
+target-version = "py311"
+extend-exclude = [".tools", "outputs", "models"]
+
+[lint]
+select = ["E9", "F"]

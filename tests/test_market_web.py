@@ -181,7 +181,7 @@ class MarketWebTests(unittest.TestCase):
 
     def test_the_lifespan_starts_and_stops_the_ticker(self):
         with patch.object(main, 'MARKET_FIRST_TICK', 30):
-            client = self.client()
+            self.client()                                           # entering it starts the app
             ticker = self.app.state.market_ticker
             self.assertIsNotNone(ticker)
             self.assertTrue(ticker.thread.is_alive())

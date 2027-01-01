@@ -13,6 +13,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  names:
+    name: No unused or unknown names
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the checker
+        run: python -m pip install ruff==0.17.8
+      - name: Check the code
+        run: ruff check .
+
   tests:
     name: Tests that need no models
     runs-on: windows-latest
