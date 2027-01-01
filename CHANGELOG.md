@@ -30,6 +30,9 @@ in [youtuber/STATUS.md](youtuber/STATUS.md), and from the dates of the files. Fr
 - **A kind of story is not a story.** "horror crime" was typed as a topic, found the Wikipedia article "Horror fiction"
   and was told as a true story. An article about a genre, a type or a list is now refused before anything is spent, and
   the page says to name the person, place or case.
+- **The right article for a topic.** The Wikipedia article whose whole title is in the topic is taken before one that only
+  shares a word with it ("The Green Man of Pennsylvania" had found Shields Green, another man). An idea the app picks by
+  itself accepts nothing less. A refused topic that already waited in the list is refused with its real reason.
 - **The page says when the Style does not fit the topic.** Style is remembered from visit to visit, and an old "Explainer"
   turned a true story into an explainer without a word.
 - **A story run looks for a source before it gives up.** With no topic typed, the app picked an idea that had no Wikipedia

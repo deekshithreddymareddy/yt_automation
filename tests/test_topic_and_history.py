@@ -11,6 +11,7 @@ import main
 from main import JOB_FILE
 from scriptwriter import wish_block, write_shorts
 from test_autopilot import ScriptEngine, WebAutopilotTests as WebCase, short_item
+import topicbank
 from topicbank import TopicError
 
 PAGE = (Path(__file__).resolve().parent.parent / 'static' / 'index.html').read_text(encoding='utf-8')
@@ -52,6 +53,31 @@ class TypedTopicTests(fear.FearBankCase):
         with self.assertRaisesRegex(TopicError, '"Horror fiction" is a kind of story, not one story. Name the person, place or case'):
             self.typed('horror crime', horror_crime='Horror fiction')
         self.assertEqual(self.saved()['ideas'], [])
+
+    def test_a_kind_of_story_that_passed_before_the_rule_is_refused_too(self):
+        # The list still held it as checked, so the same words went through once more.
+        self.wiki.articles['Horror fiction'] = {'about': 'Japanese legend', 'class': 'B', 'length': 60_000, 'cats': [], 'views': fear.months(15_000)}
+        self.typed('horror crime', horror_crime='Horror fiction')
+        path = next(path for path in self.bank.folder.glob('*.json') if not path.name.startswith('_'))
+        path.write_text(path.read_text(encoding='utf-8').replace('Japanese legend', 'Literary genre'), encoding='utf-8')
+        cache = self.bank.folder / topicbank.FEAR_CACHE
+        cache.write_text(cache.read_text(encoding='utf-8').replace('Japanese legend', 'Literary genre'), encoding='utf-8')
+        with self.assertRaisesRegex(TopicError, '"Horror fiction" is a kind of story, not one story'):
+            self.typed('horror crime', horror_crime='Crime')   # Whatever the search finds this time.
+        self.assertEqual(self.saved()['ideas'], [])
+
+    def test_the_article_that_bears_the_name_is_taken_before_one_that_shares_a_word(self):
+        answers = {'The Green Man of Pennsylvania': ['Shields Green', 'Green Man'], 'The vanishing hitchhiker': ['Vanishing Point (1971 film)'],
+                   'Winchester Mystery House: ghost maze?': ['Ghost maze (film)', 'House', 'List of ghosts', 'Winchester Mystery House']}
+
+        def query(params, lookup, pages=1):
+            return [{'search': [{'title': title} for title in answers.get(params['srsearch'], [])]}], False
+
+        with patch.object(self.bank, '_query', query):
+            self.assertEqual(self.bank.find_article('The Green Man of Pennsylvania'), 'Green Man')
+            self.assertEqual(self.bank.find_article('Winchester Mystery House: ghost maze?'), 'Winchester Mystery House')
+            self.assertEqual(self.bank.find_article('The vanishing hitchhiker'), 'Vanishing Point (1971 film)')   # Typed: shown to the creator.
+            self.assertEqual(self.bank._find_article('The vanishing hitchhiker', named=True), '')   # Picked by the app: not taken.
 
     def test_an_explainer_needs_no_article(self):
         idea = self.bank.typed('personal finance', '5 money habits that keep people poor', 'explainer', self.wiki)['idea']

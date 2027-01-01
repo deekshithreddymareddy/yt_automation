@@ -407,6 +407,8 @@ def saved_idea(raw) -> dict | None:
                 run_id=run_id if status in ('reserved', 'made') else None, made_title=clean(raw.get('made_title'), 120),
                 made_at=clean(raw.get('made_at'), 40) or None, added_at=clean(raw.get('added_at'), 40),
                 source=source, close_to=clean(raw.get('close_to'), 120))
+    if idea.get('checked') and NOT_ONE_STORY.search(idea['about']):
+        idea['checked'] = False  # It passed the gate before the gate knew this rule: it is asked again, and refused.
     photos = clean_photos(raw.get('photos'))
     if photos:  # Only an idea that was counted has the field: every other file stays byte for byte as it was.
         idea['photos'] = photos
@@ -1849,8 +1851,17 @@ class TopicBank:
                 return None
             if idea.get('checked') or (idea.get('genre') != 'fear' and not story):
                 return {**card(idea), 'checked': True} if story and idea.get('genre') == 'fear' else card(idea)
-            pending = [deepcopy(idea) if idea.get('genre') == 'fear' else {**deepcopy(idea), **clean_idea(idea, idea.get('source'), 'fear')}]
+            spare = idea.get('genre') != 'fear'
+            pending = [{**deepcopy(idea), **clean_idea(idea, idea.get('source'), 'fear')} if spare else deepcopy(idea)]
         notes, used = [], {'wikipedia': 0}
+        named = pending[0]['wikipedia'] or pending[0]['wiki_title']
+        if spare and not named:
+            try:
+                named = pending[0]['wikipedia'] = self._find_article(pending[0]['topic'], fetch, named=True)
+            except (WikiStop, ValueError, TypeError, AttributeError):
+                return {**card(pending[0]), 'checked': False}
+            if not named:  # Nothing was found under its name. The gate's own search would take any article that shares a word.
+                return {**card(pending[0]), 'thin': True, 'checked': True}
         kept, dropped = self._fear_check(pending, fetch or wiki_fetch, notes, used, self.clock())
         if dropped:
             reason = ', '.join(sorted(dropped))
@@ -2558,23 +2569,42 @@ class TopicBank:
     # ----- what the creator typed ---------------------------------------------------------------------------
 
     def find_article(self, text, fetch=None) -> str:
-        """The Wikipedia article a typed topic or small prompt is about, or ''. The whole text is asked first, then only
-        its names ("Harold Bride Jack Phillips Titanic"), then its longer words: a whole sentence often finds nothing."""
+        """The Wikipedia article a typed topic or small prompt is about, or '' (also when Wikipedia cannot be asked)."""
+        try:
+            return self._find_article(text, fetch)
+        except (WikiStop, ValueError, TypeError, AttributeError):
+            return ''
+
+    def _find_article(self, text, fetch=None, *, named: bool = False) -> str:
+        """The whole text is asked first, then only its names ("Harold Bride Jack Phillips Titanic"), then its longer words: a
+        whole sentence often finds nothing. The first article whose title is all in the text wins ("Winchester Mystery House");
+        without one, the first that shares a word with it. named: only the former, for an idea nobody typed: a shared word
+        alone made "The Green Man of Pennsylvania" an article about Shields Green, another man."""
         text = clean(text, 300)
         names = ' '.join(dict.fromkeys(re.findall(r"\b[A-Z][\w'\u2019-]+", re.sub(r'(^|[.!?]\s+)(?:The|A|An|How|Why|What|Who|When|Where|Tell|Make|Story|In|On)\b', r'\1', text))))
         words = ' '.join(word for word in re.findall(r"[\w'\u2019-]{4,}", text) if word.casefold() not in ASKING_WORDS)
         lookup = {'fetch': fetch or wiki_fetch, 'budget': {'used': 0, 'limit': 4}}
+        asked, shares = set(tokens(text)), ''
         for query in dict.fromkeys(part[:200] for part in (text, names, words) if len(part) > 2):
             try:
                 answers, _ = self._query({'list': 'search', 'srsearch': query, 'srlimit': 5, 'srnamespace': 0, 'srprop': ''}, lookup)
             except (WikiStop, ValueError, TypeError, AttributeError):
-                return ''
-            asked = set(tokens(text))
+                if shares:
+                    return shares
+                raise
+            whole, most = '', 0   # Of several, the one that names the most: "Winchester Mystery House", not "House".
             for row in (answers[0].get('search') if answers else None) or []:
                 title = clean(row.get('title'), 120) if isinstance(row, dict) else ''
-                if title and not title.startswith('List of ') and '(disambiguation)' not in title and set(tokens(title)) & asked:
-                    return title
-        return ''
+                if not title or title.startswith('List of ') or '(disambiguation)' in title:
+                    continue
+                found = set(tokens(title))
+                if found <= asked and len(found) > most:
+                    whole, most = title, len(found)
+                if found & asked and not named:
+                    shares = shares or title
+            if whole:
+                return whole
+        return shares
 
     def typed(self, niche, text, genre: str = 'explainer', fetch=None) -> dict:
         """The idea for a topic or small prompt the creator typed, ready to be made: {idea (a card), notes}. A fear story
@@ -2596,24 +2626,33 @@ class TopicBank:
                              'name the person, place or case, for example "Flannan Isles lighthouse".', 422)
         raw = {'topic': topic, 'angle': angle, 'wikipedia': article, 'fit': 9, 'hookability': 9, 'lane': 'core'}
         kept, notes = self.add(niche, [raw], source='plan', genre=genre), []
+        ids = {row['id'] for row in kept}
+
+        def same(ideas: list[dict]) -> dict | None:
+            """The idea these words stand for: the one just added, else the same story, which already waits in the list."""
+            waiting = [idea for idea in ideas if idea['status'] == 'new']
+            return next((idea for idea in waiting if idea['id'] in ids), None) or (None if kept else next(
+                (idea for idea in waiting if canonical(idea['topic']) == canonical(topic)
+                 or (article and canonical(article) in (canonical(idea.get('wiki_title') or ''), canonical(idea.get('wikipedia') or '')))), None))
+
+        with self._bank(niche) as (_, data):
+            before = deepcopy(same(data['ideas']))
         if fear:
             notes = self.check(niche, fetch)['notes']
         with self._bank(niche) as (_, data):
-            waiting = [idea for idea in data['ideas'] if idea['status'] == 'new']
-            ids = {row['id'] for row in kept}
-            idea = next((idea for idea in waiting if idea['id'] in ids), None)
-            if idea is None and not kept:  # The same story already waits in the list: that one is made.
-                idea = next((idea for idea in waiting if canonical(idea['topic']) == canonical(topic)
-                             or (article and canonical(article) in (canonical(idea.get('wiki_title') or ''), canonical(idea.get('wikipedia') or '')))), None)
+            idea = same(data['ideas'])
             if idea is not None and (not fear or idea['checked']):
                 return {'idea': card(idea), 'notes': notes}
         if idea is not None:
             raise TopicError('Wikipedia could not be reached to check this story. Try again in a few minutes.', 503)
-        if not kept:
-            raise TopicError('A video about this was already made. Choose another topic, or tell a different story from it.', 409)
-        if any(KIND_OF_STORY in note for note in notes):   # "horror crime" found the article "Horror fiction".
-            raise TopicError(f'"{article}" is {KIND_OF_STORY}. Name the person, place or case, for example '
+        named = (before or {}).get('wiki_title') or (before or {}).get('wikipedia') or ''
+        with self.lock:
+            record = self._fear_cache()['meta'].get(canonical(named)) if named else None
+        if isinstance(record, dict) and NOT_ONE_STORY.search(str(record.get('about') or '')):  # "horror crime" found "Horror fiction".
+            raise TopicError(f'"{named}" is {KIND_OF_STORY}. Name the person, place or case, for example '
                              '"Flannan Isles lighthouse".', 422)
+        if before is None:
+            raise TopicError('A video about this was already made. Choose another topic, or tell a different story from it.', 409)
         raise TopicError('This story cannot be made: ' + (' '.join(notes) or 'it did not pass the safety check.'), 422)
 
     # ----- the case file (PLAN 8.5) -------------------------------------------------------------------------
