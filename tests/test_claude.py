@@ -645,5 +645,24 @@ class RoutingCompatibilityTests(unittest.TestCase):
         self.assertEqual(summary['by_step']['other']['calls'], 1)
 
 
+class EnvExampleTests(unittest.TestCase):
+    """.env.example is what a new user copies: it names the model the code uses and every setting .env is read for."""
+    TEXT = (Path(__file__).resolve().parent.parent / '.env.example').read_text(encoding='utf-8')
+
+    def test_it_names_todays_model(self):
+        self.assertIn(f'\nCLAUDE_MODEL={claude_ai.MODEL}\n', self.TEXT)
+
+    def test_every_setting_read_from_env_is_explained(self):
+        named = set(re.findall(r'^([A-Z][A-Z0-9_]+)=', self.TEXT, re.M))
+        routes = {key for key in claude_ai.ENV_KEYS if key.startswith('CLAUDE_ROUTE_')}
+        # A second way to sign in that the SDK reads itself: not a setting of this app.
+        self.assertEqual(claude_ai.ENV_KEYS - routes - named, {'ANTHROPIC_AUTH_TOKEN'})
+        self.assertIn('CLAUDE_ROUTE_PLAN', self.TEXT)  # The per-step lines are explained once, by example.
+
+    def test_the_caps_in_it_are_the_ones_in_the_code(self):
+        self.assertIn(f'\nCLAUDE_RUN_BUDGET={claude_ai.RUN_BUDGET:.2f}\nCLAUDE_RUN_HARD_CAP={claude_ai.RUN_HARD_CAP:.2f}\n', self.TEXT)
+        self.assertNotRegex(self.TEXT, r'(?m)^[A-Z_]*(?:API_KEY|TOKEN)=.+$')  # A template: no key is ever filled in.
+
+
 if __name__ == '__main__':
     unittest.main()
