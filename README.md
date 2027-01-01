@@ -94,6 +94,7 @@ explains the pages.
 
 The project grew in stages, and the guide kept the order it was built in: first cutting Shorts out of a long video (stages 1
 to 6), then the AI editor, Autopilot, the presenter look, long videos and the website. Each section carries its date.
+[CHANGELOG.md](CHANGELOG.md) lists what was built when, newest first.
 
 **SEO Studio:** keyword research, title and tag generation, complete metadata packages, live explainable scoring, saved
 projects and exports. See [setup, API, scoring and limitations](docs/SEO_STUDIO.md) and the optional

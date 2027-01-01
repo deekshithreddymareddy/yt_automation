@@ -1,0 +1,78 @@
+# Changelog
+
+How Local Shorts grew, newest first.
+
+The project was built on one PC from 24 November 2026 and was kept without version control until 31 December 2026, when it
+was put on GitHub in one commit. The entries before that day are taken from the dated notes in [README.md](README.md) and
+in [youtuber/STATUS.md](youtuber/STATUS.md), and from the dates of the files. From 1 January 2027 every change is its own commit.
+
+## January 2027
+
+### 1 January
+- **A picture that stays far too long now fails the edit check.** A finished video had opened on one picture for 66 seconds
+  and was still called ready, because every pacing rule only warned.
+- **A video with faults in its edit is no longer shown as Ready.** The page and History say "Needs a fix" and how many
+  things to put right.
+- **The view potential sees a stuck opening.** The length of the longest opening picture was read from the wrong place and
+  never reached the score.
+- `tools/recheck.py` judges finished videos again with today's rules.
+- README: a new opening (what the app is, a diagram, the technology, screenshots). Two patch files that were applied long
+  ago were removed.
+
+## December 2026
+
+### 31 December: the website
+- One menu for the whole app: Long videos, Shorts, History, SEO Studio, Settings.
+- A topic box: type a topic or a short prompt and the video is about that. A true story is looked up on Wikipedia first and
+  refused, with the reason, when the safety rules do not allow it.
+- History is its own page: every finished video and set of clips, search, other versions folded under the best one.
+- SEO Studio got the same menu and look.
+
+### 29-30 December: judged like a viewer
+- **View potential** (`potential.py`): the fixed "5/10" in the code became a measured estimate of story, title, thumbnail,
+  opening and edit, each with its reason.
+- Sound of the place for every scene, things before scenery, who a sentence is about and whose photo a picture is
+  (`cast.py`), thumbnails with real faces.
+- A hard limit of 4 US dollars of Claude calls per long video.
+- "Look for real photos again": a second version from the same script and voice, for free (`again.py`).
+
+### 28 December: a told story makes itself
+- No stop for approval between the click and the finished file. The story is told twice and the better telling is kept;
+  Claude Fable judges, Claude Opus writes (`judge.py`, `youtuber/story.py`).
+- Old film of the story's own places, searched shot by shot (`oldfilm.py`, `storyfilm.py`).
+
+### 25-26 December: real pictures first
+- Real archive photos for every sentence where they exist, with maker, licence and credit (`archive.py`); small photos
+  enlarged on the PC (`hdphotos.py`); a photo library of real rooms; at least 70% of the picture time must be real.
+- The storyteller's voice: an open voice, every line heard back and recorded again when a word is wrong (`storyvoice.py`).
+- A filmed host who really speaks parts of the video (`talkhost.py`).
+
+### 21-23 December: the playbook
+- How a video is written and edited became rules with numbers (`youtuber/`): the script playbook, a free check of how
+  natural a script sounds, the cut plan, cards and maps, and the edit check for the finished file.
+- Story mode: long true stories are written in five steps, in time order, through one person (`docs/STORY_PROMPT.md`).
+- A free honesty and safety check for true crime and ghost stories (`fearcheck.py`), and the topic list with its rules
+  (`topicbank.py`).
+
+### 18-20 December: Autopilot and long videos
+The first Autopilot run is dated 18 December, the first video with the presenter 20 December.
+
+- **Claude as editor**: chooses moments, reviews them and writes titles, with a cost limit. Ollama stays as the free way.
+- **Find a video**: what is trending in a niche and which video makes the best Shorts.
+- **Autopilot**: from a niche to Shorts ready to post, with script, voice, captions, music and sound effects.
+- **Long videos**: 10 to 20 minutes with chapters, title cards, subtitles, music, thumbnails and chapter times.
+- **The presenter look**: a host filmed once from one photograph (`hostgen.py`) and a picture for every sentence.
+- Market research: feeds, scores and a daily pick (`market/`), a music bank that never repeats a track (`musicbank.py`).
+
+### 2-5 December: SEO Studio
+- Keyword research, titles, tags, descriptions and an explainable score, with saved projects in SQLite (`seo/`).
+- A temporary link to show the website to somebody else, read-only and without any spending (`start_share.ps1`).
+
+## November 2026
+
+### 26-27 November
+- Pipeline upgrades: better captions, audio mixing and speed. A Windows desktop window for the website.
+
+### 24-25 November: the start
+- Stages 1 to 6: install and hardware test, download a YouTube video, transcribe with word times, pick highlights with a
+  local model, render vertical captioned clips, one resumable command, and a local website with a job queue.
