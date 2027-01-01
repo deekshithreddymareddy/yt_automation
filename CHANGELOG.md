@@ -27,6 +27,9 @@ in [youtuber/STATUS.md](youtuber/STATUS.md), and from the dates of the files. Fr
 - **Captions.** Curly quotes, dashes and accents no longer hide a word from the emphasis rule.
 - New: `SECURITY.md`, `docs/MODULES.md` (a map of the code), tests for the desktop launcher, `.env.example` in step
   with the code.
+- **A kind of story is not a story.** "horror crime" was typed as a topic, found the Wikipedia article "Horror fiction"
+  and was told as a true story. An article about a genre, a type or a list is now refused before anything is spent, and
+  the page says to name the person, place or case.
 
 ## December 2026
 

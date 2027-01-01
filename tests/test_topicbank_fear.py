@@ -246,6 +246,28 @@ class YearTests(unittest.TestCase):
         self.assertEqual(topicbank.gate_reason({'pillar': 'unsolved murders'}, recent, 1986), 'less than 40 years old')
 
 
+class KindOfStoryTests(unittest.TestCase):
+    """1 January 2027: "horror crime" was typed, found the article "Horror fiction" and was told as a true story."""
+
+    def reason(self, about, title='Example'):
+        record = {'title': title, 'about': about, 'living': False, 'cats': []}
+        return topicbank.gate_reason({'pillar': 'hauntings and haunted places'}, record, 1986)
+
+    def test_an_article_about_a_kind_of_story_is_refused(self):
+        for about in ('Literary genre', 'Genre of fiction', 'Film genre', 'Non-fiction literary, podcast, and film genre',
+                      'Genre of speculative fiction', 'Subgenre of horror', 'Form of modern folklore', 'Type of folklore',
+                      'Kinds of ghost story', 'Wikimedia list article', 'Overview of hauntings in England'):
+            with self.subTest(about=about):
+                self.assertEqual(self.reason(about), topicbank.KIND_OF_STORY)
+
+    def test_one_story_one_place_and_one_person_pass(self):
+        for about in ('Ship found abandoned in the Atlantic Ocean in 1872', 'Japanese urban legend', 'Poltergeist legend from Tennessee',
+                      '1977 book by Jay Anson', 'Lighthouse in the Outer Hebrides, Scotland', 'Dutch genre painter (1629-1684)',
+                      'Unsolved 1922 killings in Germany', 'Supernatural being originating in folklore', ''):
+            with self.subTest(about=about):
+                self.assertEqual(self.reason(about), '')
+
+
 class GateTests(FearBankCase):
     def test_the_gate_drops_a_recent_murder_a_child_category_and_a_living_suspect_and_keeps_mary_celeste(self):
         result = self.refresh()

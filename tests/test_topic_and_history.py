@@ -45,6 +45,14 @@ class TypedTopicTests(fear.FearBankCase):
             self.typed('Example Hall', example_hall='Example Hall')  # A child victim.
         self.assertEqual(self.saved()['ideas'], [])
 
+    def test_a_kind_of_story_is_not_a_story_to_tell(self):
+        # 1 January 2027: "horror crime" found "Horror fiction" (a literary genre) and a true story was written from it.
+        self.wiki.articles['Horror fiction'] = {'about': 'Literary genre', 'class': 'B', 'length': 60_000,
+                                                'cats': ['Horror fiction', 'Horror genres'], 'views': fear.months(15_000)}
+        with self.assertRaisesRegex(TopicError, '"Horror fiction" is a kind of story, not one story. Name the person, place or case'):
+            self.typed('horror crime', horror_crime='Horror fiction')
+        self.assertEqual(self.saved()['ideas'], [])
+
     def test_an_explainer_needs_no_article(self):
         idea = self.bank.typed('personal finance', '5 money habits that keep people poor', 'explainer', self.wiki)['idea']
         self.assertEqual(idea['topic'], '5 money habits that keep people poor')

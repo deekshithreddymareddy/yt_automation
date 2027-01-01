@@ -782,6 +782,12 @@ FEAR_SITES = ((re.compile(r'\b(?:ghost|haunt|paranormal|poltergeist)', re.I), 's
 YOUNG = re.compile(r'\b(?:child\w*|infant\w*|bab(?:y|ies)|schoolgirls?|schoolboys?|teen(?:s|age\w*)?|sexual\w*|'
                    r'rapes?|raped|rapists?|abuse\w*)\b', re.I)
 SUICIDE = re.compile(r'\bsuicid\w*', re.I)
+# A short description that names a kind of thing, not one thing ("Literary genre", "Form of modern folklore"): no story can be
+# told from such an article. "Dutch genre painter" is a person and passes.
+NOT_ONE_STORY = re.compile(r'\b(?:sub)?genres?(?:$|,| of\b| covering\b| that\b| in\b| which\b| where\b)'
+                           r'|^(?:type|kind|form|class|category|branch|field|style|study|concept|aspect|overview|list|index|outline)s? of\b'
+                           r'|^wikimedia\b', re.I)
+KIND_OF_STORY = 'a kind of story, not one story'
 # A living person linked from the article who must never be implied guilty, or a grieving family (PLAN 8.3).
 RISKY_LIVING = re.compile(r'\b(?:suspect\w*|accused|acquitted|person of interest|survivors?|mother|father|sons?|'
                           r'daughters?|wife|husband|brothers?|sisters?)\b', re.I)
@@ -929,6 +935,8 @@ def gate_reason(idea: dict, record: dict, cutoff: int) -> str:
         return 'a suicide'
     if record['living']:
         return 'a living person'
+    if NOT_ONE_STORY.search(record['about']):
+        return KIND_OF_STORY
     crime = idea.get('pillar') in CRIME_PILLARS or CRIME_WORDS.search(words)
     year = event_year(record)
     if crime and (not year or year > cutoff):
@@ -2599,6 +2607,9 @@ class TopicBank:
             raise TopicError('Wikipedia could not be reached to check this story. Try again in a few minutes.', 503)
         if not kept:
             raise TopicError('A video about this was already made. Choose another topic, or tell a different story from it.', 409)
+        if any(KIND_OF_STORY in note for note in notes):   # "horror crime" found the article "Horror fiction".
+            raise TopicError(f'"{article}" is {KIND_OF_STORY}. Name the person, place or case, for example '
+                             '"Flannan Isles lighthouse".', 422)
         raise TopicError('This story cannot be made: ' + (' '.join(notes) or 'it did not pass the safety check.'), 422)
 
     # ----- the case file (PLAN 8.5) -------------------------------------------------------------------------
