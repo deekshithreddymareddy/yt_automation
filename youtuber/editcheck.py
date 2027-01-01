@@ -1382,6 +1382,18 @@ def report(result: dict, *, most: int = 6) -> str:
     return '\n'.join(lines)
 
 
+def counts(result: dict | None) -> dict:
+    """What is kept with a finished video (its 'edit_counts'): how many rules failed and warned, and the longest picture of the
+    first half minute when it was measured. The page and the view potential read these."""
+    rows = [row.get('status') for row in (result or {}).get('rows') or ()]
+    values = ((result or {}).get('measures') or {}).get('value')
+    longest = values.get('first_30s_longest_s') if isinstance(values, dict) else None
+    kept = {'fail': rows.count('fail'), 'warn': rows.count('warn')}
+    if isinstance(longest, (int, float)) and not isinstance(longest, bool):
+        kept['longest'] = round(float(longest), 1)
+    return kept
+
+
 def key_of(about: dict, run: dict) -> str:
     """The genre key of a run (the keys of genres.json)."""
     for box in (about, run):

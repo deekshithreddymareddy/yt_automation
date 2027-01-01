@@ -3743,14 +3743,10 @@ class AutopilotService:
             result = edit.check(folder, about=video, run=run, events=events)
             self._note(run, edit.notes())
             if result:
-                rows = [row.get('status') for row in result.get('rows') or ()]
-                # The check keeps its numbers under 'value' (editcheck.measure). Read one level too high until 1 January 2027,
-                # the longest opening picture was never kept, and the view potential never heard of it.
-                values = (result.get('measures') or {}).get('value')
-                longest = values.get('first_30s_longest_s') if isinstance(values, dict) else None
+                # Read one level too high until 1 January 2027, the longest opening picture was never kept, and the view
+                # potential never heard of it. One function now, shared with tools/recheck.py.
                 with self.lock:
-                    video['edit_counts'] = {'fail': rows.count('fail'), 'warn': rows.count('warn'),
-                                            **({'longest': round(float(longest), 1)} if isinstance(longest, (int, float)) and not isinstance(longest, bool) else {})}
+                    video['edit_counts'] = editcheck.counts(result)
             return len((result or {}).get('before_posting') or ())
         except Exception:  # noqa: BLE001 - the video is finished
             log.warning('The finished edit of run %s could not be checked', run.get('id'), exc_info=True)
