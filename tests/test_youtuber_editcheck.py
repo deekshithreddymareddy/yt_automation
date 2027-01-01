@@ -121,8 +121,15 @@ class VerdictTests(unittest.TestCase):
         rows = rows_of(shots_of([5.0] * 20, 'unknown'))
         self.assertEqual({rows[name]['status'] for name in ('K37', 'K38', 'K40', 'K42')}, {'skip'})
 
+    def test_a_picture_that_stays_far_too_long_fails_even_in_the_first_videos(self):
+        rows = rows_of(shots_of([66.0] + [6.0] * 60), soft=True)
+        self.assertEqual((rows['K01']['status'], rows['K06']['status']), ('fail', 'fail'))
+        self.assertTrue(rows['K01']['stuck'])
+        rows = rows_of(shots_of([8.0] + [6.0] * 60), soft=True)
+        self.assertNotIn('fail', (rows['K01']['status'], rows['K06']['status']))
+
     def test_soft_lets_only_the_real_picture_limits_fail(self):
-        rows = rows_of(shots_of([18.0] * 20), soft=True)
+        rows = rows_of(shots_of([9.5] + [18.0] * 20), soft=True)
         self.assertEqual((rows['K06']['status'], rows['K37']['status']), ('warn', 'fail'))
         self.assertEqual({row['id'] for row in rows.values() if row['status'] == 'fail'} - {'K37', 'K38', 'K39', 'K40'}, set())
 

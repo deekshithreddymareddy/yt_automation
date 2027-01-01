@@ -43,6 +43,9 @@ TAGS = re.compile(r'(?i)^\W*(?:illustration|reconstruction|archive|ai[- ](?:gene
 CARDS = {'number_card': 'number', 'quote_card': 'quote', 'timeline_card': 'timeline', 'document_card': 'document',
          'map_card': 'map', 'theory_card': 'theory', 'item_card': 'item', 'black_beat': 'black', 'photo': 'archive'}
 SOFT_AT_FIRST = ('K37', 'K38', 'K39', 'K40')  # The only hard gates from the first video on; the others warn for three.
+# A picture that stays this long makes viewers leave, in any video: over it these rules fail even while the others only warn.
+# (A finished video once opened on one house for 66 seconds and was still called ready.)
+STUCK = {'K01': 10.0, 'K06': 24.0}
 WITH_HIS_FACE = 2.5  # Seconds a name may be read before it is said, when it comes in with the man's own face.
 SLACK = 0.9  # Word times read from the captions are estimates: a label may be this much further off before it counts.
 # The owner's standing rule (2026-12-22): at least 70% of the picture time of every long video is real, so AI pictures
@@ -1317,7 +1320,7 @@ OTHER = 'it does not apply to this video'
 
 def verdict(measures: dict, style: dict | None, *, soft: bool = False, story: bool = False) -> list[dict]:
     """One row a rule: {'id', 'rule', 'metric', 'value', 'target', 'gate', 'ok', 'status', 'text', 'where', 'basis'}.
-    soft: the first three videos, when only the limits on real pictures (K37-K40) may fail. story: a told story, judged by its own rules
+    soft: the first three videos, when only the limits on real pictures (K37-K40) and a stuck picture (STUCK) may fail. story: a told story, judged by its own rules
     (STORY_RULES)."""
     if style is None:
         return []
@@ -1342,9 +1345,11 @@ def verdict(measures: dict, style: dict | None, *, soft: bool = False, story: bo
             value = value.item() if hasattr(value, 'item') else value
             ok = bool(_holds_true(value, row['op'], target))
             hard = row['gate'] == 'hard' and basis != 'estimate' and not (soft and row['id'] not in SOFT_AT_FIRST)
+            stuck = not ok and basis != 'estimate' and value > STUCK.get(row['id'], float('inf'))
+            hard = hard or stuck
             aim = {'<=': 'at most ', '>=': 'at least ', '==': '', 'between': ''}[row['op']] + (
                 f'{_written(target[0], unit)} to {_written(target[1], unit)}' if row['op'] == 'between' else _written(target, unit))
-            out.update(value=value, ok=ok, status='pass' if ok else 'fail' if hard else 'warn', basis=basis,
+            out.update(value=value, ok=ok, stuck=stuck, status='pass' if ok else 'fail' if hard else 'warn', basis=basis,
                        where=measures['where'][metric],
                        text=f"{what}: {_written(value, unit)} (should be {aim}){' - an estimate' if basis == 'estimate' else ''}")
         rows.append(out)
