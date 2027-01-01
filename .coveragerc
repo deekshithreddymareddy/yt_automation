@@ -1,0 +1,15 @@
+# How much of the code the tests run. GitHub measures it on every push: .github/workflows/coverage.yml
+# Every test file runs in a process of its own, so each writes its own data file (parallel) and they are put together.
+[run]
+parallel = True
+source = .
+omit =
+    tests/*
+    .tools/*
+    .venv/*
+    outputs/*
+    models/*
+
+[report]
+skip_empty = True
+sort = Cover

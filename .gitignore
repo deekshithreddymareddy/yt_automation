@@ -25,6 +25,11 @@ youtuber/data/voice_sample.previous.txt
 /assets/photo_library/
 /assets/host/work/
 *.log
+# What a coverage run leaves behind (.coveragerc itself is kept).
+.coverage
+.coverage.*
+/coverage.md
+/coverage-html/
 # The to-do list with private notes stays on this PC.
 /docs/BACKLOG.md
 *.lock
