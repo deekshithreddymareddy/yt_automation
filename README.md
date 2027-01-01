@@ -51,6 +51,7 @@ flowchart TD
 
 The long sections below describe each step, with the dates they were built and what was measured.
 [docs/MODULES.md](docs/MODULES.md) is a map of the code: which file to open for what.
+[SECURITY.md](SECURITY.md) says what leaves the computer, how the keys and the website are protected, and what the app does not try to do.
 
 ## Built with
 
