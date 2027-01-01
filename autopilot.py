@@ -141,6 +141,10 @@ NO_STORY = ('There is no story to tell: the idea list has no checked case for "{
             '"Find more ideas", or type a case you know. Nothing was spent.')
 NO_STORY_SOURCE = ('The Wikipedia article of "{}" could not be read, and a story is only told from its sources. Try again in a few '
                    'minutes, or choose another idea. Nothing was spent.')
+NO_STORY_ARTICLE = ('No Wikipedia article was found for "{}", and a story is only told from its sources. Choose another idea, or type '
+                    'the case by its name. Nothing was spent.')
+PUT_ASIDE = 'Put aside an idea with no source to tell it from: {}'
+STORY_IDEAS_TRIED = 4  # So many ideas the app picked itself may turn out to have no source before a story run gives up.
 PLAN_MESSAGE = 'Your story plan is ready. Read it below: approve it, or say what to change. Nothing is written until you do.'
 STOPPED_KEPT = 'The app stopped before this video was finished. Everything written so far is kept: press "Go on".'
 PACKAGE_NOTE = 'Check the title, thumbnail and description before posting: {}'
@@ -4288,8 +4292,10 @@ class AutopilotService:
         (Wikipedia only, free) runs on it now. An idea the gate refuses stops the run before Claude is paid."""
         if fear and idea and not idea.get('wiki_title') and hasattr(self.topics, 'check_held'):
             self._update(run, message='Checking the chosen idea on Wikipedia...')
-            try:
-                checked = self.topics.check_held(run['niche'], run['id'])
+            held = self.topics.check_held
+            try:  # story: an idea kept as an explainer's is checked too, when a story is to be told from it.
+                checked = (held(run['niche'], run['id'], story=True) if 'story' in inspect.signature(held).parameters
+                           else held(run['niche'], run['id']))
             except TopicError as exc:
                 raise AutopilotError(str(exc), exc.status) from None
             except Exception:  # noqa: BLE001 - Wikipedia down: the run goes on without a case file (noted)
@@ -4300,6 +4306,8 @@ class AutopilotService:
                 with self.lock:
                     if isinstance(run.get('idea'), dict):
                         run['idea'].update(wiki_title=checked['wiki_title'])
+            elif isinstance(checked, dict) and checked.get('checked') is True:
+                idea['thin'] = True  # Wikipedia was asked and has no article: not the network (_story_source).
         wiki = str((idea or {}).get('wiki_title') or '') if fear else ''
         case_file = ''
         if wiki:
@@ -5086,6 +5094,36 @@ class AutopilotService:
             raise AutopilotError(NO_STORY.format(run['niche']), 409)
         return idea
 
+    def _story_source(self, run: dict) -> tuple[dict, str, str]:
+        """The idea of a story and the Wikipedia article it is told from: (idea, wiki title, case file).
+
+        An idea the app picked itself that has no article, or that the safety gate refuses, is put aside and the next one is
+        taken: on 1 January 2027 a spare idea of an explainer's plan stopped two runs in a row. An idea the creator chose is
+        never swapped; the run stops and says why. So does an article that is there and cannot be read: that is the network,
+        and the idea stays for the next try."""
+        niche = run['niche']
+        for _ in range(STORY_IDEAS_TRIED):
+            idea = self._story_idea(run)
+            own = not run.get('chosen_idea')
+            try:
+                wiki, case_file = self._case_file(run, idea, True, needed=True)
+            except AutopilotError:  # The safety gate refused it.
+                if not own:
+                    raise
+                wiki, case_file, gone = '', '', True
+            else:
+                gone = not wiki and idea.get('thin') is True
+            if case_file:
+                return idea, wiki, case_file
+            name = wiki or idea.get('topic') or niche
+            if not gone:
+                raise AutopilotError(NO_STORY_SOURCE.format(name), 503)
+            if not own:
+                raise AutopilotError(NO_STORY_ARTICLE.format(name), 409)
+            self._note(run, [PUT_ASIDE.format(name)])
+            self._drop_idea(run, niche, idea)
+        raise AutopilotError(NO_STORY.format(niche), 409)
+
     def _plan_card(self, run: dict, desk, teller, problem: str = '') -> None:
         """What the page shows while a plan waits: the plan in plain words, what the free checks still doubt, what it cost."""
         left = max(0, storyteller.CHANGE_ROUNDS - int(desk.get('rounds', 0)))
@@ -5142,10 +5180,7 @@ class AutopilotService:
             idea, wiki, case_file = desk['idea'], desk['wiki'], desk['case_file']
             self._update(run, idea=idea)
         else:
-            idea = self._story_idea(run)
-            wiki, case_file = self._case_file(run, idea, True, needed=True)
-            if not case_file:
-                raise AutopilotError(NO_STORY_SOURCE.format(wiki or idea.get('topic') or niche), 503)
+            idea, wiki, case_file = self._story_source(run)
             desk.put(idea=idea, wiki=wiki, case_file=case_file)
         with self.lock:
             if isinstance(run.get('market'), dict):

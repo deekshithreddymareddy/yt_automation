@@ -1834,18 +1834,22 @@ class TopicBank:
             idea.update(status='new', run_id=None)
             return card(idea)
 
-    def check_held(self, niche, run_id: str, fetch=None) -> dict | None:
+    def check_held(self, niche, run_id: str, fetch=None, *, story: bool = False) -> dict | None:
         """The safety gate (Wikipedia only, free) for the fear idea a run holds, when it was never checked: an idea
         the creator typed and chose (TopicBank.add, then submit(topic_id=...)) skipped it, so the run had no
         Wikipedia case file and its fact check no source. Returns the idea's card with its wiki_title, None when
-        the run holds no idea, or raises TopicError when the gate refuses the idea (it must not be made)."""
+        the run holds no idea, or raises TopicError when the gate refuses the idea (it must not be made).
+
+        story: the run tells a true story, so the idea it holds is checked whatever it was kept as. A spare idea of an
+        explainer's plan in the same niche was handed to a story on 1 January 2027, with no article behind it; it is a
+        story idea from then on. The card then also says 'checked': False means Wikipedia could not be asked."""
         with self._bank(niche) as (_, data):
             idea = self._held(data, run_id)
             if idea is None:
                 return None
-            if idea.get('genre') != 'fear' or idea.get('checked'):
-                return card(idea)
-            pending = [deepcopy(idea)]
+            if idea.get('checked') or (idea.get('genre') != 'fear' and not story):
+                return {**card(idea), 'checked': True} if story and idea.get('genre') == 'fear' else card(idea)
+            pending = [deepcopy(idea) if idea.get('genre') == 'fear' else {**deepcopy(idea), **clean_idea(idea, idea.get('source'), 'fear')}]
         notes, used = [], {'wikipedia': 0}
         kept, dropped = self._fear_check(pending, fetch or wiki_fetch, notes, used, self.clock())
         if dropped:
@@ -1857,9 +1861,9 @@ class TopicBank:
                 return None
             if kept:
                 answer = kept[0]
-                idea.update({key: answer[key] for key in ('wiki_title', 'about', 'thin', 'checked', 'doc', 'year',
-                                                          'evidence', 'month') if key in answer})
-            return card(idea)
+                idea.update({key: answer[key] for key in ('genre', 'pillar', 'format', 'wiki_title', 'about', 'thin', 'checked',
+                                                          'doc', 'year', 'evidence', 'month') if key in answer})
+            return {**card(idea), 'checked': bool(idea.get('checked'))} if story and idea.get('genre') == 'fear' else card(idea)
 
     @staticmethod
     def _held(data: dict, run_id) -> dict | None:

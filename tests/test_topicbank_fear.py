@@ -531,6 +531,33 @@ class PendingTests(FearBankCase):
         self.assertEqual(len(self.wiki.calls), calls)  # checked once
         self.assertIsNone(self.bank.check_held(NICHE, 'no-such-run', self.wiki))
 
+    def spare(self, topic):
+        """A spare idea of an explainer's plan in the same niche, held by a story run."""
+        added = self.bank.add(NICHE, [{'topic': topic, 'angle': 'The record of it'}], source='plan', genre='explainer')
+        self.bank.reserve(NICHE, added[0]['id'], 'run1')
+
+    def test_an_explainers_spare_idea_gets_its_article_when_a_story_is_told_from_it(self):
+        # 1 January 2027: such an idea was handed to a story run unchecked, and the run stopped twice without an article.
+        self.spare('The Mary Celeste')
+        with patch.dict(SEARCH, {'the mary celeste': 'Mary Celeste'}):
+            self.assertNotIn('wiki_title', self.bank.check_held(NICHE, 'run1', self.wiki))   # An explainer needs none.
+            held = self.bank.check_held(NICHE, 'run1', self.wiki, story=True)
+        self.assertEqual((held['genre'], held['wiki_title'], held['thin'], held['checked'], held['status']),
+                         ('fear', 'Mary Celeste', False, True, 'reserved'))
+        kept = self.stored('Mary Celeste')
+        self.assertEqual((kept['genre'], kept['checked'], kept['run_id']), ('fear', True, 'run1'))
+
+    def test_a_story_idea_with_no_article_says_wikipedia_was_asked(self):
+        self.spare('A doll nobody ever heard of')
+        held = self.bank.check_held(NICHE, 'run1', self.wiki, story=True)
+        self.assertEqual((held['wiki_title'], held['thin'], held['checked']), ('', True, True))
+
+    def test_a_story_idea_is_not_called_checked_when_wikipedia_is_down(self):
+        self.spare('The Mary Celeste')
+        self.wiki.down = True
+        held = self.bank.check_held(NICHE, 'run1', self.wiki, story=True)
+        self.assertEqual((held['wiki_title'], held['checked']), ('', False))
+
     def test_a_typed_idea_the_gate_refuses_is_never_made(self):
         added = self.bank.add(NICHE, [idea('The 1995 Ohio murder', 'Murder of Ada Example', pillar='unsolved murders')],
                               source='plan', genre='fear')
