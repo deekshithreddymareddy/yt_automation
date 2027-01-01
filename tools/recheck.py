@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -40,8 +41,10 @@ def message(run: dict, video: dict, wrong: int) -> str | None:
     ours = 'is ready to upload' in said or 'the check of the edit found' in said
     if not ours:
         return None
-    seconds = int(round(float(video.get('duration') or 0)))
-    length = f'{seconds // 60}:{seconds % 60:02d}'
+    # The length as the app wrote it; for a message without one, the app's own way of writing it (whole seconds, never rounded up).
+    written = re.match(r'Your (\d+:\d\d(?::\d\d)?) ', said)
+    seconds = int(float(video.get('duration') or 0))
+    length = written.group(1) if written else f'{seconds // 60}:{seconds % 60:02d}'
     if wrong:
         return (f'Your {length} video is made, but the check of the edit found {wrong} thing{"s" if wrong > 1 else ""} '
                 'to put right. Do not upload it yet (see the notes).')

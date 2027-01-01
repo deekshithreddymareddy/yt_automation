@@ -28,7 +28,7 @@ class RecheckTests(unittest.TestCase):
         self.folder.mkdir(parents=True)
 
     def write(self, **run) -> None:
-        video = {'index': 1, 'kind': 'long', 'status': 'ready', 'title': 'One house for a minute', 'duration': 600.0,
+        video = {'index': 1, 'kind': 'long', 'status': 'ready', 'title': 'One house for a minute', 'duration': 600.533,
                  'edit_counts': {'fail': 0, 'warn': 6}, **run.pop('video', {})}
         record = {'id': 'a' * 32, 'kind': 'long', 'status': 'ready', 'message': READY, 'shorts': [video],
                   'notes': ['A note of the day it was made.', 'Before posting: an old line'], **run}
@@ -44,7 +44,8 @@ class RecheckTests(unittest.TestCase):
                          ({'fail': 0, 'warn': 6}, {'fail': 2, 'warn': 1, 'longest': 66.3}, True))
         run = self.read()
         self.assertEqual(run['shorts'][0]['edit_counts'], {'fail': 2, 'warn': 1, 'longest': 66.3})
-        self.assertIn('found 2 things to put right. Do not upload it yet', run['message'])
+        self.assertEqual(run['message'], 'Your 10:00 video is made, but the check of the edit found 2 things to put right. '
+                                         'Do not upload it yet (see the notes).')
         self.assertEqual(run['notes'], ['A note of the day it was made.', 'Before posting: thing 0', 'Before posting: thing 1'])
         self.assertEqual((self.folder / 'edit-check1.txt').read_text(encoding='utf-8'), 'the report')
 
