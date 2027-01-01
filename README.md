@@ -106,7 +106,8 @@ The tests use stand-ins for Claude, the network and the graphics card, so they c
 output is kept in `outputs/testlogs`.
 
 On every push GitHub runs the test files that need no models, no graphics card and no FFmpeg (`tests/ci.txt`: more than a
-hundred files, about 2,900 tests) on a clean Windows machine: `.github/workflows/tests.yml`. The same run checks every Python file for names
+hundred files, about 2,900 tests) on a clean Windows machine: `.github/workflows/tests.yml`. A second job installs FFmpeg and runs the files that need it
+and nothing else (`tests/ci-ffmpeg.txt`: captions, cuts, sound and the renders of Shorts). The same run checks every Python file for names
 that are used but never made, or made but never used (`ruff check .`, set up in `ruff.toml`).
 
 ## How this guide is ordered

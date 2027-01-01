@@ -1,0 +1,26 @@
+# The test files that need FFmpeg and nothing else: no models, no graphics card, no network.
+# GitHub runs these on every push too, in a job of their own that installs FFmpeg first
+# (.github/workflows/tests.yml):
+#
+#     python scripts/run_tests.py --only tests/ci-ffmpeg.txt
+#
+# The test files in neither list need the model files or the sound assets that setup.ps1 and download_models.py put on
+# the PC.
+test_caption_render.py
+test_fear_edit.py
+test_fear_gate2.py
+test_fear_pictures.py
+test_fear_shorts.py
+test_fear_sounds.py
+test_integration_sound.py
+test_melody.py
+test_oldfilm.py
+test_render.py
+test_storyvoice.py
+test_talkhost.py
+test_things_first.py
+test_upgrades.py
+test_wire_shorts_real.py
+test_youtuber_cards.py
+test_youtuber_editcheck.py
+test_youtuber_soundstyle.py

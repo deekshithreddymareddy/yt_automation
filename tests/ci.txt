@@ -3,8 +3,9 @@
 #
 #     python scripts/run_tests.py --only tests/ci.txt
 #
-# The other files need FFmpeg, the model files or the sound and font assets that setup.ps1 and download_models.py put on
-# the PC. Run everything there with: .venv\Scripts\python.exe scripts\run_tests.py
+# The files that need FFmpeg and nothing else are in tests/ci-ffmpeg.txt. The rest need the model files or the sound
+# assets that setup.ps1 and download_models.py put on the PC. Run everything there with:
+# .venv\Scripts\python.exe scripts\run_tests.py
 test_again.py
 test_apply_findings.py
 test_archive.py
