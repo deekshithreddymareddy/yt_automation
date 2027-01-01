@@ -1,8 +1,8 @@
 # Wiring the YouTuber playbook into the app
 
-**Status: applied (22 December 2026).** The change is in the app; do not apply `youtuber/wiring.patch` again. What is on, and
+**Status: applied (22 December 2026).** The change is in the app. The patch file it came from (`youtuber/wiring.patch`) was removed on 1 January 2027: it no longer fitted the files. What is on, and
 how to switch parts off, is in `youtuber/STATUS.md`. The files have changed since: where this note and the code differ, the
-code is right. The patch in section 6 is kept as a record. No paid Claude call has been made with it: how the scripts really
+code is right. Section 6 is kept as a record of what the patch changed. No paid Claude call has been made with it: how the scripts really
 sound is known only after the first real video.
 
 **Explainers do not get the playbook.** They are made exactly as before (`tests/test_explainer_unchanged.py`); what is said

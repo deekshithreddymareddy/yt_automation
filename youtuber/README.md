@@ -17,7 +17,7 @@ by hand.
 | `writer.py`, `ledger.py`, `gate.py` | what a video gets, open questions per chapter, the voice gate |
 | `naturalness.py` | the free checker (0-100, 70 passes) |
 | `feedback.py` | the learning loop |
-| `ARCHITECTURE.md`, `INTEGRATION.md`, `wiring.patch` | how it fits together, and the patch for the app |
+| `ARCHITECTURE.md`, `INTEGRATION.md` | how it fits together, and how it was wired into the app |
 
 `EDIT_STYLE.md`, `EDIT_HOOKS.md` and `edit_style.json` belong to the video-editing work, not to this.
 

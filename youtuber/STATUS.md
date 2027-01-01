@@ -49,7 +49,7 @@ three times faster. Only the link is sent. An e-mail address there is never sent
 
 ## The playbook and the new edit (22 December 2026)
 
-The script brain (`wiring.patch`) and the new edit (`edit_wiring.patch`) are both in the app, for fear stories. This is what
+The script brain (INTEGRATION.md) and the new edit (EDIT_WIRING.md) are both in the app, for fear stories. This is what
 was found in the files that evening, while others were still changing them. No paid video has been made with it yet.
 
 ### Its parts

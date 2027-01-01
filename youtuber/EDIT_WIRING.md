@@ -6,14 +6,10 @@ code was run.
 
 **Status: applied (22 December 2026).** Do not apply the patch again; where this note and the code differ, the code is right.
 
-**The exact code was `youtuber/edit_wiring.patch`** (autopilot, longedit, presenter, mixer, shortmaker). It was made on the
-main files of 22 Dec 13:37 (md5 at the end). Names below are functions, not line numbers.
-
-    cd yt_shorts
-    patch --dry-run --binary -p1 < youtuber/edit_wiring.patch     # Git Bash; must say no "FAILED"
-    patch --binary -p1 < youtuber/edit_wiring.patch
-
-If a hunk fails because a file changed, place that hunk by hand from the step below.
+**The change touched autopilot, longedit, presenter, mixer and shortmaker.** It was first kept as a patch file
+(`youtuber/edit_wiring.patch`, made on the main files of 22 Dec 13:37). That file was removed on 1 January 2027: the change
+has been in the app since, and the patch no longer fitted the files. The steps below stay as the description of what was
+wired where. Names below are functions, not line numbers.
 
 ## 0. How it is built
 
@@ -42,7 +38,7 @@ What the modules agreed on (checked, and locked by tests/test_youtuber_edit_run.
 
 ## 1. Order
 
-1. `youtuber/wiring.patch` (INTEGRATION.md), by the job that owns the main files. This plan's patch also
+1. The script wiring of INTEGRATION.md (once `youtuber/wiring.patch`), by the job that owns the main files. This plan's patch also
    applies on top of those of its hunks that still fit (tried). **It no longer applies cleanly**: 6 hunks
    fail on today's files and must be placed by hand: judge.py 1 (STIFF_1 / SPOKEN), longform.py 10-12 (`write_plan`),
    autopilot.py 6-7 (`chapters = voice_gate.run(chapters, plan)['chapters']` after the repeat check, and
