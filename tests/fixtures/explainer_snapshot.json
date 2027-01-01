@@ -10349,10 +10349,6 @@
     "while",
     "who"
    ],
-   "CLICKBAIT": {
-    "flags": 34,
-    "regex": "guaranteed|you won['’]?t believe|shocking|they don['’]?t want you to know|secret they"
-   },
    "COLUMN": [
     0.05,
     0.52
