@@ -91,6 +91,17 @@ copy .env.example .env                                   # then put in your own 
 Then open http://127.0.0.1:8000. Sections 1 to 4 below explain every step, and [The website](#the-website-31-december-2026)
 explains the pages.
 
+## Running the tests
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_tests.py                  # every file, four at a time, about 11 minutes
+.\.venv\Scripts\python.exe scripts\run_tests.py seo potential    # only the files with these words in their name
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_potential.py"   # one file, with its full output
+```
+
+The tests use stand-ins for Claude, the network and the graphics card, so they cost nothing and run offline. Each file's
+output is kept in `outputs/testlogs`.
+
 ## How this guide is ordered
 
 The project grew in stages, and the guide kept the order it was built in: first cutting Shorts out of a long video (stages 1
