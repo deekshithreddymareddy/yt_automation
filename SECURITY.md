@@ -30,6 +30,8 @@ video with a local model.
   wildcard CORS.
 - The pages build their content with `textContent`, never with `innerHTML`; tests check that. Titles and descriptions
   from YouTube or Claude can therefore not run as script.
+- No other site can show a page of the app inside its own: every page, file and API answer carries `X-Frame-Options: DENY` and
+  `frame-ancestors 'none'`, so a hidden frame cannot collect the clicks that start a video.
 - Every answer carries `X-Content-Type-Options: nosniff`, API answers are never cached, and SEO Studio has a strict
   Content-Security-Policy. SEO requests are limited to 2 MB and can be protected with `SEO_ACCESS_TOKEN`.
 - Files are served only from inside the outputs folder, and only as finished videos and pictures.

@@ -358,6 +358,20 @@ class WebTests(unittest.TestCase):
         client.get('/')
         self.assertEqual(client.get(job['clips'][0]['url']).content, self.video.read_bytes())
 
+    def test_no_other_site_may_show_a_page_inside_its_own(self):
+        client = self.client()
+        job = self.wait_done(client, self.submit(client))
+        for path in ('/', f'/api/jobs/{job["id"]}', job['clips'][0]['url'], '/no-such-page', '/seo'):
+            with self.subTest(path=path):
+                headers = client.get(path).headers
+                self.assertEqual(headers['x-frame-options'], 'DENY')
+                self.assertIn("frame-ancestors 'none'", headers['content-security-policy'])
+                self.assertEqual(headers['x-content-type-options'], 'nosniff')
+        refused = client.post('/api/jobs', json=BODY, headers={'Origin': 'https://attacker.example'})
+        self.assertEqual(refused.headers['x-frame-options'], 'DENY')      # also on an answer that refuses
+        strict = client.get('/seo').headers['content-security-policy']
+        self.assertIn("script-src 'self'", strict)              # SEO Studio keeps its own, stricter rule
+
     def test_local_origin_and_host(self):
         client = self.client()
         response = client.post('/api/jobs', json=BODY, headers={'Origin': 'https://example.com'})

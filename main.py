@@ -502,6 +502,16 @@ def create_app(*, runner=None, output_root: Path | None = None, queue_limit: int
     app.add_middleware(TrustedHostMiddleware,
                        allowed_hosts=['127.0.0.1', 'localhost', '[::1]'] + ([public_host] if public_host else []))
 
+    def unframed(response):
+        # No other site may show a page of this app inside its own: a hidden frame could collect the clicks that start a video.
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response.headers['X-Frame-Options'] = 'DENY'
+        response.headers['Content-Security-Policy'] = "frame-ancestors 'none'"
+        return response
+
+    def refused(detail: str, status: int = 403):
+        return unframed(JSONResponse({'detail': detail}, status_code=status))
+
     @app.middleware('http')
     async def local_requests(request: Request, call_next):
         # Same-origin APIs also work when the tunnel rewrites Host to localhost.
@@ -511,21 +521,20 @@ def create_app(*, runner=None, output_root: Path | None = None, queue_limit: int
         if public_origin:
             allowed_origins.add(public_origin)
         if request.method in ('POST', 'PUT', 'DELETE', 'PATCH') and origin and origin not in allowed_origins:
-            return JSONResponse({'detail': 'Open this page from the application URL to submit a job.'}, status_code=403)
+            return refused('Open this page from the application URL to submit a job.')
         if public_origin and request.method in ('POST', 'PUT', 'DELETE', 'PATCH') and request.headers.get('sec-fetch-site') == 'cross-site':
-            return JSONResponse({'detail': 'Cross-site requests are not permitted.'}, status_code=403)
+            return refused('Cross-site requests are not permitted.')
         if request.url.path.startswith('/api/seo/'):
             if request.headers.get('sec-fetch-site') == 'cross-site':
-                return JSONResponse({'detail': 'Cross-site SEO requests are not permitted.'}, status_code=403)
+                return refused('Cross-site SEO requests are not permitted.')
             if request.method in ('POST', 'PUT', 'PATCH'):
                 content = bytearray()
                 async for chunk in request.stream():
                     content.extend(chunk)
                     if len(content) > 2_000_000:
-                        return JSONResponse({'detail': 'SEO requests are limited to 2 MB.'}, status_code=413)
+                        return refused('SEO requests are limited to 2 MB.', 413)
                 request._body = bytes(content)
-        response = await call_next(request)
-        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response = unframed(await call_next(request))
         if public_origin:
             response.headers['Referrer-Policy'] = 'no-referrer'
         if request.url.path.startswith('/api/'):
