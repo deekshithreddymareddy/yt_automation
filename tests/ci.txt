@@ -15,6 +15,7 @@ test_autopilot_rehearsal.py
 test_autopilot_studio_holds.py
 test_bookplates.py
 test_budget_retries.py
+test_caption_rules.py
 test_case_file_focus.py
 test_cast.py
 test_claude.py
