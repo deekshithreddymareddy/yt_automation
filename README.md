@@ -1,19 +1,98 @@
-# Local video to shorts — stages 1–6
+# Local Shorts
 
-Target: Windows, Python 3.11, RTX 5050 Laptop GPU (8 GB), 24 GB system RAM.
+An AI video studio that runs on one Windows PC. Type a topic and it researches the story, writes the script, records the
+voice, finds real photographs and film, edits the video, makes the thumbnails and the upload text, and then checks its own
+work and says whether the video is ready to post.
 
-**SEO Studio is now integrated:** keyword research, title/tag generation, complete
-metadata packages, live explainable scoring, saved projects and exports. Restart
-the app and select **Open SEO Studio**. See [setup, API, scoring and limitations](docs/SEO_STUDIO.md)
-and the optional [.env configuration template](.env.example).
+It makes two kinds of video for YouTube: **Shorts** (under a minute) and **long videos** (10 to 20 minutes, mostly true
+stories: mysteries, history, true crime). It can also cut a long video you already have into Shorts, and it has an SEO
+tool for titles, tags and descriptions.
 
-Stage 1 provides installation and an offline hardware/model smoke test.
-The download step accepts a YouTube link and caches a video locally. Stage 2
-transcribes local files or downloaded videos into segment and word timestamp
-JSON. Stage 3 selects highlights with local Ollama; stage 4 renders vertical,
-captioned clips. Stage 5 connects these steps into one resumable command.
-Stage 6 adds a localhost website with YouTube link and video upload input, a serial job queue,
-progress, and playable/downloadable results. Stages 7–8 are pending.
+Everything except the writing runs on the PC itself: speech, pictures, film search, editing and every check. The website
+opens only on the computer it runs on (`127.0.0.1`).
+
+## What is in it
+
+| Part | What it does |
+| --- | --- |
+| **Long videos** | From a topic to a finished 10-20 minute video with chapters, subtitles, music, three thumbnails and the upload text. |
+| **Shorts** | 1 to 3 new Shorts from a topic, or clips cut from a long video (a YouTube link or a file). |
+| **SEO Studio** | Keyword research, titles, tags, descriptions and a score that explains itself. |
+| **History** | Every finished video, with what it cost, how much of it is real pictures, and what to check before posting. |
+| **Its own checks** | Facts against the source, a safety check for true stories, how natural the script sounds, the edit (pace, pictures, sound), and an estimate of how well the video can do. A video that fails is shown as not ready. |
+
+## How a long video is made
+
+```mermaid
+flowchart TD
+    A[Topic or short prompt] --> B[Find the Wikipedia article<br/>safety rules for true stories]
+    B --> C[Plan and script<br/>Claude Opus writes, Claude Fable judges]
+    C --> D[Free checks on this PC<br/>facts, honesty, natural speech]
+    D --> E[Voice<br/>Chatterbox or Kokoro, heard back with Whisper]
+    E --> F[Pictures for every sentence<br/>archive photos, old film, stock, painted fill]
+    F --> G[Cut plan<br/>pace, camera moves, captions, cards, maps]
+    G --> H[Render<br/>FFmpeg on the graphics card, music and sound]
+    H --> I[Check the finished file<br/>edit rules, share of real pictures, view potential]
+    I --> J[Thumbnails, title, description, chapters]
+    J --> K{Ready to post?}
+    K -- yes --> L[Shown as Ready]
+    K -- no --> M[Shown with what to put right]
+```
+
+The long sections below describe each step, with the dates they were built and what was measured.
+
+## Built with
+
+| Area | Technology |
+| --- | --- |
+| Language and web | Python 3.11, FastAPI, Uvicorn, Pydantic; the pages are plain HTML, CSS and JavaScript with no framework |
+| Writing and judging | Anthropic API: Claude Opus 5.6 writes, Claude Fable 5.2 judges; prompt caching and a hard cost limit per video |
+| Local language model | Ollama, for choosing highlights without any paid service |
+| Speech to text | faster-whisper (CTranslate2) for transcripts and word times |
+| Text to speech | Chatterbox and Kokoro (ONNX), both on this PC |
+| Pictures | SDXL (RealVisXL Lightning) through PyTorch for painted scenes, Real-ESRGAN to enlarge small photos, OpenCV and Pillow |
+| Real material | Wikimedia Commons, Library of Congress, NASA, the Met Museum, Openverse and the Internet Archive for photos and old film; Pexels, Pixabay and Coverr for stock video |
+| The host | Wan 2.2 image-to-video for a filmed presenter, made once and reused |
+| Editing | FFmpeg with NVENC (NVIDIA), own cut planner, captions, title cards, maps, music and sound effects |
+| Research | Wikipedia and Wikimedia page views, YouTube Data API |
+| Storage | SQLite for SEO Studio, JSON files for runs |
+| Tests | Over 3,700 unit and integration tests (`unittest`), run offline without the graphics card |
+
+Hardware it was built on: a laptop with an RTX 5050 (8 GB) and 24 GB of memory.
+
+## Known limits (1 January 2027)
+
+- A 10-minute told story takes 20 to 70 minutes on this laptop and costs up to 4 US dollars in Claude calls (the limit is in the code).
+- It needs an NVIDIA graphics card with 8 GB for the pictures, the voice and the rendering.
+- Picture choice and pace are still being improved. The app's own checks find such faults, and a video with faults is shown as not ready.
+- True stories need a Wikipedia article: the facts are checked against it.
+- One video is made at a time, for one user. There are no accounts.
+
+## Quick start
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1     # Python environment, FFmpeg, libraries
+.\.venv\Scripts\python.exe download_models.py            # models, once
+copy .env.example .env                                   # then put in your own keys
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Then open http://127.0.0.1:8000. Sections 1 to 4 below explain every step, and [The website](#the-website-31-december-2026)
+explains the pages.
+
+## How this guide is ordered
+
+The project grew in stages, and the guide kept the order it was built in: first cutting Shorts out of a long video (stages 1
+to 6), then the AI editor, Autopilot, the presenter look, long videos and the website. Each section carries its date.
+
+**SEO Studio:** keyword research, title and tag generation, complete metadata packages, live explainable scoring, saved
+projects and exports. See [setup, API, scoring and limitations](docs/SEO_STUDIO.md) and the optional
+[.env configuration template](.env.example).
+
+**Cutting Shorts from a video (stages 1-6):** stage 1 is installation and an offline hardware and model test. The download
+step accepts a YouTube link and caches the video. Stage 2 transcribes into segment and word timestamps. Stage 3 selects
+highlights with local Ollama; stage 4 renders vertical, captioned clips. Stage 5 connects these steps into one resumable
+command. Stage 6 is the local website with a serial job queue, progress and playable results.
 
 **AI editor:** with an Anthropic API key in `.env`, Claude chooses the moments,
 reviews them and writes titles, descriptions and hashtags, in parallel. Without
@@ -32,8 +111,8 @@ ready to post. About 40 seconds and $0.04 per short. See
 
 **Long videos:** the same one click makes a 10, 15 or 20 minute video with
 chapters, title cards, on-screen headlines and key points, subtitles, music, a
-thumbnail and chapter timestamps in the description. About 5 minutes and $0.40
-for a 10-minute video. See [Long videos](#long-videos-10-20-minutes-in-one-click-december-2026).
+thumbnail and chapter timestamps in the description. The simple look takes about 5 minutes
+and $0.40 for a 10-minute video; a told story with real pictures takes 20 to 70 minutes and up to $4. See [Long videos](#long-videos-10-20-minutes-in-one-click-december-2026).
 
 Project source is MIT licensed (see `LICENSE`); dependencies and model weights
 retain their respective upstream licenses. The application and selected
