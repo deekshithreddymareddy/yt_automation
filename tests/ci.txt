@@ -19,6 +19,7 @@ test_case_file_focus.py
 test_cast.py
 test_claude.py
 test_cuts_and_empty.py
+test_desktop_app.py
 test_discover.py
 test_download.py
 test_dyatlov_ready.py
