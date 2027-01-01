@@ -773,8 +773,11 @@
     function guessGenre(niche) { return fearWords.test(niche) || deathWords.test(niche) || caseNames.test(niche) || (mysteryWord.test(niche) && darkWord.test(niche)) ? 'fear' : 'explainer'; }
     function showGenre() {
       const auto = genreSelect.value === 'auto';
-      genreHint.textContent = auto ? `Auto: ${guessGenre(`${wishInput.value} ${nicheInput.value}`) === 'fear' ? 'Fear' : 'Explainer'}` : '';
-      genreHint.hidden = !auto;
+      const reads = guessGenre(`${wishInput.value} ${nicheInput.value}`);
+      // The choice is remembered from visit to visit: an old "Explainer" once turned a true story into one without a word.
+      const unlike = genreSelect.value === 'explainer' && reads === 'fear';
+      genreHint.textContent = auto ? `Auto: ${reads === 'fear' ? 'Fear' : 'Explainer'}` : unlike ? 'This reads like a true story. Choose Auto or Fear to have it told as one.' : '';
+      genreHint.hidden = !auto && !unlike;
     }
     let presenterReady = false; let presenterVoice = '';
     // The presenter has his own deep voice: choosing him selects it, leaving him gives the earlier voice back.

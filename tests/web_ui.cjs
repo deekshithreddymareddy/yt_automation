@@ -76,6 +76,11 @@ const { chromium } = require(process.env.LOCAL_SHORTS_PLAYWRIGHT_MODULE || 'play
     assert.equal(await style.locator('#genre-hint').textContent(), 'Auto: Fear');
     await style.locator('#niche').fill('ocean mysteries');
     assert.equal(await style.locator('#genre-hint').textContent(), 'Auto: Explainer');
+    await style.locator('#auto-genre').selectOption('explainer');  // Right for these words: nothing to say.
+    assert.equal(await style.locator('#genre-hint').isVisible(), false);
+    await style.locator('#niche').fill('creepy legends');
+    assert.match(await style.locator('#genre-hint').textContent(), /reads like a true story/);
+    assert.equal(await style.locator('#genre-hint').isVisible(), true);
     await style.locator('#auto-genre').selectOption('fear');
     assert.equal(await style.locator('#genre-hint').isVisible(), false);
     await style.reload();

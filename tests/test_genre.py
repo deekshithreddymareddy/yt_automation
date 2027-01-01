@@ -201,6 +201,13 @@ class PageTests(unittest.TestCase):
         self.assertIn('genre:genreSelect.value', self.page.split('function saveAuto')[1].split('\n')[0])
         self.assertIn("['auto', 'explainer', 'fear'].includes(saved.genre)", self.page)
 
+    def test_an_explainer_of_a_true_story_is_pointed_out(self):
+        # 1 January 2027: "creepy legends" was made with Explainer, the choice of an earlier visit, and nothing was said.
+        hint = self.page.split('function showGenre()')[1].split('let presenterReady')[0]
+        self.assertIn("genreSelect.value === 'explainer' && reads === 'fear'", hint)
+        self.assertIn('This reads like a true story. Choose Auto or Fear', hint)
+        self.assertIn('genreHint.hidden = !auto && !unlike', hint)
+
     def test_the_pages_hint_uses_the_same_words_as_the_server(self):
         copies = {name: re.search(rf'const {name} = /(.+)/i;', self.page).group(1)
                   for name in ('fearWords', 'mysteryWord', 'darkWord', 'deathWords', 'caseNames')}

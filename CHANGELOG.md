@@ -30,6 +30,8 @@ in [youtuber/STATUS.md](youtuber/STATUS.md), and from the dates of the files. Fr
 - **A kind of story is not a story.** "horror crime" was typed as a topic, found the Wikipedia article "Horror fiction"
   and was told as a true story. An article about a genre, a type or a list is now refused before anything is spent, and
   the page says to name the person, place or case.
+- **The page says when the Style does not fit the topic.** Style is remembered from visit to visit, and an old "Explainer"
+  turned a true story into an explainer without a word.
 - **A story run looks for a source before it gives up.** With no topic typed, the app picked an idea that had no Wikipedia
   article and stopped, twice. Such an idea is now checked first and, when it has no source, put aside for the next one.
 - **No answer is cut short by the app.** A story plan stopped at 16,000 tokens ("cut off at max_tokens"), was paid for
