@@ -27,6 +27,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from autopilot import MAX_SHORTS, AutopilotError, AutopilotService
 from claude_ai import AIError, claude_allowed, status as ai_status
+from config import SHARED_UPLOAD_LIMIT_GB, UPLOAD_DISK_RESERVE_GB
 from discover import DiscoveryError, DiscoveryService
 from download import BOT_CHECK_MESSAGE, VIDEO_SUFFIXES, identify_input, is_bot_check_error, youtube_id
 from genre import resolve as resolve_genre
@@ -45,6 +46,28 @@ TERMINAL = ('done', 'error')
 
 def timestamp() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def size_words(count: int) -> str:
+    """A number of bytes the way a person says it: 512 MB, 3.2 GB."""
+    if count >= 1024 ** 3:
+        return f'{count / 1024 ** 3:.1f} GB'
+    return f'{max(1, round(count / 1024 ** 2))} MB'
+
+
+def upload_problem(declared: str | None, limit: int | None, free: int, reserve: int) -> tuple[str, int] | None:
+    """Why an upload is refused before a byte of it is kept, as (words, HTTP status), or None when it may come.
+
+    declared is the request's Content-Length: the file and a little more. A browser always sends it."""
+    if declared is None or not declared.isdigit():
+        return 'The upload does not say how large it is.', 411
+    size = int(declared)
+    if limit is not None and size > limit:
+        return f'This file is {size_words(size)}. A video file can be at most {size_words(limit)} here.', 413
+    if size > free - reserve:
+        return (f'There is not enough room on the disk for this file: it is {size_words(size)}, '
+                f'and {size_words(max(0, free - reserve))} can be used.'), 507
+    return None
 
 
 def safe_upload_name(filename: str | None) -> str:
@@ -428,9 +451,12 @@ class JobManager:
 
 def create_app(*, runner=None, output_root: Path | None = None, queue_limit: int = 10,
                public_origin: str = '', discovery: DiscoveryService | None = None,
-               autopilot: AutopilotService | None = None, market: MarketBrain | None = None) -> FastAPI:
+               autopilot: AutopilotService | None = None, market: MarketBrain | None = None,
+               upload_limit: int | None = None) -> FastAPI:
     output_root = (ROOT / 'outputs' if output_root is None else output_root).resolve()
     public_origin = public_origin.rstrip('/')
+    if upload_limit is None and public_origin:
+        upload_limit = int(SHARED_UPLOAD_LIMIT_GB * 1024 ** 3)   # A visitor cannot fill the owner's disk.
     public_host = None
     if public_origin:
         parsed = urlsplit(public_origin)
@@ -524,6 +550,12 @@ def create_app(*, runner=None, output_root: Path | None = None, queue_limit: int
             return refused('Open this page from the application URL to submit a job.')
         if public_origin and request.method in ('POST', 'PUT', 'DELETE', 'PATCH') and request.headers.get('sec-fetch-site') == 'cross-site':
             return refused('Cross-site requests are not permitted.')
+        if request.method == 'POST' and request.url.path == '/api/jobs/upload':
+            # Said here, before the file is read: once the form is parsed the whole file is already on the disk.
+            problem = upload_problem(request.headers.get('content-length'), upload_limit, shutil.disk_usage(output_root).free,
+                                     int(UPLOAD_DISK_RESERVE_GB * 1024 ** 3))
+            if problem:
+                return refused(*problem)
         if request.url.path.startswith('/api/seo/'):
             if request.headers.get('sec-fetch-site') == 'cross-site':
                 return refused('Cross-site SEO requests are not permitted.')
@@ -839,7 +871,7 @@ def create_app(*, runner=None, output_root: Path | None = None, queue_limit: int
     async def service_status():
         # Display-safe: the engine and model name only, never credentials.
         ai = await asyncio.to_thread(ai_status)
-        return {'ai': {'engine': ai['engine']} if public_origin else ai}
+        return {'ai': {'engine': ai['engine']} if public_origin else ai, 'upload': {'limit_bytes': upload_limit}}
 
     @app.api_route('/outputs/{job_id}/{filename}', methods=['GET', 'HEAD'])
     async def clip_file(job_id: str, filename: str, download: bool = False):

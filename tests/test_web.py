@@ -372,6 +372,54 @@ class WebTests(unittest.TestCase):
         strict = client.get('/seo').headers['content-security-policy']
         self.assertIn("script-src 'self'", strict)              # SEO Studio keeps its own, stricter rule
 
+    def test_an_upload_that_is_too_large_is_refused_before_it_is_kept(self):
+        calls = []
+        client = self.client(lambda *args: calls.append(args) or self.result(), upload_limit=2000)
+        uploads = self.outputs / '.web_jobs' / 'uploads'
+        small = client.post('/api/jobs/upload', files={'file': ('source.mp4', b'v' * 500, 'video/mp4')})
+        self.assertEqual(small.status_code, 202, small.text)
+        self.wait_done(client, small.json()['id'])
+        before = sorted(uploads.iterdir())
+        large = client.post('/api/jobs/upload', files={'file': ('source.mp4', b'v' * 5000, 'video/mp4')})
+        self.assertEqual(large.status_code, 413, large.text)
+        self.assertIn('can be at most', large.json()['detail'])
+        self.assertEqual(large.headers['x-frame-options'], 'DENY')
+        self.assertEqual(sorted(uploads.iterdir()), before, 'A refused upload left files behind.')
+        self.assertEqual(len(calls), 1, 'A refused upload was queued.')
+        unsized = client.post('/api/jobs/upload', content=iter([b'v' * 100]),
+                              headers={'Content-Type': 'multipart/form-data; boundary=x'})
+        self.assertEqual(unsized.status_code, 411, unsized.text)
+
+    def test_an_upload_the_disk_has_no_room_for_is_refused(self):
+        client = self.client()
+        room = type('Usage', (), {'free': int(main.UPLOAD_DISK_RESERVE_GB * 1024 ** 3) + 100})()
+        with patch.object(main.shutil, 'disk_usage', return_value=room):
+            response = client.post('/api/jobs/upload', files={'file': ('source.mp4', b'v' * 5000, 'video/mp4')})
+        self.assertEqual(response.status_code, 507, response.text)
+        self.assertIn('not enough room on the disk', response.json()['detail'])
+
+    def test_on_the_owners_pc_only_the_disk_limits_an_upload(self):
+        self.assertIsNone(self.client().get('/api/status').json()['upload']['limit_bytes'])
+
+    def test_a_shared_link_limits_the_size_of_an_upload(self):
+        origin = 'https://test-8000.inc1.devtunnels.ms'
+        shared = self.client(public_origin=origin).get('/api/status', headers={'Host': origin[8:]}).json()
+        self.assertEqual(shared['upload']['limit_bytes'], main.SHARED_UPLOAD_LIMIT_GB * 1024 ** 3)
+
+    def test_the_words_for_a_refused_upload(self):
+        gb = 1024 ** 3
+        self.assertIsNone(main.upload_problem('5000', None, 100 * gb, 5 * gb))
+        self.assertIsNone(main.upload_problem(str(4 * gb), 4 * gb, 100 * gb, 5 * gb))       # exactly the limit may come
+        self.assertEqual(main.upload_problem(str(6 * gb), 4 * gb, 100 * gb, 5 * gb),
+                         ('This file is 6.0 GB. A video file can be at most 4.0 GB here.', 413))
+        self.assertEqual(main.upload_problem(str(3 * gb), None, 7 * gb, 5 * gb),
+                         ('There is not enough room on the disk for this file: it is 3.0 GB, and 2.0 GB can be used.', 507))
+        self.assertEqual(main.upload_problem(str(3 * gb), None, 2 * gb, 5 * gb)[1], 507)    # a disk already under its reserve
+        for declared in (None, '', 'many', '-5', '1e9'):
+            self.assertEqual(main.upload_problem(declared, None, 100 * gb, 5 * gb), ('The upload does not say how large it is.', 411))
+        self.assertEqual(main.size_words(300 * 1024 ** 2), '300 MB')
+        self.assertEqual(main.size_words(10), '1 MB')
+
     def test_local_origin_and_host(self):
         client = self.client()
         response = client.post('/api/jobs', json=BODY, headers={'Origin': 'https://example.com'})

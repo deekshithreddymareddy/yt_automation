@@ -447,6 +447,8 @@
     const formError = document.getElementById('form-error');
     const urlInput = document.getElementById('url');
     const fileInput = document.getElementById('video-file');
+    let uploadLimit = 0;  // Bytes; 0 = only the disk limits a file (the owner's own PC). From /api/status.
+    function sizeWords(bytes) { return bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(1)} GB` : `${Math.max(1, Math.round(bytes / 1024 ** 2))} MB`; }
     const jobs = new Map();
     const stages = ['download', 'transcribe', 'highlights', 'render'];
     const stageLabels = ['Download', 'Transcribe', 'Highlights', 'Render'];
@@ -575,7 +577,8 @@
     }
     async function loadStatus() {
       try {
-        const ai = (await request('/api/status')).ai || {};
+        const status = await request('/api/status'); const ai = status.ai || {};
+        uploadLimit = (status.upload || {}).limit_bytes || 0;
         const badge = document.getElementById('ai-badge');
         if (ai.engine === 'claude') {
           const model = String(ai.model || '').replace(/^claude-/, '').replace(/-(\d+)-(\d+)$/, ' $1.$2').replace(/^\w/, c => c.toUpperCase());
@@ -596,8 +599,11 @@
       try {
         let data;
         if (fileInput.files.length) {
+          const file = fileInput.files[0];
+          // Said before the upload starts: a server that refuses a large file mid-way looks like a lost connection.
+          if (uploadLimit && file.size > uploadLimit) { const error = new Error(`This file is ${sizeWords(file.size)}. A video file can be at most ${sizeWords(uploadLimit)} here.`); error.status = 413; throw error; }
           const body = new FormData();
-          body.append('file', fileInput.files[0]);
+          body.append('file', file);
           body.append('language', document.getElementById('language').value);
           body.append('top', document.getElementById('top').value);
           data = await request('/api/jobs/upload', {method:'POST', body}, 30 * 60 * 1000);

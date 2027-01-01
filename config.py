@@ -23,3 +23,8 @@ ALLOW_DRAFT_CLIPS = True
 CLIP_GENERATED_MUSIC = True
 CLIP_GENERATED_SFX = True
 
+# One uploaded video file. Through a shared link a visitor may send this much at most; on the owner's own PC only the
+# room on the disk limits a file. Either way this much of the disk stays free.
+SHARED_UPLOAD_LIMIT_GB = 4
+UPLOAD_DISK_RESERVE_GB = 5
+

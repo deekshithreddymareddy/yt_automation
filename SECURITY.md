@@ -44,6 +44,9 @@ video with a local model.
   owner's computer"). Jobs from visitors use the local model, unless the owner sets `LOCAL_SHORTS_PUBLIC_CLAUDE=1`.
 - Only the one exact HTTPS address the owner gave is accepted as a second origin.
 - Visitors get a separate workspace for SEO Studio.
+- A visitor cannot fill the owner's disk: an uploaded video may be 4 GB at most (`SHARED_UPLOAD_LIMIT_GB` in `config.py`),
+  and it is refused before a byte of it is kept. On the owner's own PC only the room on the disk limits a file; in both
+  cases 5 GB of the disk stays free.
 
 ## Spending
 
