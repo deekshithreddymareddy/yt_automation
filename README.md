@@ -50,6 +50,7 @@ flowchart TD
 ```
 
 The long sections below describe each step, with the dates they were built and what was measured.
+[docs/MODULES.md](docs/MODULES.md) is a map of the code: which file to open for what.
 
 ## Built with
 
